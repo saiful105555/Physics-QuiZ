@@ -71,23 +71,42 @@
     .section-title { font-size: 17px; font-weight: 700; color: #3730a3; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
 
     .multi-table-container { width: 100%; overflow-x: auto; max-height: 520px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); position: relative; }
-    .multi-input-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 2500px; }
-    .multi-input-table th, .multi-input-table td { border: 1px solid #cbd5e1; padding: 10px 8px; text-align: center; vertical-align: middle; }
+    .multi-input-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 2500px; }
+    .multi-input-table th, .multi-input-table td { border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; padding: 10px 8px; text-align: center; vertical-align: middle; }
     .border-right-thick { border-right: 3px solid #6366f1 !important; }
-    .multi-input-table th { background: #1e1b4b; color: white; position: sticky; top: 0; z-index: 2; font-size: 13px; letter-spacing: 0.3px; }
+
+    /* Sticky Header Rows (Subject Names + ET/Tu/Tot/Gr) */
+    .multi-input-table th {
+      background: #1e1b4b;
+      color: white;
+      position: sticky;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
+    .multi-input-table thead tr:first-child th {
+      top: 0;
+      height: 42px;
+      z-index: 4;
+    }
+    .multi-input-table thead tr:nth-child(2) th {
+      top: 42px;
+      z-index: 3;
+      background: #312e81;
+    }
 
     /* Sticky Roll Column */
     .multi-input-table thead tr:first-child th:first-child {
       position: sticky;
       left: 0;
-      z-index: 5;
+      top: 0;
+      z-index: 6;
       background: #1e1b4b;
       box-shadow: 3px 0 6px rgba(0, 0, 0, 0.25);
     }
     .multi-input-table tbody td:first-child {
       position: sticky;
       left: 0;
-      z-index: 3;
+      z-index: 2;
       background: #eef2ff;
       box-shadow: 3px 0 6px rgba(0, 0, 0, 0.1);
     }
@@ -469,8 +488,7 @@
      ======================================================= */
   async function pushToGoogleSheet() {
     saveDataToCache();
-    const pin = prompt("ক্লাউডে ডেটা পাঠাতে অ্যাডমিন পিন দিন (9999):");
-    if (!pin) return;
+    const pin = "9999";
 
     const globalData = JSON.parse(localStorage.getItem('itsc_global_info_v5') || '{}');
     const studentsData = JSON.parse(localStorage.getItem('itsc_students_data_v5') || '[]');
@@ -479,6 +497,8 @@
       alert("টেবিলে কোনো শিক্ষার্থী নেই!");
       return;
     }
+
+    if (!confirm(`${globalData.cls} (${globalData.sec} - ${globalData.shift}, ${globalData.year}) এর ${studentsData.length} জন শিক্ষার্থীর তথ্য ক্লাউডে পাঠাতে চান?`)) return;
 
     try {
       const res = await fetch(SCRIPT_URL, {
@@ -532,7 +552,7 @@
   }
 
   /* =======================================================
-     JSON FILE EXPORT & IMPORT FUNCTIONS (স্থায়ী ডেটা সংরক্ষণ)
+     JSON FILE EXPORT & IMPORT FUNCTIONS
      ======================================================= */
   function exportDataToJson() {
     saveDataToCache();
@@ -678,11 +698,11 @@
     let etInput = parseFloat(etEl.value) || 0;
     let tuInput = parseFloat(tuEl.value) || 0;
 
-    let et70 = Math.round(etInput * 0.70);
+    let et70 = Math.round(Number((etInput * 0.70).toFixed(4)));
 
     let tuVal = tuInput;
     if (cls === 'ict' || cls === 'agri' || cls === 'b2') {
-      tuVal = Math.round(tuInput * 0.50);
+      tuVal = Math.round(Number((tuInput * 0.50).toFixed(4)));
     }
 
     let tot = et70 + tuVal;
