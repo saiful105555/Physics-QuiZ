@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সাইফুল'স সাইন্স কেয়ার — ৭ম শ্রেণী গণিত বহুনির্বাচনি মডেল টেস্ট</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --purple: #7c3aed;
+      --purple-dark: #5b21b6;
+      --green: #10b981;
+      --green-dark: #059669;
+      --green-soft: #ecfdf5;
+      --red: #ef4444;
+      --red-dark: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --amber-soft: #fffbeb;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.09);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.07), transparent 36%),
+        radial-gradient(circle at 90% 15%, rgba(124, 58, 237, 0.08), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.06), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ================= HEADER & ANIMATED STUDENT NAME ================= */
+    .exam-header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 38%, #4338ca 72%, #6d28d9 100%);
+      color: #ffffff;
+      padding: 28px 20px 34px;
+      box-shadow: 0 12px 38px rgba(15, 23, 42, 0.28);
+    }
+
+    .exam-header::before,
+    .exam-header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(55px);
+      opacity: 0.42;
+      animation: orbFloat 9s ease-in-out infinite alternate;
+    }
+
+    .exam-header::before { width: 280px; height: 280px; background: #10b981; top: -110px; left: -60px; }
+    .exam-header::after { width: 320px; height: 320px; background: #38bdf8; bottom: -140px; right: -70px; animation-delay: -4s; }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, 16px) scale(1.12); }
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .institute-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(10px);
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #f8fafc;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .institute-badge .dot-glow {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 12px #34d399, 0 0 22px #34d399;
+      display: inline-block;
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.7; }
+    }
+
+    .exam-title {
+      font-size: clamp(1.25rem, 2.9vw, 1.95rem);
+      font-weight: 800;
+      color: #e0f2fe;
+      text-shadow: 0 3px 14px rgba(15, 23, 42, 0.35);
+      line-height: 1.35;
+    }
+
+    .student-highlight-box {
+      position: relative;
+      margin-top: 6px;
+      padding: 16px 38px 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      max-width: 100%;
+      overflow: hidden;
+      animation: highlightPulse 4.5s ease-in-out infinite;
+    }
+
+    .student-highlight-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: skewX(-24deg);
+      animation: cardSheen 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes cardSheen {
+      0%, 60% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    @keyframes highlightPulse {
+      0%, 100% { box-shadow: 0 14px 36px rgba(15, 23, 42, 0.32), 0 0 0 0 rgba(56, 189, 248, 0.28); }
+      50% { box-shadow: 0 18px 44px rgba(15, 23, 42, 0.38), 0 0 28px 4px rgba(167, 139, 250, 0.35); }
+    }
+
+    .student-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .student-name-animated {
+      display: inline-block;
+      font-size: clamp(2.15rem, 5.4vw, 3.65rem);
+      font-weight: 900;
+      line-height: 1.22;
+      background: linear-gradient(90deg, #fde047 0%, #ffffff 22%, #38bdf8 44%, #34d399 66%, #f0abfc 84%, #fde047 100%);
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 5s linear infinite, nameFloat 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 4px 16px rgba(56, 189, 248, 0.38));
+    }
+
+    .student-name-dark {
+      background: linear-gradient(90deg, #1d4ed8 0%, #7c3aed 33%, #059669 66%, #1d4ed8 100%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4.5s linear infinite;
+      font-weight: 900;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 260% center; }
+    }
+
+    @keyframes nameFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* ================= LAYOUT & CARDS ================= */
+    .main-container { max-width: 1180px; margin: 26px auto 60px; padding: 0 18px; }
+    .screen { display: none; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+    .screen.active { display: block; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 26px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      text-decoration: none;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(1px) scale(0.99); }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; box-shadow: none !important; transform: none !important; }
+
+    .btn-primary { background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%); color: #ffffff; box-shadow: 0 10px 24px rgba(79, 70, 229, 0.32); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(79, 70, 229, 0.44); }
+
+    .btn-success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3); }
+    .btn-success:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(16, 185, 129, 0.42); }
+
+    .btn-whatsapp { background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); color: #ffffff; box-shadow: 0 10px 26px rgba(37, 211, 102, 0.34); }
+    .btn-whatsapp:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(18, 140, 126, 0.44); }
+
+    .btn-outline { background: #ffffff; color: var(--primary); border: 2px solid #bfdbfe; }
+    .btn-outline:hover:not(:disabled) { background: #eff6ff; border-color: var(--primary); transform: translateY(-1px); }
+
+    .btn-neutral { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .btn-neutral:hover:not(:disabled) { background: #e2e8f0; }
+
+    .btn-lg { padding: 16px 36px; font-size: 1.12rem; border-radius: 16px; }
+
+    /* ================= START PAGE ================= */
+    .start-card { max-width: 900px; margin: 0 auto; padding: 34px; }
+    .start-banner { text-align: center; padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 26px; }
+    .start-banner h2 { font-size: clamp(1.35rem, 2.8vw, 1.8rem); font-weight: 800; color: #1e3a8a; margin-bottom: 6px; }
+    .start-banner p { color: var(--text-muted); font-size: 1rem; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+    .info-stat {
+      padding: 18px 14px;
+      border-radius: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .info-stat:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+    .info-stat .stat-icon { font-size: 1.5rem; margin-bottom: 6px; display: block; }
+    .info-stat .stat-value { font-size: 1.45rem; font-weight: 800; color: #1e3a8a; display: block; }
+    .info-stat .stat-label { font-size: 0.88rem; font-weight: 600; color: var(--text-muted); }
+    .info-stat.green-tint { background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%); border-color: #a7f3d0; }
+    .info-stat.green-tint .stat-value { color: #047857; }
+    .info-stat.purple-tint { background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%); border-color: #ddd6fe; }
+    .info-stat.purple-tint .stat-value { color: #6d28d9; }
+
+    .rules-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #dbeafe;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+    .rules-box h3 { font-size: 1.15rem; font-weight: 800; color: #1e3a8a; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .rules-list { list-style: none; display: grid; gap: 10px; }
+    .rules-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.96rem; color: #334155; }
+    .rules-list .rule-bullet {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .start-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    .lock-banner {
+      width: 100%;
+      background: linear-gradient(135deg, #fef2f2 0%, #f5f3ff 100%);
+      border: 2px solid #fca5a5;
+      border-radius: 16px;
+      padding: 20px 22px;
+      text-align: center;
+      color: #991b1b;
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.1);
+    }
+    .lock-banner .lock-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .lock-banner p { font-size: 0.94rem; color: #7f1d1d; }
+
+    /* ================= EXAM INTERFACE ================= */
+    .status-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid #dbeafe;
+      border-radius: 18px;
+      padding: 14px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+    .status-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .status-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; }
+    .pill-purple { background: #f3e8ff; color: #6d28d9; border: 1px solid #d8b4fe; }
+    .pill-green { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
+    .pill-amber { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
+    .pill-blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+
+    .progress-wrap { display: flex; align-items: center; gap: 12px; }
+    .progress-track { flex: 1; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #2563eb 55%, #7c3aed 100%);
+      background-size: 200% 100%;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: progressShimmer 2.8s linear infinite;
+    }
+    @keyframes progressShimmer { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+    .progress-pct { font-size: 0.9rem; font-weight: 800; color: #1e3a8a; min-width: 48px; text-align: right; }
+
+    .exam-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; align-items: start; }
+    .question-card { padding: 28px; position: relative; animation: cardPop 0.28s ease; }
+    @keyframes cardPop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .q-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .q-number-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 10px; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; font-weight: 800; font-size: 0.95rem; }
+    .q-section-tag { font-size: 0.85rem; font-weight: 700; color: #5b21b6; background: #f5f3ff; border: 1px solid #ddd6fe; padding: 5px 12px; border-radius: 999px; }
+
+    .q-stimulus { background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%); border-left: 4px solid #4f46e5; border-radius: 0 12px 12px 0; padding: 14px 18px; margin-bottom: 18px; font-size: 1rem; color: #1e293b; line-height: 1.75; }
+    .q-table-wrap { overflow-x: auto; margin: 14px 0 18px; }
+    .q-table { width: 100%; border-collapse: collapse; font-size: 0.96rem; background: #ffffff; border: 1px solid #cbd5e1; }
+    .q-table th, .q-table td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: center; }
+    .q-table th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
+
+    .q-text { font-size: 1.18rem; font-weight: 700; color: #0f172a; line-height: 1.85; margin-bottom: 14px; }
+    .q-statements { list-style: none; margin: 10px 0 14px 8px; padding: 12px 16px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; display: grid; gap: 8px; font-size: 1.04rem; font-weight: 600; color: #1e293b; }
+    .q-sub-question { font-size: 1.06rem; font-weight: 700; color: #1e3a8a; margin-bottom: 14px; }
+
+    /* Mathematical Stacked Fraction */
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-size: 0.88em; line-height: 1.15; font-weight: 700; }
+    .frac .num { border-bottom: 1.6px solid currentColor; padding: 0 5px 2px; text-align: center; }
+    .frac .den { padding: 2px 5px 0; text-align: center; }
+    sup { font-size: 0.7em; line-height: 0; vertical-align: super; }
+
+    .options-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 18px; }
+    .option-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1e293b;
+      min-height: 62px;
+    }
+    .option-item:hover { border-color: #93c5fd; background: #f8fafc; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08); }
+    .option-item.selected { border-color: var(--green); background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); color: #065f46; box-shadow: 0 6px 18px rgba(16, 185, 129, 0.16); }
+    .option-item input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+
+    .custom-radio { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #94a3b8; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
+    .option-item.selected .custom-radio { border-color: var(--green-dark); background: var(--green); }
+    .option-item.selected .custom-radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ffffff; }
+
+    .opt-letter { flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; background: #eff6ff; color: #1d4ed8; font-weight: 800; font-size: 0.94rem; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
+    .option-item.selected .opt-letter { background: var(--green-dark); color: #ffffff; }
+    .opt-content { line-height: 1.55; word-break: break-word; }
+
+    .q-footer-tools { display: flex; justify-content: flex-end; margin-top: 12px; min-height: 30px; }
+    .clear-choice-btn { background: transparent; border: none; color: #64748b; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; padding: 4px 10px; border-radius: 8px; transition: all 0.2s ease; }
+    .clear-choice-btn:hover { background: #fee2e2; color: #dc2626; }
+    .q-nav-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+    /* ================= QUESTION NAVIGATION PANEL ================= */
+    .nav-panel { padding: 20px; position: sticky; top: 132px; }
+    .nav-panel h3 { font-size: 1.05rem; font-weight: 800; color: #1e3a8a; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .section-select { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-family: inherit; font-size: 0.88rem; font-weight: 600; color: #1e293b; background: #f8fafc; margin-bottom: 12px; outline: none; }
+    .section-select:focus { border-color: var(--primary); }
+
+    .nav-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 14px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+    .legend-dot.ans { background: var(--green); }
+    .legend-dot.unans { background: #e2e8f0; border: 1.5px solid #cbd5e1; }
+    .legend-dot.curr { background: var(--primary); box-shadow: 0 0 0 2px #c4b5fd; }
+
+    .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; max-height: 360px; overflow-y: auto; padding: 4px 4px 8px; margin-bottom: 16px; }
+    .nav-grid::-webkit-scrollbar { width: 6px; }
+    .nav-grid::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 99px; }
+    .nav-grid::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+
+    .nav-btn { height: 38px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.16s ease; }
+    .nav-btn:hover { border-color: var(--primary); background: #eff6ff; color: var(--primary); }
+    .nav-btn.answered { background: linear-gradient(135deg, #10b981, #059669); border-color: #059669; color: #ffffff; box-shadow: 0 3px 10px rgba(16, 185, 129, 0.22); }
+    .nav-btn.current { background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: #4f46e5; color: #ffffff; box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25); transform: scale(1.06); }
+
+    /* ================= MODAL ================= */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 1000; }
+    .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-box { background: #ffffff; border-radius: 22px; max-width: 480px; width: 100%; padding: 28px; text-align: center; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35); animation: modalScale 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes modalScale { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+
+    .modal-icon { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 14px; background: linear-gradient(135deg, #eff6ff, #ede9fe); color: #4f46e5; font-size: 1.9rem; display: flex; align-items: center; justify-content: center; }
+    .modal-box h3 { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 10px; }
+    .modal-box p { font-size: 0.98rem; color: #475569; margin-bottom: 18px; }
+    .modal-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+    .modal-stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 8px; }
+    .modal-stat strong { display: block; font-size: 1.2rem; font-weight: 800; }
+    .modal-stat span { font-size: 0.8rem; color: #64748b; font-weight: 600; }
+    .modal-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* ================= RESULT DASHBOARD ================= */
+    .attempt-switcher { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 20px; }
+    .attempt-tab { padding: 11px 22px; border-radius: 14px; border: 2px solid #cbd5e1; background: #ffffff; color: #334155; font-family: inherit; font-size: 0.96rem; font-weight: 800; cursor: pointer; transition: all 0.2s ease; }
+    .attempt-tab.active { background: linear-gradient(135deg, #2563eb, #7c3aed); border-color: transparent; color: #ffffff; box-shadow: 0 8px 22px rgba(79, 70, 229, 0.3); }
+
+    .result-hero { padding: 32px; margin-bottom: 24px; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); }
+    .result-identity { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 22px; margin-bottom: 26px; border-bottom: 1px solid var(--border); }
+    .result-meta-list { display: grid; gap: 4px; }
+    .result-meta-list .rm-inst { font-size: 0.95rem; font-weight: 800; color: #4f46e5; }
+    .result-meta-list .rm-exam { font-size: 1.25rem; font-weight: 800; color: #0f172a; }
+    .result-meta-list .rm-student { font-size: 1.45rem; margin-top: 2px; }
+    .attempt-pill-lg { padding: 10px 20px; border-radius: 999px; background: linear-gradient(135deg, #eff6ff, #f3e8ff); border: 1.5px solid #c4b5fd; color: #5b21b6; font-weight: 800; font-size: 1rem; }
+
+    .score-showcase { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: center; margin-bottom: 26px; }
+    .score-ring-wrap { position: relative; width: 210px; height: 210px; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+    .score-ring-svg { width: 210px; height: 210px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: #e2e8f0; stroke-width: 14; }
+    .ring-progress { fill: none; stroke: url(#scoreGradient); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 565.48; stroke-dashoffset: 565.48; transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .score-ring-center { position: absolute; text-align: center; }
+    .score-counter-num { display: block; font-size: 2.65rem; font-weight: 900; color: #1e3a8a; line-height: 1.05; }
+    .score-counter-total { font-size: 0.95rem; font-weight: 700; color: #64748b; }
+    .score-counter-pct { display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 800; font-size: 0.96rem; }
+
+    .performance-box { padding: 22px 24px; border-radius: 18px; border: 1.5px solid #e2e8f0; background: #ffffff; box-shadow: var(--shadow-sm); }
+    .perf-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; font-weight: 800; font-size: 1rem; margin-bottom: 10px; }
+    .perf-excellent { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
+    .perf-good { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .perf-average { background: #f5f3ff; color: #6d28d9; border: 1px solid #c4b5fd; }
+    .perf-needs { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
+    .perf-desc { color: #475569; font-size: 0.98rem; margin-bottom: 14px; }
+    .perf-meter-track { height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .perf-meter-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .result-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 13px; margin-bottom: 26px; }
+    .r-stat-card { padding: 16px 14px; border-radius: 15px; border: 1px solid var(--border); background: #ffffff; text-align: center; }
+    .r-stat-card .rs-val { display: block; font-size: 1.55rem; font-weight: 900; margin-bottom: 2px; }
+    .r-stat-card .rs-lbl { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); }
+    .r-stat-card.c-blue { background: #eff6ff; border-color: #bfdbfe; } .r-stat-card.c-blue .rs-val { color: #1d4ed8; }
+    .r-stat-card.c-green { background: #ecfdf5; border-color: #a7f3d0; } .r-stat-card.c-green .rs-val { color: #059669; }
+    .r-stat-card.c-red { background: #fef2f2; border-color: #fecaca; } .r-stat-card.c-red .rs-val { color: #dc2626; }
+    .r-stat-card.c-amber { background: #fffbeb; border-color: #fde68a; } .r-stat-card.c-amber .rs-val { color: #d97706; }
+    .r-stat-card.c-purple { background: #f5f3ff; border-color: #ddd6fe; } .r-stat-card.c-purple .rs-val { color: #6d28d9; }
+
+    .result-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; padding-top: 8px; }
+
+    /* ================= ANSWER REVIEW ================= */
+    .review-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+    .review-header h3 { font-size: 1.35rem; font-weight: 800; color: #1e3a8a; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn { padding: 8px 15px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; font-family: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.18s ease; }
+    .filter-btn.active { background: #1e3a8a; border-color: #1e3a8a; color: #ffffff; }
+
+    .review-list { display: grid; gap: 18px; }
+    .review-card { background: #ffffff; border-radius: 18px; border: 1.5px solid var(--border); padding: 22px 24px; box-shadow: var(--shadow-sm); }
+    .review-card.rev-correct { border-left: 6px solid var(--green); }
+    .review-card.rev-wrong { border-left: 6px solid var(--red); }
+    .review-card.rev-unanswered { border-left: 6px solid var(--amber); }
+
+    .review-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .rev-status-badge { padding: 5px 13px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; }
+    .rev-status-badge.ok { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
+    .rev-status-badge.bad { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .rev-status-badge.skip { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
+
+    .rev-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .rev-opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #e2e8f0; background: #f8fafc; font-size: 0.98rem; font-weight: 600; color: #334155; }
+    .rev-opt.is-correct { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
+    .rev-opt.is-wrong { background: #fef2f2; border-color: #ef4444; color: #991b1b; font-weight: 700; }
+    .rev-opt-left { display: flex; align-items: center; gap: 10px; }
+    .rev-tag { flex-shrink: 0; font-size: 0.78rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .rev-tag.t-green { background: #10b981; color: #fff; }
+    .rev-tag.t-red { background: #ef4444; color: #fff; }
+
+    .rev-summary-line { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cbd5e1; display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.92rem; font-weight: 700; }
+    .rev-summary-line .ans-green { color: #047857; }
+    .rev-summary-line .ans-red { color: #dc2626; }
+    .rev-summary-line .ans-amber { color: #b45309; }
+
+    .site-footer { text-align: center; padding: 22px 16px 34px; color: #64748b; font-size: 0.9rem; font-weight: 600; }
+
+    @media (max-width: 960px) {
+      .exam-layout { grid-template-columns: 1fr; }
+      .nav-panel { position: static; }
+      .nav-grid { grid-template-columns: repeat(8, 1fr); max-height: 250px; }
+      .score-showcase { grid-template-columns: 1fr; text-align: center; }
+    }
+
+    @media (max-width: 680px) {
+      .exam-header { padding: 20px 14px 26px; }
+      .student-highlight-box { padding: 13px 22px 15px; }
+      .start-card, .question-card, .result-hero, .card { padding: 20px 16px; }
+      .info-grid { grid-template-columns: repeat(2, 1fr); }
+      .options-list, .rev-options { grid-template-columns: 1fr; }
+      .nav-grid { grid-template-columns: repeat(6, 1fr); }
+      .q-nav-actions { flex-direction: column; align-items: stretch; }
+      .q-nav-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="exam-header">
+    <div class="header-inner">
+      <div class="institute-badge">
+        <span class="dot-glow"></span>
+        <span>সাইফুল'স সাইন্স কেয়ার</span>
+      </div>
+      <h1 class="exam-title">৭ম শ্রেণী গণিত বহুনির্বাচনি মডেল টেস্ট</h1>
+      <div class="student-highlight-box">
+        <span class="student-label">শিক্ষার্থীর নাম</span>
+        <span class="student-name-animated">রুজহানুর রহমান</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ================= START PAGE ================= -->
+    <section id="start-screen" class="screen active">
+      <div class="card start-card">
+        <div class="start-banner">
+          <h2>অনলাইন বহুনির্বাচনি পরীক্ষা কেন্দ্রে স্বাগতম</h2>
+          <p>প্রশ্নপত্র মনোযোগ দিয়ে পড়ে সঠিক উত্তর নির্বাচন করুন এবং পরীক্ষা শেষে তাৎক্ষণিক ফলাফল দেখুন।</p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-stat">
+            <span class="stat-icon">📝</span>
+            <span class="stat-value" id="start-total-q">১৩৫ টি</span>
+            <span class="stat-label">মোট প্রশ্ন</span>
+          </div>
+          <div class="info-stat green-tint">
+            <span class="stat-icon">🏆</span>
+            <span class="stat-value" id="start-full-marks">১৩৫</span>
+            <span class="stat-label">পূর্ণমান</span>
+          </div>
+          <div class="info-stat">
+            <span class="stat-icon">✅</span>
+            <span class="stat-value">১ নম্বর</span>
+            <span class="stat-label">প্রতি প্রশ্নের মান</span>
+          </div>
+          <div class="info-stat purple-tint">
+            <span class="stat-icon">🔁</span>
+            <span class="stat-value" id="start-attempts-left">২ বার</span>
+            <span class="stat-label">অবশিষ্ট সুযোগ</span>
+          </div>
+        </div>
+
+        <div class="rules-box">
+          <h3>📋 পরীক্ষার নিয়মাবলি</h3>
+          <ul class="rules-list">
+            <li><span class="rule-bullet">১</span><span>এই বহুনির্বাচনি মডেল টেস্টে মোট <strong>১৩৫টি প্রশ্ন</strong> রয়েছে এবং পূর্ণমান <strong>১৩৫</strong> (প্রতিটি সঠিক উত্তরের জন্য ১ নম্বর)।</span></li>
+            <li><span class="rule-bullet">২</span><span>ভুল উত্তরের জন্য কোনো ঋণাত্মক নম্বর (Negative Marking) কাটা যাবে না।</span></li>
+            <li><span class="rule-bullet">৩</span><span>পরীক্ষাটি সর্বোচ্চ <strong>২ বার</strong> দেওয়া যাবে। ১ম প্রচেষ্টা জমা দেওয়ার পর ২য় প্রচেষ্টার সুযোগ পাওয়া যাবে এবং ২য় প্রচেষ্টা সম্পন্ন হলে পরীক্ষার সুযোগ স্থায়ীভাবে বন্ধ হয়ে যাবে।</span></li>
+            <li><span class="rule-bullet">৪</span><span>প্রতিটি প্রশ্নে যেকোনো একটি অপশন নির্বাচন করা যাবে, প্রয়োজনে উত্তর পরিবর্তন করা যাবে এবং উত্তর না দিয়েও পরবর্তী বা পূর্ববর্তী প্রশ্নে যাওয়া যাবে।</span></li>
+            <li><span class="rule-bullet">৫</span><span>প্রশ্ন নম্বর প্যানেল ব্যবহার করে সরাসরি যেকোনো প্রশ্নে যাওয়া যাবে। উত্তর দেওয়া প্রশ্ন সবুজ রঙে চিহ্নিত হবে।</span></li>
+            <li><span class="rule-bullet">৬</span><span>পরীক্ষা জমা (Submit) দেওয়ার পর তাৎক্ষণিক ফলাফল, প্রতিটি প্রশ্নের সঠিক উত্তর পর্যালোচনা এবং WhatsApp-এ ফলাফল শেয়ার করার সুবিধা পাওয়া যাবে।</span></li>
+          </ul>
+        </div>
+
+        <div id="start-actions" class="start-actions"></div>
+      </div>
+    </section>
+
+    <!-- ================= EXAM SCREEN ================= -->
+    <section id="exam-screen" class="screen">
+      <div class="status-bar">
+        <div class="status-top">
+          <div class="status-pills">
+            <span class="pill pill-purple" id="live-attempt-badge">প্রচেষ্টা: ১ম</span>
+            <span class="pill pill-green" id="live-answered-count">উত্তর দেওয়া হয়েছে: ০</span>
+            <span class="pill pill-amber" id="live-remaining-count">বাকি রয়েছে: ১৩৫</span>
+            <span class="pill pill-blue" id="live-total-count">মোট প্রশ্ন: ১৩৫</span>
+          </div>
+          <button type="button" class="btn btn-success" id="top-submit-btn" style="padding: 9px 18px; font-size: 0.92rem;">
+            ✔ পরীক্ষা জমা দিন
+          </button>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="exam-progress-fill"></div>
+          </div>
+          <span class="progress-pct" id="exam-progress-pct">০%</span>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+        <div class="card question-card" id="question-card">
+          <div class="q-meta">
+            <span class="q-number-badge" id="q-number-badge">প্রশ্ন ১ / ১৩৫</span>
+            <span class="q-section-tag" id="q-section-tag">অধ্যায়</span>
+          </div>
+
+          <div id="q-body-container"></div>
+
+          <div class="q-footer-tools">
+            <button type="button" class="clear-choice-btn" id="clear-choice-btn" style="display: none;">
+              ✕ নির্বাচিত উত্তর মুছুন
+            </button>
+          </div>
+
+          <div class="q-nav-actions">
+            <button type="button" class="btn btn-outline" id="prev-btn">← পূর্ববর্তী প্রশ্ন</button>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="next-btn">পরবর্তী প্রশ্ন →</button>
+              <button type="button" class="btn btn-success" id="bottom-submit-btn">✔ পরীক্ষা জমা দিন</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card nav-panel">
+          <h3>
+            <span>🧭 প্রশ্ন নেভিগেশন</span>
+            <span id="nav-count-mini" style="font-size: 0.84rem; color: #64748b;">০/১৩৫</span>
+          </h3>
+
+          <select id="section-filter-select" class="section-select" aria-label="অধ্যায় অনুযায়ী প্রশ্ন বাছাই">
+            <option value="ALL">সকল অধ্যায় (১৩৫টি প্রশ্ন)</option>
+          </select>
+
+          <div class="nav-legend">
+            <span class="legend-item"><span class="legend-dot ans"></span> উত্তর দেওয়া হয়েছে</span>
+            <span class="legend-item"><span class="legend-dot unans"></span> বাকি রয়েছে</span>
+            <span class="legend-item"><span class="legend-dot curr"></span> বর্তমান</span>
+          </div>
+
+          <div class="nav-grid" id="nav-grid"></div>
+
+          <button type="button" class="btn btn-success" id="panel-submit-btn" style="width: 100%;">
+            ✔ পরীক্ষা জমা দিন (Submit)
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= RESULT DASHBOARD ================= -->
+    <section id="result-screen" class="screen">
+      <div id="result-lock-banner-wrap" style="margin-bottom: 20px;"></div>
+      <div id="attempt-switcher" class="attempt-switcher"></div>
+
+      <div class="card result-hero">
+        <div class="result-identity">
+          <div class="result-meta-list">
+            <span class="rm-inst">সাইফুল'স সাইন্স কেয়ার</span>
+            <span class="rm-exam">৭ম শ্রেণী গণিত বহুনির্বাচনি মডেল টেস্ট</span>
+            <span class="rm-student">শিক্ষার্থী: <span class="student-name-dark">রুজহানুর রহমান</span></span>
+          </div>
+          <div class="attempt-pill-lg" id="res-attempt-label">পরীক্ষার প্রচেষ্টা: ১ম</div>
+        </div>
+
+        <div class="score-showcase">
+          <div class="score-ring-wrap">
+            <svg class="score-ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="50%" stop-color="#2563eb" />
+                  <stop offset="100%" stop-color="#7c3aed" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="100" cy="100" r="90"></circle>
+              <circle class="ring-progress" id="score-ring-progress" cx="100" cy="100" r="90"></circle>
+            </svg>
+            <div class="score-ring-center">
+              <span class="score-counter-num" id="res-animated-score">০</span>
+              <span class="score-counter-total" id="res-animated-total">/ ১৩৫</span>
+              <div>
+                <span class="score-counter-pct" id="res-animated-pct">০%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="performance-box">
+            <div id="res-perf-badge" class="perf-badge perf-good">🌟 পারফরম্যান্স</div>
+            <p id="res-perf-desc" class="perf-desc"></p>
+            <div class="perf-meter-track">
+              <div id="res-perf-meter" class="perf-meter-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-stats-grid">
+          <div class="r-stat-card c-blue">
+            <span class="rs-val" id="stat-total-q">১৩৫</span>
+            <span class="rs-lbl">মোট প্রশ্নের সংখ্যা</span>
+          </div>
+          <div class="r-stat-card c-blue">
+            <span class="rs-val" id="stat-full-marks">১৩৫</span>
+            <span class="rs-lbl">পূর্ণমান</span>
+          </div>
+          <div class="r-stat-card c-purple">
+            <span class="rs-val" id="stat-obtained">০</span>
+            <span class="rs-lbl">প্রাপ্ত নম্বর</span>
+          </div>
+          <div class="r-stat-card c-green">
+            <span class="rs-val" id="stat-correct">০</span>
+            <span class="rs-lbl">সঠিক উত্তর</span>
+          </div>
+          <div class="r-stat-card c-red">
+            <span class="rs-val" id="stat-wrong">০</span>
+            <span class="rs-lbl">ভুল উত্তর</span>
+          </div>
+          <div class="r-stat-card c-amber">
+            <span class="rs-val" id="stat-unanswered">০</span>
+            <span class="rs-lbl">উত্তর না দেওয়া</span>
+          </div>
+          <div class="r-stat-card c-purple">
+            <span class="rs-val" id="stat-percent">০%</span>
+            <span class="rs-lbl">শতকরা হার</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <a id="whatsapp-share-btn" class="btn btn-whatsapp btn-lg" href="#" target="_blank" rel="noopener noreferrer">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+              <path d="M16.01 3C8.84 3 3 8.83 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.65-1.74A12.94 12.94 0 0 0 16.01 29C23.18 29 29 23.17 29 16S23.18 3 16.01 3zm7.58 18.35c-.32.9-1.87 1.72-2.6 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.58-6.6-5.84-.19-.26-1.57-2.09-1.57-3.99 0-1.9 1-2.84 1.35-3.22.35-.39.77-.48 1.03-.48h.74c.24 0 .56-.09.87.67.32.77 1.1 2.67 1.2 2.87.1.19.16.42.03.68-.13.26-.19.42-.39.65-.19.22-.41.5-.58.67-.19.19-.4.4-.17.79.22.39 1 1.65 2.15 2.67 1.48 1.32 2.72 1.73 3.11 1.92.39.19.61.16.84-.1.23-.26.97-1.13 1.23-1.52.26-.39.52-.32.87-.19.35.13 2.26 1.07 2.65 1.26.39.19.65.29.74.45.1.16.1.94-.22 1.84z"/>
+            </svg>
+            <span>WhatsApp-এ ফলাফল শেয়ার করুন</span>
+          </a>
+          <button type="button" class="btn btn-primary btn-lg" id="result-second-attempt-btn" style="display: none;">
+            🔄 ২য় প্রচেষ্টা শুরু করুন
+          </button>
+          <button type="button" class="btn btn-outline btn-lg" id="back-to-start-btn">
+            🏠 শুরুর পাতায় ফিরে যান
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="review-header">
+          <h3>📖 বিস্তারিত উত্তর পর্যালোচনা (Answer Review)</h3>
+          <div class="filter-tabs" id="review-filter-tabs">
+            <button type="button" class="filter-btn active" data-filter="all">সব প্রশ্ন</button>
+            <button type="button" class="filter-btn" data-filter="correct">সঠিক উত্তর</button>
+            <button type="button" class="filter-btn" data-filter="wrong">ভুল উত্তর</button>
+            <button type="button" class="filter-btn" data-filter="unanswered">উত্তর দেওয়া হয়নি</button>
+          </div>
+        </div>
+        <div class="review-list" id="review-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= SUBMIT CONFIRMATION MODAL ================= -->
+  <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-icon">📨</div>
+      <h3 id="modal-title">পরীক্ষা জমা দেওয়ার নিশ্চিতকরণ</h3>
+      <p>আপনি কি নিশ্চিত যে পরীক্ষা জমা দিতে চান? জমা দেওয়ার পর আপনার উত্তর পরিবর্তন করা যাবে না।</p>
+      <div class="modal-summary">
+        <div class="modal-stat">
+          <strong id="m-total" style="color: #1d4ed8;">১৩৫</strong>
+          <span>মোট প্রশ্ন</span>
+        </div>
+        <div class="modal-stat">
+          <strong id="m-answered" style="color: #059669;">০</strong>
+          <span>উত্তর দেওয়া</span>
+        </div>
+        <div class="modal-stat">
+          <strong id="m-unanswered" style="color: #d97706;">১৩৫</strong>
+          <span>বাকি রয়েছে</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-neutral" id="cancel-submit-btn">ফিরে যান</button>
+        <button type="button" class="btn btn-success" id="confirm-submit-btn">✔ হ্যাঁ, জমা দিন</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    সাইফুল'স সাইন্স কেয়ার • ৭ম শ্রেণী গণিত বহুনির্বাচনি মডেল টেস্ট • পরীক্ষার্থী: রুজহানুর রহমান
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // EXAM CONFIGURATION
+      // =========================================================================
+      const CONFIG = {
+        instituteName: "সাইফুল'স সাইন্স কেয়ার",
+        examName: "৭ম শ্রেণী গণিত বহুনির্বাচনি মডেল টেস্ট",
+        studentName: "রুজহানুর রহমান",
+        whatsappNumber: "8801622186812",
+        maxAttempts: 2,
+        storageKey: "saifuls_science_care_c7_math_mcq_v1"
+      };
+
+      const OPT_LABELS = ["ক", "খ", "গ", "ঘ"];
+      const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      const toBn = (num) => String(num).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+      const F = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+      const T = (headers, rows) =>
+        `<div class="q-table-wrap"><table class="q-table"><thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+      // =========================================================================
+      // QUESTIONS BANK (135 verified questions from uploaded source sheets)
+      // =========================================================================
+      const S1 = "অধ্যায় ৩ : পরিমাপ";
+      const S2 = "বীজগণিতীয় ভগ্নাংশ";
+      const S3 = "বীজগণিত, জ্যামিতি ও পরিসংখ্যান";
+      const S4 = "তথ্য ও উপাত্ত (পরিসংখ্যান)";
+      const S5 = "সমন্বিত মডেল টেস্ট";
+      const S6 = "স্থানাঙ্কের ধারণা ও বিন্দুপাতন";
+      const SUB = "নিচের কোনটি সঠিক?";
+      const O_ROMAN = ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"];
+      const O_ROMAN_ALT = ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"];
+
+      const QUESTIONS = [
+        // অধ্যায় ৩ : পরিমাপ (১–২৯)
+        { id: 1, section: S1, origNo: "০১", question: "বাংলাদেশে কত সালে মেট্রিক পদ্ধতি চালু হয়?", options: ["১৯৮০", "১৯৮১", "১৯৮২", "১৯৮৩"] },
+        { id: 2, section: S1, origNo: "০২", question: "১ বর্গ ইঞ্চি = কত বর্গ সেন্টিমিটার?", options: ["৬.৩৭", "৬.৪৫", "৬.৪৭", "৬.৫৫"] },
+        { id: 3, section: S1, origNo: "০৩", question: "১ হেক্টর কত একর?", options: ["২.২০ একর", "২.৪৭ একর", "২.৮৭ একর", "৩.৪৭ একর"] },
+        { id: 4, section: S1, origNo: "০৪", stimulus: "নিচের উদ্দীপকটি পড়ে ৪ নম্বর প্রশ্নের উত্তর দাও।<br>একটি ত্রিভুজাকৃতি জমির ভূমি ১৬ মিটার, এর উচ্চতা ভূমির দ্বিগুণ।", question: "ত্রিভুজের উচ্চতা কত?", options: ["৮ মি.", "১৬ মি.", "২৪ মি.", "৩২ মি."] },
+        { id: 5, section: S1, origNo: "০৫", stimulus: "নিচের উদ্দীপকটি পড়ে ৫ নম্বর প্রশ্নের উত্তর দাও।<br>একটি আয়তাকার বাগানের দৈর্ঘ্য ৩২ মিটার এবং প্রস্থ ২৪ মিটার। বাগানের ভেতরের চারদিকে ২ মিটার চওড়া রাস্তা আছে।", question: "রাস্তার ক্ষেত্রফল কত বর্গমিটার?", options: ["২০৮", "৫৬০", "৯৭৬", "১৩২৮"] },
+        { id: 6, section: S1, origNo: "০৬", question: "১ মেট্রিক টন কত কিলোগ্রাম?", options: ["১০০", "১০০০", "৫০০০", "১০০০০"] },
+        { id: 7, section: S1, origNo: "০৭", question: "৪° সেলসিয়াস তাপমাত্রায় ১ ঘন সেন্টিমিটার পানির ওজন কত?", options: ["১ কিলোগ্রাম", "১ মন", "১ পাউন্ড", "১ গ্রাম"] },
+        { id: 8, section: S1, origNo: "০৮", stimulus: "নিচের উদ্দীপকটি পড়ে ৮ নম্বর প্রশ্নের উত্তর দাও।<br>একটি বাক্সের দৈর্ঘ্য ১০ সে.মি., প্রস্থ ১০ সে.মি. এবং উচ্চতা ১০ সে.মি.।", question: "বাক্সটি পানি পূর্ণ হলে পানির ওজন কত হবে?", options: ["১ কেজি", "১০ কেজি", "১০০ কেজি", "১০০০০ কেজি"] },
+        { id: 9, section: S1, origNo: "০৯", question: "মেট্রিক পদ্ধতিতে দৈর্ঘ্য পরিমাপের একক হচ্ছে–", options: ["মিটার", "বর্গমিটার", "গ্রাম", "লিটার"] },
+        { id: 10, section: S1, origNo: "১০", question: "১ মিটারে কত ইঞ্চি?", options: ["৩৬.২৮", "৩৭.৩৭", "৩৭.৩৯", "৩৯.৩৭"] },
+        { id: 11, section: S1, origNo: "১১", question: "একটি ত্রিভুজের ক্ষেত্রফল ১৫০ বর্গমিটার, ভূমি ৫০ মিটার হলে ত্রিভুজটির উচ্চতা কত মিটার?", options: ["৮", "৬", "৩", "২"] },
+        { id: 12, section: S1, origNo: "১২", question: "১ মেট্রিক টন = কত কুইন্টাল?", options: ["১০", "৫০", "১০০", "১০০০"] },
+        { id: 13, section: S1, origNo: "১৩", question: "ওজন পরিমাপের একটি একক নিচের কোনটি?", options: ["কিলোগ্রাম", "গ্রাম", "লিটার", "পাউন্ড"] },
+        { id: 14, section: S1, origNo: "১৪", question: "একটি মগের ভেতরের আয়তন ২ লিটার হলে ৫৫০ লিটারে কত মগ পানি হবে?", options: ["২৫০", "২৭৫", "৩০০", "৩৫০"] },
+        { id: 15, section: S1, origNo: "১৫", question: "১০০০ ঘন সেন্টিমিটার পানির আয়তন কত?", options: ["১ কিলোগ্রাম", "১ লিটার", "১০০ ঘন সে.মি.", "১০০০ লিটার"] },
+        { id: 16, section: S1, origNo: "১৬", question: "মিটারের আসল নমুনাটি কোথায় সংরক্ষিত আছে?", options: ["ফ্রান্সের যাদুঘরে", "ইংল্যান্ডের যাদুঘরে", "আমেরিকার যাদুঘরে", "বাংলাদেশের যাদুঘরে"] },
+        { id: 17, section: S1, origNo: "১৭", question: "১ মাইল সমান–", statements: ["i. ১৭৬০ গজ", "ii. ১.৬১ কি.মি. (প্রায়)", "iii. ৩৯৩৭ ইঞ্চি"], subQuestion: SUB, options: O_ROMAN },
+        { id: 18, section: S1, origNo: "১৮", question: "কোনো নির্দিষ্ট সীমারেখা দ্বারা আবদ্ধ ক্ষেত্রের পরিমাপকে কী বলে?", options: ["ঘনফল", "ক্ষেত্রফল", "মিটার", "বর্গমিটার"] },
+        { id: 19, section: S1, origNo: "১৯", question: "একটি সামান্তরিক ক্ষেত্রের ক্ষেত্রফল ১২০০ বর্গমিটার এবং ভূমি ৪০ মিটার হলে, উচ্চতা কত?", options: ["১৫ মিটার", "৩০ মিটার", "৪০ মিটার", "৬০ মিটার"] },
+        { id: 20, section: S1, origNo: "২০", question: "লিটার এককে তরল পদার্থের কী পরিমাপ করা হয়?", options: ["আয়তন", "ওজন", "ভর", "দৈর্ঘ্য"] },
+        { id: 21, section: S1, origNo: "২১", question: "১ ঘন ইঞ্চিতে কত মিলিলিটার?", options: ["১৪.৩৯", "১৫.৩৯", "১৬.৩৯", "৩৯.১৬"] },
+        { id: 22, section: S1, origNo: "২২", stimulus: "নিচের উদ্দীপকটি পড়ে ২২ নম্বর প্রশ্নের উত্তর দাও।<br>একটি চৌবাচ্চার দৈর্ঘ্য ৪ মিটার, প্রস্থ ২ মিটার এবং উচ্চতা ৩ মিটার", question: "চৌবাচ্চায় পানি ধরে কত লিটার?", options: ["২৪০ লিটার", "২৪০০ লিটার", "২৪০০০ লিটার", "২৪০০০০০০ লিটার"] },
+        { id: 23, section: S1, origNo: "২৪", question: "১ ডেসিগ্রাম = কত মিলিগ্রাম?", options: ["১০০", "১০০০", "৫০০০", "১০০০০"] },
+        { id: 24, section: S1, origNo: "২৫", question: "২৫২০ কেজি = কত মেট্রিক টন?", options: ["২", "২.২৫", "২.৫২", "২৫.২০"] },
+        { id: 25, section: S1, origNo: "২৬", question: "উত্তরমেরু থেকে বিষুবরেখা পর্যন্ত মোট দূরত্বের ১ কোটি ভাগের ১ ভাগ = কত?", options: ["১ মাইল", "১ গজ", "১ ফুট", "১ মিটার"] },
+        { id: 26, section: S1, origNo: "২৭", question: "১ কুইন্টাল = কত কেজি?", options: ["১০", "১০০", "৫০০", "১০০০"] },
+        { id: 27, section: S1, origNo: "২৮", question: "৫ ঘন মিটার = কত ঘন ডেসিমিটার?", options: ["৫০০", "৫০০০", "৫০০০০", "১০০০০০"] },
+        { id: 28, section: S1, origNo: "২৯", question: "১ মাইলে কত গজ?", options: ["১৭০০", "১৭৬০", "১৮০০", "১৮৬০"] },
+        { id: 29, section: S1, origNo: "৩০", question: "একটি আয়তক্ষেত্রের দৈর্ঘ্য ৯ মিটার এবং প্রস্থ ৩ মিটার হলে, এর অর্ধপরিসীমা কত মিটার?", options: ["১২", "১৮", "২৭", "৫৪"] },
+
+        // বীজগণিতীয় ভগ্নাংশ (৩০–৫১)
+        { id: 30, section: S2, origNo: "৭", question: `${F("4", "p<sup>2</sup>")} − ${F("3", "p")} কত?`, options: [F("1", "p<sup>2</sup>"), F("12", "p<sup>2</sup>"), F("4 − 3p", "p<sup>3</sup>"), F("4 − 3p", "p<sup>2</sup>")] },
+        { id: 31, section: S2, origNo: "৮", question: `${F("1", "2a")} এর সাথে কত যোগ করলে যোগফল 2a হবে?`, options: [F("4a<sup>2</sup> + 1", "2a"), F("4a<sup>2</sup> − 1", "2a"), F("4a<sup>2</sup> − a", "2"), F("a<sup>2</sup>", "2")] },
+        { id: 32, section: S2, origNo: "৯", question: `${F("1", "x + 3")} থেকে ${F("1", "x<sup>2</sup> − 9")} বিয়োগ করলে বিয়োগফল কত হবে?`, options: [F("x − 2", "x<sup>2</sup> − 9"), F("x − 3", "x<sup>2</sup> − 9"), F("x − 4", "x<sup>2</sup> − 9"), F("x + 4", "x<sup>2</sup> − 9")] },
+        { id: 33, section: S2, origNo: "১০", question: `${F("x + a", "x − a")} থেকে ${F("4ax", "x<sup>2</sup> − a<sup>2</sup>")} বিয়োগ করলে বিয়োগফল কত হবে?`, options: [F("x − a", "x + a"), F("x + a", "x − a"), F("−x + a", "x − a"), F("−x + a", "x + a")] },
+        { id: 34, section: S2, origNo: "১১", question: `${F("1", "b(a + b)")} + ${F("1", "a(a + b)")} এর মান কত?`, options: [F("1", "ab"), F("2", "a + b"), F("ab", "a + b"), F("2", "ab(a + b)")] },
+        { id: 35, section: S2, origNo: "১২", question: `${F("a", "a + b")} + ${F("b", "a + b")} = কত?`, options: [F("2", "a + b"), F("1", "a + b"), "1", "a + b"] },
+        { id: 36, section: S2, origNo: "১৩", question: `${F("3x + 1", "x(x + 1)")} − ${F("2", "x + 1")} এর মান কত?`, options: [F("1", "x + 1"), F("1", "x"), F("2", "x + 1"), F("2", "x")] },
+        { id: 37, section: S2, origNo: "১৪", question: `${F("x<sup>2</sup> + y<sup>2</sup>", "xy")} − ${F("x<sup>2</sup> − y<sup>2</sup>", "xy")} এর মান নিচের কোনটি?`, options: [F("y<sup>2</sup>", "xy"), F("2y", "x"), F("1", "y"), F("1", "2y")] },
+        { id: 38, section: S2, origNo: "১৫", question: `${F("x<sup>2</sup> + y<sup>2</sup>", "xyz")} − ${F("y", "zx")} − ${F("z", "xy")} এর সরলীকৃত মান নিচের কোনটি?`, options: [F("x<sup>2</sup> − z<sup>2</sup>", "xyz"), F("2x<sup>2</sup> + 2y<sup>2</sup>", "xyz"), "1", F("x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>", "xyz")] },
+        { id: 39, section: S2, origNo: "১৬", question: `${F("2x", "2x − 4")} বীজগণিতীয় ভগ্নাংশ থেকে 1 বিয়োগ করলে বিয়োগফল নিচের কোনটি?`, options: [F("2", "x − 2"), F("1", "x − 2"), F("4", "x − 4"), F("2x + 2", "2x − 4")] },
+        { id: 40, section: S2, origNo: "১৭", question: `${F("a − b − c", "a")} এবং ${F("a + b + c", "a")} এর যোগফল নিচের কোনটি?`, options: ["1", "2", "a", "2a"] },
+        { id: 41, section: S2, origNo: "১৮", question: `${F("x", "3")} + ${F("x", "6")} − ${F("3x", "12")} এর সরল মান কত?`, options: [F("x", "2"), F("x", "4"), F("9", "12"), F("2x", "13")] },
+        { id: 42, section: S2, origNo: "১৯", question: `(${F("a", "b")} − ${F("4a", "3b")} + ${F("a", "2b")}) সমান কোনটি?`, options: [F("a", "b"), F("a", "6b"), F("a", "3b"), F("a", "4b")] },
+        { id: 43, section: S2, origNo: "২০", question: `${F("a", "a − 3")} + ${F("3", "3 − a")} = কত?`, options: [F("a + 3", "a − 3"), F("a + 3", "3 − a"), "1", "0"] },
+        { id: 44, section: S2, origNo: "২১", question: `${F("a − b", "ab")}, ${F("b − c", "bc")} দুইটি বীজগণিতীয় ভগ্নাংশ হলে—`, statements: ["i. হরগুলোর ল.সা.গু abc", `ii. ভগ্নাংশদ্বয়ের সমষ্টি ${F("a − c", "ac")}`, `iii. ভগ্নাংশদ্বয়ের ভাগফল ${F("c(a − b)", "a(b − c)")}`], subQuestion: SUB, options: O_ROMAN },
+        { id: 45, section: S2, origNo: "২২", question: `${F("a<sup>2</sup> − ab", "a + b")}, ${F("a + b", "ab − b<sup>2</sup>")} দুইটি বীজগণিতীয় ভগ্নাংশ হলে—`, statements: ["i. হরগুলোর ল.সা.গু. b(a<sup>2</sup> − b<sup>2</sup>)", "ii. ভগ্নাংশদ্বয় সমহরবিশিষ্ট", `iii. ভগ্নাংশদ্বয়ের গুণফল ${F("a", "b")}`], subQuestion: SUB, options: O_ROMAN },
+        { id: 46, section: S2, origNo: "২৩", question: `(${F("a", "b")} − 1) ও (1 − ${F("a", "b")}) রাশি দুইটির—`, statements: [`i. হরের গুণফল ${F("a<sup>2</sup>", "b<sup>2</sup>")}`, "ii. যোগফল 0", "iii. ভাগফল −1"], subQuestion: SUB, options: O_ROMAN },
+        { id: 47, section: S2, origNo: "২৪", question: `${F("x", "xyz")} এবং ${F("y", "xyz")} ভগ্নাংশদ্বয়—`, statements: ["i. সমতুল ভগ্নাংশ", `ii. এর পার্থক্য ${F("x − y", "xyz")}`, `iii. যোগফল ${F("x + y", "xyz")}`], subQuestion: SUB, options: O_ROMAN },
+        { id: 48, section: S2, origNo: "২৫", question: "নিচের তথ্যগুলো লক্ষ কর—", statements: [`i. a − ${F("3a", "4")} = ${F("a", "4")}`, `ii. ${F("1", "a + 2")} − ${F("1", "a<sup>2</sup> − 4")} = ${F("a − 3", "a<sup>2</sup> − 4")}`, `iii. ${F("a", "x")} + ${F("b", "xy")} = ${F("a + b", "xy")}`], subQuestion: SUB, options: O_ROMAN_ALT },
+        { id: 49, section: S2, origNo: "২৬", stimulus: `নিচের তথ্য অনুসারে (২৬–২৮) নং প্রশ্নগুলোর উত্তর দাও:<br>${F("a", "x + 1")}, ${F("a", "2x + 2")}, ${F("3a", "x<sup>2</sup> − 1")} তিনটি বীজগণিতীয় রাশি।`, question: "১ম ভগ্নাংশ থেকে ২য় ভগ্নাংশ বিয়োগ করলে বিয়োগফল নিচের কোনটি হয়?", options: [F("1", "2x + 2"), F("2a", "x + 2"), F("a", "x + 1"), F("a", "2(x + 1)")] },
+        { id: 50, section: S2, origNo: "২৭", stimulus: `নিচের তথ্য অনুসারে (২৬–২৮) নং প্রশ্নগুলোর উত্তর দাও:<br>${F("a", "x + 1")}, ${F("a", "2x + 2")}, ${F("3a", "x<sup>2</sup> − 1")} তিনটি বীজগণিতীয় রাশি।`, question: "হর তিনটির ল. সা. গু. নিচের কোনটি?", options: ["2(x<sup>2</sup> − 1)", "(x + 1)<sup>2</sup>(x − 1)", "2(x<sup>2</sup> + 1)", "2(x + 1)"] },
+        { id: 51, section: S2, origNo: "২৮", stimulus: `নিচের তথ্য অনুসারে (২৬–২৮) নং প্রশ্নগুলোর উত্তর দাও:<br>${F("a", "x + 1")}, ${F("a", "2x + 2")}, ${F("3a", "x<sup>2</sup> − 1")} তিনটি বীজগণিতীয় রাশি।`, question: "ভগ্নাংশ তিনটিকে সমহরবিশিষ্ট ভগ্নাংশে রূপান্তর করলে ২য় ভগ্নাংশটি কী হবে?", options: [F("a", "2(x<sup>2</sup> − 1)"), F("a(x − 1)", "2(x<sup>2</sup> − 1)"), F("a(x − 1)", "2(x + 1)"), F("2a(x − 1)", "x<sup>2</sup> − 1")] },
+
+        // বীজগণিত, জ্যামিতি ও পরিসংখ্যান (৫২–৬৩)
+        { id: 52, section: S3, origNo: "১৬", question: "(2x + 3) ও (2x − 3) এর গুণফল কত?", options: ["4x<sup>2</sup> − 9", "4x<sup>2</sup> + 12x − 9", "4x<sup>2</sup> + 2x − 9", "4x<sup>2</sup> + 9"] },
+        { id: 53, section: S3, origNo: "১৭", question: `${F("x<sup>2</sup> + 4x + 4", "x<sup>2</sup> − 4")} কে লঘিষ্ঠ আকারে প্রকাশ করলে হবে—`, options: [F("1", "x + 2"), F("x − 2", "x + 2"), F("1", "x − 2"), F("x + 2", "x − 2")] },
+        { id: 54, section: S3, origNo: "১৮", question: `${F("x − 5", "x<sup>2</sup> − 8x + 15")} ভগ্নাংশটির—`, statements: ["i. হরকে উৎপাদকে বিশ্লেষণ করলে হবে (x − 5)(x − 3)", "ii. লব ও হরের সাধারণ উৎপাদক (x − 5)", `iii. লঘিষ্ঠ আকার ${F("1", "x − 3")}`], subQuestion: SUB, options: O_ROMAN_ALT },
+        { id: 55, section: S3, origNo: "১৯", question: "কোনো সমীকরণের উভয় পক্ষ থেকে সাধারণ উৎপাদক সরাসরি বর্জন করা যায়। একে বলা হয়—", options: ["পক্ষান্তর বিধি", "যোগের বর্জন বিধি", "প্রতিসাম্য বিধি", "গুণের বর্জন বিধি"] },
+        { id: 56, section: S3, origNo: "২০", question: "যেহেতু এর সাংকেতিক চিহ্ন কোনটি?", options: ["∵", "∴", "∥", "≅"] },
+        { id: 57, section: S3, origNo: "২১", question: "দুটি সরলরেখার একটি যেকোনো দুটি বিন্দু থেকে অপরটির লম্ব দূরত্ব সমান হলে রেখাদ্বয় পরস্পর কেমন হবে?", options: ["সমান্তরাল", "অসমান্তরাল", "লম্ব", "ছেদ করবে"] },
+        { id: 58, section: S3, origNo: "২৩", question: `${F("x", "2")} + 1 = 3 এর সমাধান নিচের কোনটি?`, options: ["1", "4", "6", "8"] },
+        { id: 59, section: S3, origNo: "২৬", question: "সর্বসমতা নির্ণয়ের জন্য কোন পদ্ধতিটি গ্রহণ করা হয়?", options: ["সমপাতন", "পাশাপাশি স্থাপন", "উপরিপাতন", "কোনটিই নয়"] },
+        { id: 60, section: S3, origNo: "২৭", question: "একটি ত্রিভুজ যদি অপর একটি ত্রিভুজের হুবহু সমান হয় তবে তা কী হবে?", options: ["সদৃশ", "সর্বসম", "সমান", "অসদৃশ"] },
+        { id: 61, section: S3, origNo: "২৮", question: "গণসংখ্যা আয়তলেখ বলতে বোঝায়—", statements: ["i. স্তম্ভ লেখ", "ii. আয়তলেখ", "iii. গণসংখ্যা সারণির লেখচিত্র"], subQuestion: SUB, options: O_ROMAN },
+        { id: 62, section: S3, origNo: "২৯", question: "মানের ঊর্ধ্বক্রম বা অধঃক্রম অনুযায়ী সাজানো উপাত্তকে কী বলে?", options: ["অবিন্যস্ত উপাত্ত", "প্রাথমিক উপাত্ত", "বিন্যস্ত উপাত্ত", "মাধ্যমিক উপাত্ত"] },
+        { id: 63, section: S3, origNo: "৩০", question: "পরিসংখ্যানের কোন উপাত্তের নির্ভরযোগ্যতা অনেক বেশি?", options: ["পরোক্ষ উপাত্ত", "অবিন্যস্ত উপাত্ত", "প্রত্যক্ষ উপাত্ত", "মাধ্যমিক উপাত্ত"] },
+
+        // তথ্য ও উপাত্ত (পরিসংখ্যান) (৬৪–৮৯)
+        { id: 64, section: S4, origNo: "৩১", question: "৮, ১২, ১৬, ২০, ২৪, সংখ্যাগুলোর গড় কত?", options: ["১৩", "১৪", "১৫", "১৬"] },
+        { id: 65, section: S4, origNo: "৩২", question: "জানুয়ারি মাসের ৫ দিনের তাপমাত্রা ২০°, ১৮°, ২৪°, ১১°, ১২° সেলসিয়াস। উপাত্তটির পরিসর কত?", options: ["১১", "১২", "২০", "১৪"] },
+        { id: 66, section: S4, origNo: "৩৩", question: "১০, ১২, ১১, ৯, ১৮, ১৩, ১৫ সংখ্যাগুলোর মধ্যক কত?", options: ["৯", "১১", "১২", "১৩"] },
+        { id: 67, section: S4, origNo: "৩৪", question: "সর্বনিম্ন সংখ্যা ৪৬ ও সর্বোচ্চ সংখ্যা ১০০ এবং শ্রেণি ব্যবধান ৫ হলে, শ্রেণি সংখ্যা কত?", options: ["১০", "১১", "১২", "১৪"] },
+        { id: 68, section: S4, origNo: "৩৫", question: "১১৩, ১২২, ১১৯, ১৩২, ১৪৮, ১০৯, ৯৯ উপাত্তগুলোর মধ্যক কোনটি?", options: ["১১৩", "১১৯", "১৩২", "১২২"] },
+        { id: 69, section: S4, origNo: "৩৬", question: "৭, ৭, ৮, ৮, ৯, ৯, ৬, ৫, ৭, ৫, ৬ সংখ্যাগুলোর প্রচুরক কত?", options: ["৮", "৯", "৬", "৭"] },
+        { id: 70, section: S4, origNo: "৩৭", question: "৩০, ৩২, ৩১, ৩৫, ৪০, ৩৫ উপাত্তগুলোর শ্রেণিব্যাপ্তি ৫ হলে, শ্রেণিসংখ্যা কত?", options: ["৩", "২", "১", "৪"] },
+        { id: 71, section: S4, origNo: "৩৮", question: "২৩, ২৪, ২৬, ২৪, ২৩, ২৪, ২৮, ২৩, ২৫ উপাত্তগুলোর প্রচুরক কত?", options: ["২৩, ২৪", "২৩, ২৮", "২৪, ২৫", "২৪, ২৬"] },
+        { id: 72, section: S4, origNo: "৩৯", question: "১–২০ পর্যন্ত মৌলিক সংখ্যাগুলোর মধ্যক কত?", options: ["৭", "৮.৫", "৯", "১১"] },
+        { id: 73, section: S4, origNo: "৪০", question: "১৩, ১০, ১২, ১৬, ১৫, ২৫, ১৯ সংখ্যাগুলোর মধ্যক কত?", options: ["১২", "১৩", "১৬", "১৫"] },
+        { id: 74, section: S4, origNo: "৪১", question: "২৩, ২৫, ৭৬, ৫৬, ৭৪, ৫৭, ১২, ৭৫ এর প্রচুরক কত?", options: ["৭৬", "৭৫", "০", "নাই"] },
+        { id: 75, section: S4, origNo: "৪২", question: "কোনো উপাত্তের পরিসর ৫৮ ও শ্রেণিব্যাপ্তি ১০ হলে, শ্রেণিসংখ্যা কত?", options: ["১০", "৮", "৬", "৫"] },
+        { id: 76, section: S4, origNo: "৪৩", table: T(["শ্রেণি", "৬০–৬৯", "৭০–৭৯", "৮০–৮৯", "৯০–৯৯"], [["গণসংখ্যা", "৫", "৮", "১২", "৩"]]), question: "প্রচুরক শ্রেণির উচ্চসীমা কত?", options: ["৭০", "৭৯", "৮০", "৮৯"] },
+        { id: 77, section: S4, origNo: "৪৪", question: "উপাত্তের চলকের সংখ্যা n হলে এবং n বিজোড় সংখ্যা হলে, মধ্যক হবে নিচের কোনটি?", options: [`${F("n + ৩", "২")} তম পদ`, `${F("n + ১", "২")} তম পদ`, `${F("n − ১", "২")} তম পদ`, `${F("n + ২", "২")} তম পদ`] },
+        { id: 78, section: S4, origNo: "৪৫", question: "কোনটি অঙ্কনের জন্য অবিচ্ছিন্ন শ্রেণিব্যাপ্তি প্রয়োজন?", options: ["রেখাচিত্র", "আয়তলেখ", "গণসংখ্যা বহুভুজ", "অজিভ রেখা"] },
+        { id: 79, section: S4, origNo: "৪৬", question: "আয়তলেখের ক্ষেত্রে x অক্ষে থাকে কোনটি?", options: ["গণসংখ্যা", "শ্রেণি মধ্যমান", "শ্রেণিব্যাপ্তি", "ট্যালি"] },
+        { id: 80, section: S4, origNo: "৪৭", question: "একটি গণসংখ্যা সারণির লেখচিত্রে y-অক্ষ বরাবর কোনটি নেওয়া হয়?", options: ["শ্রেণিব্যাপ্তি", "গণসংখ্যা", "মধ্যমা", "প্রচুরক"] },
+        { id: 81, section: S4, origNo: "৪৮", question: "৫ জন শিক্ষার্থীর বয়স (বছরে) ১২, ১২, ১৩, ১৪, ১৪। প্রদত্ত উপাত্তসমূহ—", statements: ["i. বিন্যস্ত", "ii. মানের অধঃক্রম অনুসারে সাজানো", "iii. মানের ঊর্ধ্বক্রম অনুসারে সাজানো"], subQuestion: SUB, options: O_ROMAN },
+        { id: 82, section: S4, origNo: "৪৯", table: T(["শ্রেণিব্যাপ্তি", "৪১–৫০", "৫১–৬০", "৬১–৭০", "৭১–৮০", "৮১–৯০"], [["গণসংখ্যা", "৪", "৬", "১০", "৮", "৬"]]), question: "উপরের সারণিতে—", statements: ["i. শ্রেণিব্যাপ্তি ৯।", "ii. প্রচুরক শ্রেণি ৬১–৭০।", "iii. ২য় শ্রেণির মধ্যবিন্দু ৫৫.৫।"], subQuestion: SUB, options: O_ROMAN },
+        { id: 83, section: S4, origNo: "৫০", question: "কোনো পরিসংখ্যান লেখচিত্রের মাধ্যমে প্রকাশ করা হয়—", statements: ["i. সহজে বোঝার জন্য", "ii. দ্রুত সিদ্ধান্ত নেওয়ার জন্য", "iii. চিত্তাকর্ষক করার জন্য"], subQuestion: SUB, options: O_ROMAN },
+        { id: 84, section: S4, origNo: "৫১", question: "৪, ৬, ৯, ৮, ১০, ১৩, ৬ সংখ্যাগুলোর—", statements: ["i. গড় ৮", "ii. মধ্যক ৮", "iii. পরিসর ৯"], subQuestion: SUB, options: O_ROMAN },
+        { id: 85, section: S4, origNo: "৫২", table: T(["শ্রেণিব্যাপ্তি", "৫১–৫৫", "৫৬–৬০", "৬১–৬৫", "৬৬–৭০", "৭১–৭৫"], [["গণসংখ্যা", "৪", "৬", "১০", "৮", "৬"]]), question: "উপরের সারণিতে—", statements: ["i. শ্রেণিব্যাপ্তি ৪।", "ii. প্রচুরক শ্রেণি ৬১–৬৫।", "iii. ২য় শ্রেণির উচ্চসীমা ৬০।"], subQuestion: SUB, options: O_ROMAN },
+        { id: 86, section: S4, origNo: "৫৩", question: "গণসংখ্যা আয়তলেখ আঁকার ধাপসমূহ—", statements: ["i. শ্রেণিব্যাপ্তি x-অক্ষ বরাবর লেখা হয়", "ii. y-অক্ষ বরাবর গণসংখ্যার মান নেওয়া হয়", "iii. উভয় আয়তের অক্ষের জন্য একই অথবা পৃথক সুবিধাজনক স্কেল নেওয়া যায়"], subQuestion: SUB, options: O_ROMAN },
+        { id: 87, section: S4, origNo: "৫৪", question: "পরিসংখ্যানে আয়তলেখ ব্যবহার করা হয়—", statements: ["i. চিত্র দেখে সহজে ধারণা পাওয়া যায়", "ii. বুঝতে সুবিধা হয়", "iii. সহজেই হিসাব করা যায়"], subQuestion: SUB, options: O_ROMAN },
+        { id: 88, section: S4, origNo: "৫৫", stimulus: "নিচের তথ্যের আলোকে (৫৫–৫৭) নং প্রশ্নের উত্তর দাও।<br>একটি দলের সদস্যদের বয়স ১৭, ১৬, ১৫, ২০, ১৮, ২১, ১৮, ১৯, ১৭ ও ১৮ বছর", question: "দলের সদস্যদের মধ্যে সর্ব কনিষ্ঠ সদস্যের বয়স কত?", options: ["১৪ বছর", "১৫ বছর", "১৬ বছর", "১৮ বছর"] },
+        { id: 89, section: S4, origNo: "৫৬", stimulus: "নিচের তথ্যের আলোকে (৫৫–৫৭) নং প্রশ্নের উত্তর দাও।<br>একটি দলের সদস্যদের বয়স ১৭, ১৬, ১৫, ২০, ১৮, ২১, ১৮, ১৯, ১৭ ও ১৮ বছর", question: "সদস্যদের বয়সের পরিসর কত?", options: ["৪", "৫", "৬", "৭"] },
+
+        // সমন্বিত মডেল টেস্ট (৯০–১১৬)
+        { id: 90, section: S5, origNo: "১", question: "△ABC ≅ △DEF, AB = DE, AC = DF, ∠E = 70°, ∠F = 80° হলে ∠A = কত?", options: ["30°", "45°", "60°", "90°"] },
+        { id: 91, section: S5, origNo: "২", question: "৫ কেজি পানির আয়তন—", statements: ["i. ৫ ঘন ডেসি মিটার", "ii. ৫০ লিটার", "iii. ৩০৫.১২ ঘন ইঞ্চি (প্রায়)"], subQuestion: SUB, options: O_ROMAN },
+        { id: 92, section: S5, origNo: "৩", question: "ত্রিভুজাকার ক্ষেত্রের ক্ষেত্রফল ২৮০ বর্গমিটার এবং উচ্চতা ২৮ মিটার হলে, ভূমির পরিমাণ কত মিটার?", options: ["১১২০০", "২০", "১০", "৫"] },
+        { id: 93, section: S5, origNo: "৪", question: "৮ কি.মি. ৯ সে.মি. = কত মিটার?", options: ["৮.৯", "৮০০.৯", "৮০০০.০০৯", "৮০০০.০৯"] },
+        { id: 94, section: S5, origNo: "৫", question: "△PQR এর ∠QPR = ∠PQR = 60° এবং PQ = 2 সেমি। ত্রিভুজটির পরিসীমা কত সেমি?", options: ["6", "9", "10", "12"] },
+        { id: 95, section: S5, origNo: "৬", question: "২৫ : ৯ এর দ্বিভাজিত অনুপাত কত?", options: ["৫ : ৩", "৮ : ৭", "৩ : ৫", "৯ : ২৫"] },
+        { id: 96, section: S5, origNo: "৭", question: "একটি ক্রমিক সমানুপাতের প্রান্তীয় রাশিদ্বয়ের গুণফল ৩৬ এবং ১ম রাশি ৩ হলে ক্রমিক সমানুপাতিটি কত?", options: ["৩ : ৬ : ১৮", "৩ : ৬ : : ৬ : ১২", "১২ : ৬ : : ৩ : ৬", "৬ : ৯ : ১২"] },
+        { id: 97, section: S5, origNo: "৮", question: "3x + 2 = 0 সমীকরণের লেখচিত্র একটি—", options: ["ত্রিভুজ", "সরলরেখা", "চতুর্ভুজ", "বৃত্ত"] },
+        { id: 98, section: S5, origNo: "৯", question: `a + ${F("1", "a")} = √2 হলে a<sup>2</sup> + ${F("1", "a<sup>2</sup>")} এর মান কত?`, options: ["2", "4", "0", "8"] },
+        { id: 99, section: S5, origNo: "১০", question: "a + b = 5 এবং a − b = 3 হলে, 2(a<sup>2</sup> + b<sup>2</sup>) এর মান কত?", options: ["21", "24", "28", "34"] },
+        { id: 100, section: S5, origNo: "১১", question: `${F("1", "x + 3")} থেকে ${F("1", "x<sup>2</sup> − 9")} বিয়োগ করলে বিয়োগফল কত হবে?`, options: [F("x − 2", "x<sup>2</sup> − 9"), F("x − 3", "x<sup>2</sup> − 9"), F("x − 4", "x<sup>2</sup> − 9"), F("x + 4", "x<sup>2</sup> − 9")] },
+        { id: 101, section: S5, origNo: "১৪", question: "একটি কলমের ক্রয়মূল্য ৭ টাকা ও বিক্রয়মূল্য ১০ টাকা—", statements: ["i. ক্ষতি ৩ টাকা", "ii. লাভ ৩ টাকা", `iii. লাভ ৪২${F("৬", "৭")}% টাকা`], subQuestion: SUB, options: O_ROMAN },
+        { id: 102, section: S5, origNo: "১৫", question: "রাকিব একটি প্যান্ট ৮০০ টাকায় কিনে ৫% ভ্যাট দিল। তাকে ভ্যাট বাবদ কত টাকা দিতে হয়েছিল?", options: ["২০", "৩০", "৪০", "৫০"] },
+        { id: 103, section: S5, origNo: "১৬", question: "কোন বিন্দুটি y অক্ষের উপর অবস্থিত?", options: ["(−4, 0)", "(0, −4)", "(2, 0)", "(−2, −3)"] },
+        { id: 104, section: S5, origNo: "১৭", question: "x + a, x<sup>2</sup> − a<sup>2</sup>, x<sup>2</sup> + 2ax + a<sup>2</sup> রাশিগুলো—", statements: ["i. গ.সা.গু. x + a", "ii. ল.সা.গু (x + a)<sup>2</sup> (x − a)", "iii. একটি সাধারণ গুণনীয়ক x − a"], subQuestion: SUB, options: O_ROMAN },
+        { id: 105, section: S5, origNo: "১৮", question: "(4x<sup>2</sup> − y<sup>2</sup>) রাশিটি নিচের কোনটি দ্বারা নিঃশেষে বিভাজ্য?", options: ["4x − y", "2x + y", "4x + y", "x + 2y"] },
+        { id: 106, section: S5, origNo: "১৯", stimulus: "নিচের তথ্যের আলোকে (১৯ ও ২০) নং প্রশ্নের উত্তর দাও:<br>x<sup>2</sup> − 9 এবং x<sup>2</sup> − 9x + 18 দুটি রাশি।", question: "রাশি দুটির—", statements: ["i. গ. সা. গু (x − 3)", "ii. ল. সা. গু (x<sup>2</sup> − 9)(x − 6)", `iii. ${F("২য় রাশি", "১ম রাশি")} = ${F("x + 3", "x − 6")}`], subQuestion: SUB, options: O_ROMAN_ALT },
+        { id: 107, section: S5, origNo: "২০", stimulus: "নিচের তথ্যের আলোকে (১৯ ও ২০) নং প্রশ্নের উত্তর দাও:<br>x<sup>2</sup> − 9 এবং x<sup>2</sup> − 9x + 18 দুটি রাশি।", question: "(১ম রাশি − ২য় রাশি) = 0 হলে, x এর মান কত?", options: ["1", "2", "3", "4"] },
+        { id: 108, section: S5, origNo: "২১", question: "৫, ৭, ৮, ৮, ৯, ১০; প্রদত্ত উপাত্তের—", statements: ["i. বৃহত্তম মান ১০", "ii. পরিসর ৬", "iii. গণসংখ্যা ৬"], subQuestion: SUB, options: O_ROMAN },
+        { id: 109, section: S5, origNo: "২২", stimulus: "নিচের তথ্যের আলোকে (২২ ও ২৩) নং প্রশ্নের উত্তর দাও:<br>৪০ জন লোক ৩০ দিনে একটি বাড়ি তৈরি করতে পারে। ২০ দিন পর খারাপ আবহাওয়ার কারণে কাজটি ২ দিন বন্ধ ছিল।", question: "২০ দিনে কাজটির কত অংশ সম্পন্ন হলো?", options: [F("১", "২"), F("১", "৩"), F("২", "৩"), F("৩", "২")] },
+        { id: 110, section: S5, origNo: "২৩", stimulus: "নিচের তথ্যের আলোকে (২২ ও ২৩) নং প্রশ্নের উত্তর দাও:<br>৪০ জন লোক ৩০ দিনে একটি বাড়ি তৈরি করতে পারে। ২০ দিন পর খারাপ আবহাওয়ার কারণে কাজটি ২ দিন বন্ধ ছিল।", question: "বাকি সময়ে বাকি অংশ কাজটি সম্পন্ন করতে অতিরিক্ত কত জন শ্রমিক লাগবে?", options: ["২০", "১৫", "১০", "৫"] },
+        { id: 111, section: S5, origNo: "২৪", question: "একটি ইঞ্জিন চালিত নৌকার প্রকৃত বেগ স্রোতের বেগের তিনগুণ। স্রোতের অনুকূলে নৌকার কার্যকরী বেগ ঘণ্টায় ৪০ কি.মি. হলে নৌকার প্রকৃত বেগ ঘণ্টায় কত কি.মি.?", options: ["১০", "২০", "৩০", "৪০"] },
+        { id: 112, section: S5, origNo: "২৫", question: "১০, ১২, ১১, ৯, ১৮, ১৩, ১৫ সংখ্যাগুলোর মধ্যক কত?", options: ["৯", "১১", "১২", "১৩"] },
+        { id: 113, section: S5, origNo: "২৬", table: T(["শ্রেণি", "৬০–৬৯", "৭০–৭৯", "৮০–৮৯", "৯০–৯৯"], [["গণসংখ্যা", "৫", "৮", "১২", "৩"]]), question: "প্রচুরক শ্রেণির উচ্চসীমা কত?", options: ["৭০", "৭৯", "৮০", "৮৯"] },
+        { id: 114, section: S5, origNo: "২৭", question: `একটি ফলের বাগানে লিচুর ${F("১", "৩")} অংশ আম আছে। ঐ বাগানে আম ও লিচুর মোট সংখ্যা 124 টি হলে কতটি লিচু আছে?`, options: ["91", "92", "93", "94"] },
+        { id: 115, section: S5, origNo: "২৮", question: "△ABC-এ ∠A = 55°, ∠B = 35° হলে, ত্রিভুজটি কোন ধরনের?", options: ["সমকোণী", "সূক্ষ্মকোণী", "স্থূলকোণী", "সমবাহু"] },
+        { id: 116, section: S5, origNo: "২৯", question: "দুইটি সদৃশ চতুর্ভুজের ক্ষেত্রে কোনটি সঠিক?", options: ["একটি বাহু সমানুপাতিক", "দুটি বাহু সমানুপাতিক", "তিনটি বাহু সমানুপাতিক", "অনুরূপ বাহুগুলো সমানুপাতিক"] },
+
+        // স্থানাঙ্কের ধারণা ও বিন্দুপাতন (১১৭–১৩৫)
+        { id: 117, section: S6, origNo: "১", question: "রেনে দেকার্তের স্থানাঙ্কের ধারণায় দুইটি রেখা পরস্পরকে কত ডিগ্রি কোণে ছেদ করে?", options: ["45", "60", "90", "120"] },
+        { id: 118, section: S6, origNo: "২", question: "নিচের কোন গণিতবিদ সর্বপ্রথম স্থানাঙ্কের ধারণা দেন?", options: ["পিথাগোরাস", "রেনে দেকার্তে", "আর্কিমেডিস", "জন নেপিয়ার"] },
+        { id: 119, section: S6, origNo: "৩", question: "মূল বিন্দুর স্থানাঙ্ক কোনটি?", options: ["(−1, −1)", "(−1, 0)", "(0, 0)", "(1, 0)"] },
+        { id: 120, section: S6, origNo: "৪", question: "y-অক্ষের উপর অবস্থিত কোনো বিন্দুর ভুজ কত?", options: ["1", "0", "−1", "2"] },
+        { id: 121, section: S6, origNo: "৫", question: "কোন বিন্দুটি y অক্ষের উপর অবস্থিত?", options: ["(−4, 0)", "(0, −4)", "(1, 0)", "(−2, −3)"] },
+        { id: 122, section: S6, origNo: "৬", question: "(−3, 5) বিন্দুটি কোন চতুর্ভাগে অবস্থিত?", options: ["১ম", "২য়", "৩য়", "৪র্থ"] },
+        { id: 123, section: S6, origNo: "৭", question: "(0, −5) বিন্দুটি কোথায় অবস্থিত?", options: ["২য় চতুর্ভাগে", "৪র্থ চতুর্ভাগে", "x-অক্ষে", "y-অক্ষে"] },
+        { id: 124, section: S6, origNo: "৮", question: "(7, −491) বিন্দুটি কোন চতুর্ভাগে?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"] },
+        { id: 125, section: S6, origNo: "৯", question: "(2, −2) বিন্দুটি কোন চতুর্ভাগে অবস্থিত?", options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"] },
+        { id: 126, section: S6, origNo: "১০", question: `A(−8, −${F("1", "2")}) বিন্দুটি ছক কাগজের কোন চতুর্ভাগে অবস্থিত?`, options: ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"] },
+        { id: 127, section: S6, origNo: "১১", question: "লেখ অঙ্কনের ক্ষেত্রে কোন চতুর্ভাগের ভুজ ও কোটির মান ঋণাত্মক?", options: ["১ম", "২য়", "৩য়", "৪র্থ"] },
+        { id: 128, section: S6, origNo: "১২", question: "x অক্ষের উপর লম্ব একটি রেখা y অক্ষ হতে 7 একক ডানে অবস্থিত। রেখাটির উপর অবস্থিত সকল বিন্দুর ভুজ কত?", options: ["−7", "7", `−${F("1", "7")}`, F("1", "7")] },
+        { id: 129, section: S6, origNo: "১৩", question: "ছক কাগজে (3, −1) কোন চতুর্ভাগে অবস্থিত?", options: ["১ম", "২য়", "৩য়", "৪র্থ"] },
+        { id: 130, section: S6, origNo: "১৪", question: "(6, 5) বিন্দুটি x অক্ষ হতে কত একক দূরত্বে অবস্থান করছে?", options: ["6", "5", "4", "3"] },
+        { id: 131, section: S6, origNo: "১৫", question: "(−7, 3) বিন্দুটি y অক্ষ হতে কত দূরে অবস্থান করবে?", options: ["−7 একক", "7 একক", "−3 একক", "3 একক"] },
+        { id: 132, section: S6, origNo: "১৬", question: "কোনো বিন্দুর স্থানাঙ্ক (3, 2) হলে—", statements: ["i. বিন্দুটির ভুজ 3", "ii. বিন্দুটি প্রথম চতুর্ভাগে অবস্থিত", "iii. বিন্দুটি y অক্ষের উপর অবস্থিত"], subQuestion: SUB, options: O_ROMAN_ALT },
+        { id: 133, section: S6, origNo: "১৭", question: "কোনো নির্দিষ্ট বিন্দু O এর সাপেক্ষে লিজার অবস্থান (5, 4) হলে লিজা O বিন্দু থেকে—", statements: ["i. আনুভূমিক রেখা বরাবর 5 একক দূরে।", "ii. উল্লম্ব রেখা বরাবর 4 একক দূরে।", "iii. 5 একক দূরে।"], subQuestion: SUB, options: O_ROMAN },
+        { id: 134, section: S6, origNo: "১৮", question: "ছক কাগজে XOX' ও YOY' দুইটি পরস্পরছেদী সরলরেখা হলে—", statements: ["i. ১ম চতুর্ভাগে (+, +)", "ii. ২য় চতুর্ভাগে (−, +)", "iii. ৪র্থ চতুর্ভাগ (−, −)"], subQuestion: SUB, options: O_ROMAN_ALT },
+        { id: 135, section: S6, origNo: "১৯", question: "ছক কাগজের স্থানাঙ্ক ব্যবস্থায়—", statements: [`i. A(${F("1", "2")}, −${F("1", "2")}) বিন্দু হতে x অক্ষের দূরত্ব ${F("1", "2")}`, "ii. B(−1, −2) বিন্দুটি ৩য় চতুর্ভাগে অবস্থিত", "iii. (0, 0), (1, 1) ও (2, 2) সমরেখ নয়"], subQuestion: SUB, options: O_ROMAN_ALT }
+      ];
+
+      // =========================================================================
+      // SEPARATE ANSWER KEY (Isolated; never displayed before exam submission)
+      // =========================================================================
+      const ANSWER_KEY = {
+        1:2,2:1,3:1,4:3,5:0,6:1,7:3,8:0,9:0,10:3,11:1,12:0,13:1,14:1,15:1,
+        16:0,17:0,18:1,19:1,20:0,21:2,22:2,23:0,24:2,25:3,26:1,27:1,28:1,29:0,
+        30:3,31:1,32:2,33:0,34:0,35:2,36:1,37:1,38:0,39:0,40:1,41:1,42:1,43:2,
+        44:3,45:1,46:2,47:2,48:0,49:3,50:0,51:1,52:0,53:3,54:3,55:3,56:0,57:0,
+        58:1,59:2,60:1,61:2,62:2,63:2,64:3,65:3,66:2,67:1,68:1,69:3,70:0,71:0,
+        72:2,73:3,74:3,75:2,76:3,77:1,78:1,79:2,80:1,81:1,82:2,83:3,84:0,85:2,
+        86:3,87:0,88:1,89:3,90:0,91:1,92:1,93:3,94:0,95:0,96:1,97:1,98:2,99:3,
+        100:2,101:2,102:2,103:1,104:0,105:1,106:0,107:2,108:3,109:2,110:2,111:2,
+        112:2,113:3,114:2,115:0,116:3,117:2,118:1,119:2,120:1,121:1,122:1,123:3,
+        124:3,125:3,126:2,127:2,128:1,129:3,130:1,131:1,132:0,133:0,134:0,135:0
+      };
+
+      // =========================================================================
+      // PERSISTENT STATE MANAGEMENT (LocalStorage)
+      // =========================================================================
+      function loadSavedData() {
+        try {
+          const raw = localStorage.getItem(CONFIG.storageKey);
+          if (!raw) return { attempts: [] };
+          const parsed = JSON.parse(raw);
+          return parsed && Array.isArray(parsed.attempts) ? parsed : { attempts: [] };
+        } catch (err) {
+          return { attempts: [] };
+        }
+      }
+
+      function saveSavedData(data) {
+        try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(data)); } catch (err) {}
+      }
+
+      let savedData = loadSavedData();
+      let examState = { inProgress: false, currentIndex: 0, answers: {}, sectionFilter: "ALL" };
+      let viewingAttemptIndex = 0;
+
+      // =========================================================================
+      // DOM ELEMENTS
+      // =========================================================================
+      const $ = (id) => document.getElementById(id);
+      const startScreen = $("start-screen");
+      const examScreen = $("exam-screen");
+      const resultScreen = $("result-screen");
+
+      const startTotalQ = $("start-total-q");
+      const startFullMarks = $("start-full-marks");
+      const startAttemptsLeft = $("start-attempts-left");
+      const startActions = $("start-actions");
+
+      const liveAttemptBadge = $("live-attempt-badge");
+      const liveAnsweredCount = $("live-answered-count");
+      const liveRemainingCount = $("live-remaining-count");
+      const liveTotalCount = $("live-total-count");
+      const examProgressFill = $("exam-progress-fill");
+      const examProgressPct = $("exam-progress-pct");
+
+      const questionCard = $("question-card");
+      const qNumberBadge = $("q-number-badge");
+      const qSectionTag = $("q-section-tag");
+      const qBodyContainer = $("q-body-container");
+      const clearChoiceBtn = $("clear-choice-btn");
+      const prevBtn = $("prev-btn");
+      const nextBtn = $("next-btn");
+
+      const navGrid = $("nav-grid");
+      const navCountMini = $("nav-count-mini");
+      const sectionFilterSelect = $("section-filter-select");
+
+      const confirmModal = $("confirm-modal");
+      const mTotal = $("m-total");
+      const mAnswered = $("m-answered");
+      const mUnanswered = $("m-unanswered");
+      const cancelSubmitBtn = $("cancel-submit-btn");
+      const confirmSubmitBtn = $("confirm-submit-btn");
+
+      const resultLockBannerWrap = $("result-lock-banner-wrap");
+      const attemptSwitcher = $("attempt-switcher");
+      const resAttemptLabel = $("res-attempt-label");
+      const scoreRingProgress = $("score-ring-progress");
+      const resAnimatedScore = $("res-animated-score");
+      const resAnimatedTotal = $("res-animated-total");
+      const resAnimatedPct = $("res-animated-pct");
+      const resPerfBadge = $("res-perf-badge");
+      const resPerfDesc = $("res-perf-desc");
+      const resPerfMeter = $("res-perf-meter");
+
+      const statTotalQ = $("stat-total-q");
+      const statFullMarks = $("stat-full-marks");
+      const statObtained = $("stat-obtained");
+      const statCorrect = $("stat-correct");
+      const statWrong = $("stat-wrong");
+      const statUnanswered = $("stat-unanswered");
+      const statPercent = $("stat-percent");
+
+      const whatsappShareBtn = $("whatsapp-share-btn");
+      const resultSecondAttemptBtn = $("result-second-attempt-btn");
+      const backToStartBtn = $("back-to-start-btn");
+
+      const reviewFilterTabs = $("review-filter-tabs");
+      const reviewList = $("review-list");
+
+      function showScreen(screenEl) {
+        [startScreen, examScreen, resultScreen].forEach((s) => s.classList.remove("active"));
+        screenEl.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // =========================================================================
+      // START PAGE
+      // =========================================================================
+      function renderStartPage() {
+        savedData = loadSavedData();
+        const used = savedData.attempts.length;
+        const left = Math.max(0, CONFIG.maxAttempts - used);
+        const total = QUESTIONS.length;
+
+        startTotalQ.textContent = toBn(total) + " টি";
+        startFullMarks.textContent = toBn(total);
+        startAttemptsLeft.textContent = left > 0 ? toBn(left) + " বার" : "০ বার (সম্পন্ন)";
+        startActions.innerHTML = "";
+
+        if (used >= CONFIG.maxAttempts) {
+          const lockDiv = document.createElement("div");
+          lockDiv.className = "lock-banner";
+          lockDiv.innerHTML = `
+            <div class="lock-title">🔒 আপনার পরীক্ষার সর্বোচ্চ দুটি সুযোগ সম্পন্ন হয়েছে।</div>
+            <p>একই ডিভাইস ও ব্রাউজার থেকে তৃতীয়বার পরীক্ষা শুরু করা যাবে না। নিচে থেকে আপনার পূর্ববর্তী ফলাফলগুলো দেখতে পারেন।</p>
+          `;
+          startActions.appendChild(lockDiv);
+
+          const btnRow = document.createElement("div");
+          btnRow.className = "btn-row";
+          savedData.attempts.forEach((att, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = idx === savedData.attempts.length - 1 ? "btn btn-primary" : "btn btn-outline";
+            btn.textContent = `📊 ${idx === 0 ? "১ম" : "২য়"} প্রচেষ্টার ফলাফল দেখুন (${toBn(att.obtained)}/${toBn(att.total)})`;
+            btn.addEventListener("click", () => openResultDashboard(idx));
+            btnRow.appendChild(btn);
+          });
+          startActions.appendChild(btnRow);
+        } else if (used === 1) {
+          const infoNote = document.createElement("p");
+          infoNote.style.cssText = "color:#4338ca; font-weight:700; text-align:center;";
+          infoNote.textContent = `আপনার ১ম প্রচেষ্টা সম্পন্ন হয়েছে (প্রাপ্ত নম্বর: ${toBn(savedData.attempts[0].obtained)}/${toBn(savedData.attempts[0].total)})। এখন আপনার ২য় ও শেষ প্রচেষ্টার সুযোগ রয়েছে।`;
+          startActions.appendChild(infoNote);
+
+          const btnRow = document.createElement("div");
+          btnRow.className = "btn-row";
+
+          const startBtn = document.createElement("button");
+          startBtn.type = "button";
+          startBtn.className = "btn btn-primary btn-lg";
+          startBtn.textContent = "🚀 ২য় প্রচেষ্টা শুরু করুন (Start Exam)";
+          startBtn.addEventListener("click", startExam);
+
+          const viewPrevBtn = document.createElement("button");
+          viewPrevBtn.type = "button";
+          viewPrevBtn.className = "btn btn-outline btn-lg";
+          viewPrevBtn.textContent = "📊 ১ম প্রচেষ্টার ফলাফল দেখুন";
+          viewPrevBtn.addEventListener("click", () => openResultDashboard(0));
+
+          btnRow.appendChild(startBtn);
+          btnRow.appendChild(viewPrevBtn);
+          startActions.appendChild(btnRow);
+        } else {
+          const startBtn = document.createElement("button");
+          startBtn.type = "button";
+          startBtn.className = "btn btn-primary btn-lg";
+          startBtn.textContent = "🚀 পরীক্ষা শুরু করুন (Start Exam)";
+          startBtn.addEventListener("click", startExam);
+          startActions.appendChild(startBtn);
+        }
+      }
+
+      // =========================================================================
+      // EXAM ENGINE
+      // =========================================================================
+      function populateSectionFilter() {
+        const sections = [];
+        const counts = {};
+        QUESTIONS.forEach((q) => {
+          if (!counts[q.section]) { sections.push(q.section); counts[q.section] = 0; }
+          counts[q.section]++;
+        });
+        sectionFilterSelect.innerHTML = `<option value="ALL">সকল অধ্যায় (${toBn(QUESTIONS.length)}টি প্রশ্ন)</option>`;
+        sections.forEach((sec) => {
+          const opt = document.createElement("option");
+          opt.value = sec;
+          opt.textContent = `${sec} (${toBn(counts[sec])}টি)`;
+          sectionFilterSelect.appendChild(opt);
+        });
+      }
+
+      function startExam() {
+        savedData = loadSavedData();
+        if (savedData.attempts.length >= CONFIG.maxAttempts) {
+          renderStartPage();
+          return;
+        }
+        examState = { inProgress: true, currentIndex: 0, answers: {}, sectionFilter: "ALL" };
+        sectionFilterSelect.value = "ALL";
+        const attemptNo = savedData.attempts.length + 1;
+        liveAttemptBadge.textContent = `প্রচেষ্টা: ${attemptNo === 1 ? "১ম" : "২য়"}`;
+        liveTotalCount.textContent = `মোট প্রশ্ন: ${toBn(QUESTIONS.length)}`;
+
+        showScreen(examScreen);
+        updateLiveStatus();
+        renderNavGrid();
+        renderCurrentQuestion();
+      }
+
+      function updateLiveStatus() {
+        const total = QUESTIONS.length;
+        const answeredCount = Object.keys(examState.answers).length;
+        const remainingCount = total - answeredCount;
+        const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+        liveAnsweredCount.textContent = `উত্তর দেওয়া হয়েছে: ${toBn(answeredCount)}`;
+        liveRemainingCount.textContent = `বাকি রয়েছে: ${toBn(remainingCount)}`;
+        navCountMini.textContent = `${toBn(answeredCount)}/${toBn(total)}`;
+        examProgressFill.style.width = `${pct}%`;
+        examProgressPct.textContent = `${toBn(pct)}%`;
+      }
+
+      function renderNavGrid() {
+        navGrid.innerHTML = "";
+        const frag = document.createDocumentFragment();
+        QUESTIONS.forEach((q, idx) => {
+          if (examState.sectionFilter !== "ALL" && q.section !== examState.sectionFilter) return;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-btn";
+          btn.textContent = toBn(q.id);
+          btn.title = `প্রশ্ন ${toBn(q.id)} (${q.section})`;
+          if (examState.answers[q.id] !== undefined) btn.classList.add("answered");
+          if (idx === examState.currentIndex) btn.classList.add("current");
+          btn.addEventListener("click", () => {
+            examState.currentIndex = idx;
+            renderCurrentQuestion();
+            renderNavGrid();
+            questionCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+          frag.appendChild(btn);
+        });
+        navGrid.appendChild(frag);
+      }
+
+      function buildQuestionContentHTML(q) {
+        let html = "";
+        if (q.stimulus) html += `<div class="q-stimulus">${q.stimulus}</div>`;
+        if (q.table) html += q.table;
+        html += `<div class="q-text">${toBn(q.id)}। ${q.question}</div>`;
+        if (q.statements && q.statements.length) {
+          html += `<ul class="q-statements">${q.statements.map((s) => `<li>${s}</li>`).join("")}</ul>`;
+        }
+        if (q.subQuestion) html += `<div class="q-sub-question">${q.subQuestion}</div>`;
+        return html;
+      }
+
+      function renderCurrentQuestion() {
+        const q = QUESTIONS[examState.currentIndex];
+        const selectedOpt = examState.answers[q.id];
+
+        questionCard.style.animation = "none";
+        void questionCard.offsetWidth;
+        questionCard.style.animation = "";
+
+        qNumberBadge.textContent = `প্রশ্ন ${toBn(q.id)} / ${toBn(QUESTIONS.length)}`;
+        qSectionTag.textContent = `${q.section} • মূল নং ${q.origNo}`;
+
+        let html = buildQuestionContentHTML(q);
+        html += `<div class="options-list" role="radiogroup" aria-label="প্রশ্ন ${q.id} এর অপশনসমূহ">`;
+        q.options.forEach((optHtml, optIdx) => {
+          const isSelected = selectedOpt === optIdx;
+          html += `
+            <label class="option-item ${isSelected ? "selected" : ""}" data-opt-idx="${optIdx}">
+              <input type="radio" name="mcq_q_${q.id}" value="${optIdx}" ${isSelected ? "checked" : ""} />
+              <span class="custom-radio" aria-hidden="true"></span>
+              <span class="opt-letter">${OPT_LABELS[optIdx]}</span>
+              <span class="opt-content">${optHtml}</span>
+            </label>
+          `;
+        });
+        html += `</div>`;
+        qBodyContainer.innerHTML = html;
+
+        qBodyContainer.querySelectorAll(".option-item").forEach((labelEl) => {
+          labelEl.addEventListener("click", (e) => {
+            e.preventDefault();
+            examState.answers[q.id] = Number(labelEl.getAttribute("data-opt-idx"));
+            updateLiveStatus();
+            renderCurrentQuestion();
+            renderNavGrid();
+          });
+        });
+
+        clearChoiceBtn.style.display = selectedOpt !== undefined ? "inline-block" : "none";
+        prevBtn.disabled = examState.currentIndex === 0;
+        nextBtn.disabled = examState.currentIndex === QUESTIONS.length - 1;
+      }
+
+      clearChoiceBtn.addEventListener("click", () => {
+        delete examState.answers[QUESTIONS[examState.currentIndex].id];
+        updateLiveStatus();
+        renderCurrentQuestion();
+        renderNavGrid();
+      });
+
+      prevBtn.addEventListener("click", () => {
+        if (examState.currentIndex > 0) { examState.currentIndex--; renderCurrentQuestion(); renderNavGrid(); }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (examState.currentIndex < QUESTIONS.length - 1) { examState.currentIndex++; renderCurrentQuestion(); renderNavGrid(); }
+      });
+
+      sectionFilterSelect.addEventListener("change", (e) => {
+        examState.sectionFilter = e.target.value;
+        renderNavGrid();
+      });
+
+      // =========================================================================
+      // SUBMIT MODAL & EVALUATION
+      // =========================================================================
+      function openSubmitModal() {
+        const total = QUESTIONS.length;
+        const answered = Object.keys(examState.answers).length;
+        mTotal.textContent = toBn(total);
+        mAnswered.textContent = toBn(answered);
+        mUnanswered.textContent = toBn(total - answered);
+        confirmModal.classList.add("open");
+      }
+
+      const closeSubmitModal = () => confirmModal.classList.remove("open");
+
+      $("top-submit-btn").addEventListener("click", openSubmitModal);
+      $("bottom-submit-btn").addEventListener("click", openSubmitModal);
+      $("panel-submit-btn").addEventListener("click", openSubmitModal);
+      cancelSubmitBtn.addEventListener("click", closeSubmitModal);
+      confirmModal.addEventListener("click", (e) => { if (e.target === confirmModal) closeSubmitModal(); });
+      confirmSubmitBtn.addEventListener("click", () => { closeSubmitModal(); finalizeExamSubmission(); });
+
+      function finalizeExamSubmission() {
+        savedData = loadSavedData();
+        if (savedData.attempts.length >= CONFIG.maxAttempts) {
+          renderStartPage();
+          showScreen(startScreen);
+          return;
+        }
+
+        const total = QUESTIONS.length;
+        let correct = 0, wrong = 0, unanswered = 0;
+        const answersSnapshot = {};
+
+        QUESTIONS.forEach((q) => {
+          const chosen = examState.answers[q.id];
+          if (chosen === undefined) {
+            unanswered++;
+          } else {
+            answersSnapshot[q.id] = chosen;
+            if (chosen === ANSWER_KEY[q.id]) correct++;
+            else wrong++;
+          }
+        });
+
+        const obtained = correct;
+        const percentage = Number(((obtained / total) * 100).toFixed(2));
+        const attemptNumber = savedData.attempts.length + 1;
+
+        savedData.attempts.push({
+          attemptNumber,
+          timestamp: new Date().toISOString(),
+          total,
+          fullMarks: total,
+          obtained,
+          correct,
+          wrong,
+          unanswered,
+          percentage,
+          answers: answersSnapshot
+        });
+        saveSavedData(savedData);
+        examState.inProgress = false;
+        openResultDashboard(savedData.attempts.length - 1);
+      }
+
+      // =========================================================================
+      // RESULT DASHBOARD, ANIMATED SCORE & WHATSAPP SHARE
+      // =========================================================================
+      let counterAnimFrame = null;
+
+      function animateScoreMetrics(obtained, total, pct) {
+        if (counterAnimFrame) cancelAnimationFrame(counterAnimFrame);
+        const circumference = 2 * Math.PI * 90;
+
+        scoreRingProgress.style.transition = "none";
+        scoreRingProgress.style.strokeDashoffset = String(circumference);
+        resPerfMeter.style.transition = "none";
+        resPerfMeter.style.width = "0%";
+        void scoreRingProgress.offsetWidth;
+
+        scoreRingProgress.style.transition = "stroke-dashoffset 1.25s cubic-bezier(0.22, 1, 0.36, 1)";
+        resPerfMeter.style.transition = "width 1.25s cubic-bezier(0.22, 1, 0.36, 1)";
+
+        const targetOffset = circumference - (pct / 100) * circumference;
+        requestAnimationFrame(() => {
+          scoreRingProgress.style.strokeDashoffset = String(targetOffset);
+          resPerfMeter.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        });
+
+        const duration = 1100;
+        const startTime = performance.now();
+        function step(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          resAnimatedScore.textContent = toBn(Math.round(obtained * eased));
+          resAnimatedTotal.textContent = `/ ${toBn(total)}`;
+          resAnimatedPct.textContent = `${toBn((pct * eased).toFixed(1))}%`;
+          if (progress < 1) {
+            counterAnimFrame = requestAnimationFrame(step);
+          } else {
+            resAnimatedScore.textContent = toBn(obtained);
+            resAnimatedPct.textContent = `${toBn(pct.toFixed(2))}%`;
+          }
+        }
+        counterAnimFrame = requestAnimationFrame(step);
+      }
+
+      function getPerformanceInfo(pct) {
+        if (pct >= 80) return { cls: "perf-excellent", badge: "🏆 অসাধারণ পারফরম্যান্স!", desc: "দুর্দান্ত ফলাফল! গণিতের প্রতিটি অধ্যায়ে আপনার প্রস্তুতি অত্যন্ত দৃঢ়। এই ধারাবাহিকতা বজায় রাখুন।", barBg: "linear-gradient(90deg, #10b981, #059669)" };
+        if (pct >= 60) return { cls: "perf-good", badge: "🌟 চমৎকার পারফরম্যান্স!", desc: "খুব ভালো ফলাফল হয়েছে! নিচের ভুল উত্তরগুলো দেখে অনুশীলন করলে আরও ভালো নম্বর অর্জন করা সম্ভব।", barBg: "linear-gradient(90deg, #2563eb, #4f46e5)" };
+        if (pct >= 40) return { cls: "perf-average", badge: "👍 ভালো প্রচেষ্টা!", desc: "মোটামুটি ভালো প্রস্তুতি রয়েছে। দুর্বল অধ্যায় ও ভুল প্রশ্নগুলো ভালোভাবে অনুশীলন করুন।", barBg: "linear-gradient(90deg, #7c3aed, #2563eb)" };
+        return { cls: "perf-needs", badge: "📚 আরও অনুশীলন প্রয়োজন", desc: "হতাশ হওয়ার কিছু নেই! নিচে প্রতিটি প্রশ্নের সঠিক উত্তর মনোযোগ দিয়ে দেখে পুনরায় অনুশীলন করুন।", barBg: "linear-gradient(90deg, #f59e0b, #ef4444)" };
+      }
+
+      function buildWhatsAppLink(record) {
+        const attemptText = record.attemptNumber === 1 ? "১ম" : "২য়";
+        const msg = [
+          `*${CONFIG.instituteName}*`,
+          `পরীক্ষা: ${CONFIG.examName}`,
+          `শিক্ষার্থীর নাম: ${CONFIG.studentName}`,
+          `পরীক্ষার প্রচেষ্টা: ${attemptText}`,
+          `────────────────────`,
+          `প্রাপ্ত নম্বর: ${toBn(record.obtained)} / ${toBn(record.fullMarks)}`,
+          `পূর্ণমান: ${toBn(record.fullMarks)}`,
+          `শতকরা নম্বর: ${toBn(record.percentage.toFixed(2))}%`,
+          `সঠিক উত্তর: ${toBn(record.correct)} টি`,
+          `ভুল উত্তর: ${toBn(record.wrong)} টি`,
+          `উত্তর না দেওয়া প্রশ্ন: ${toBn(record.unanswered)} টি`
+        ].join("\n");
+        return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      }
+
+      function openResultDashboard(attemptIdx) {
+        savedData = loadSavedData();
+        if (!savedData.attempts.length) { renderStartPage(); showScreen(startScreen); return; }
+
+        viewingAttemptIndex = Math.min(Math.max(0, attemptIdx), savedData.attempts.length - 1);
+        const record = savedData.attempts[viewingAttemptIndex];
+
+        resultLockBannerWrap.innerHTML = savedData.attempts.length >= CONFIG.maxAttempts
+          ? `<div class="lock-banner"><div class="lock-title">🔒 আপনার পরীক্ষার সর্বোচ্চ দুটি সুযোগ সম্পন্ন হয়েছে।</div><p>নিচে আপনার ১ম ও ২য় উভয় প্রচেষ্টার সংরক্ষিত ফলাফল ও উত্তর পর্যালোচনা দেখতে পারবেন।</p></div>`
+          : "";
+
+        attemptSwitcher.innerHTML = "";
+        if (savedData.attempts.length > 1) {
+          savedData.attempts.forEach((att, idx) => {
+            const tab = document.createElement("button");
+            tab.type = "button";
+            tab.className = "attempt-tab" + (idx === viewingAttemptIndex ? " active" : "");
+            tab.textContent = `${idx === 0 ? "১ম" : "২য়"} প্রচেষ্টার ফলাফল (${toBn(att.obtained)}/${toBn(att.total)})`;
+            tab.addEventListener("click", () => openResultDashboard(idx));
+            attemptSwitcher.appendChild(tab);
+          });
+        }
+
+        resAttemptLabel.textContent = `পরীক্ষার প্রচেষ্টা: ${record.attemptNumber === 1 ? "১ম" : "২য়"}`;
+        statTotalQ.textContent = toBn(record.total);
+        statFullMarks.textContent = toBn(record.fullMarks);
+        statObtained.textContent = toBn(record.obtained);
+        statCorrect.textContent = toBn(record.correct);
+        statWrong.textContent = toBn(record.wrong);
+        statUnanswered.textContent = toBn(record.unanswered);
+        statPercent.textContent = `${toBn(record.percentage.toFixed(2))}%`;
+
+        const perf = getPerformanceInfo(record.percentage);
+        resPerfBadge.className = `perf-badge ${perf.cls}`;
+        resPerfBadge.textContent = perf.badge;
+        resPerfDesc.textContent = perf.desc;
+        resPerfMeter.style.background = perf.barBg;
+
+        whatsappShareBtn.href = buildWhatsAppLink(record);
+        resultSecondAttemptBtn.style.display = savedData.attempts.length === 1 ? "inline-flex" : "none";
+
+        const tabs = reviewFilterTabs.querySelectorAll(".filter-btn");
+        tabs[0].textContent = `সব প্রশ্ন (${toBn(record.total)})`;
+        tabs[1].textContent = `সঠিক উত্তর (${toBn(record.correct)})`;
+        tabs[2].textContent = `ভুল উত্তর (${toBn(record.wrong)})`;
+        tabs[3].textContent = `উত্তর দেওয়া হয়নি (${toBn(record.unanswered)})`;
+        tabs.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+
+        renderAnswerReview(record, "all");
+        showScreen(resultScreen);
+        animateScoreMetrics(record.obtained, record.total, record.percentage);
+      }
+
+      function renderAnswerReview(record, filterType) {
+        reviewList.innerHTML = "";
+        const frag = document.createDocumentFragment();
+        let shownCount = 0;
+
+        QUESTIONS.forEach((q) => {
+          const userChoice = record.answers[q.id];
+          const correctChoice = ANSWER_KEY[q.id];
+          const status = userChoice === undefined ? "unanswered" : userChoice === correctChoice ? "correct" : "wrong";
+          if (filterType !== "all" && status !== filterType) return;
+          shownCount++;
+
+          const card = document.createElement("article");
+          card.className = `review-card rev-${status}`;
+
+          const statusBadgeHtml = status === "correct"
+            ? `<span class="rev-status-badge ok">✓ সঠিক উত্তর</span>`
+            : status === "wrong"
+            ? `<span class="rev-status-badge bad">✗ ভুল উত্তর</span>`
+            : `<span class="rev-status-badge skip">⚠ উত্তর দেওয়া হয়নি</span>`;
+
+          let optionsHtml = `<div class="rev-options">`;
+          q.options.forEach((optText, idx) => {
+            let optCls = "rev-opt", tagHtml = "";
+            if (idx === correctChoice && idx === userChoice) {
+              optCls += " is-correct"; tagHtml = `<span class="rev-tag t-green">✓ আপনার সঠিক উত্তর</span>`;
+            } else if (idx === correctChoice) {
+              optCls += " is-correct"; tagHtml = `<span class="rev-tag t-green">✓ সঠিক উত্তর</span>`;
+            } else if (idx === userChoice) {
+              optCls += " is-wrong"; tagHtml = `<span class="rev-tag t-red">✗ আপনার উত্তর</span>`;
+            }
+            optionsHtml += `<div class="${optCls}"><div class="rev-opt-left"><span class="opt-letter" style="width:26px;height:26px;font-size:0.84rem;">${OPT_LABELS[idx]}</span><span>${optText}</span></div>${tagHtml}</div>`;
+          });
+          optionsHtml += `</div>`;
+
+          const userAnswerSummary = userChoice === undefined
+            ? `<span class="ans-amber">আপনার নির্বাচিত উত্তর: উত্তর দেওয়া হয়নি</span>`
+            : `<span class="${status === "correct" ? "ans-green" : "ans-red"}">আপনার নির্বাচিত উত্তর: (${OPT_LABELS[userChoice]}) ${q.options[userChoice]}</span>`;
+
+          card.innerHTML = `
+            <div class="review-top">
+              <span class="q-section-tag">${q.section} • মূল নং ${q.origNo}</span>
+              ${statusBadgeHtml}
+            </div>
+            ${buildQuestionContentHTML(q)}
+            ${optionsHtml}
+            <div class="rev-summary-line">
+              ${userAnswerSummary}
+              <span class="ans-green">সঠিক উত্তর: (${OPT_LABELS[correctChoice]}) ${q.options[correctChoice]}</span>
+            </div>
+          `;
+          frag.appendChild(card);
+        });
+
+        if (shownCount === 0) {
+          const empty = document.createElement("p");
+          empty.style.cssText = "text-align:center; padding:26px; color:#64748b; font-weight:700;";
+          empty.textContent = "এই বিভাগে কোনো প্রশ্ন নেই।";
+          reviewList.appendChild(empty);
+        } else {
+          reviewList.appendChild(frag);
+        }
+      }
+
+      reviewFilterTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        reviewFilterTabs.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        const record = savedData.attempts[viewingAttemptIndex];
+        if (record) renderAnswerReview(record, btn.dataset.filter);
+      });
+
+      resultSecondAttemptBtn.addEventListener("click", startExam);
+      backToStartBtn.addEventListener("click", () => { renderStartPage(); showScreen(startScreen); });
+
+      document.addEventListener("keydown", (e) => {
+        if (!examState.inProgress || confirmModal.classList.contains("open")) return;
+        if (e.key === "ArrowRight" && examState.currentIndex < QUESTIONS.length - 1) {
+          examState.currentIndex++; renderCurrentQuestion(); renderNavGrid();
+        } else if (e.key === "ArrowLeft" && examState.currentIndex > 0) {
+          examState.currentIndex--; renderCurrentQuestion(); renderNavGrid();
+        }
+      });
+
+      populateSectionFilter();
+      renderStartPage();
+    })();
+  </script>
+</body>
+</html>
