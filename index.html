@@ -16,6 +16,8 @@
       --navy: #0f294a;
       --navy-deep: #091b33;
       --navy-soft: #eef4fb;
+      --fail-red: #b91c1c;
+      --fail-bg: #fee2e2;
       --border-strong: #0f172a;
       --border-cell: #334155;
       --text-black: #000000;
@@ -99,7 +101,7 @@
       box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14);
     }
 
-    /* Elegant Official Double-Frame Inside Sheet */
+    /* Official Double-Frame Inside Sheet */
     .sheet-frame {
       border: 2px solid var(--navy);
       padding: 3px;
@@ -203,10 +205,10 @@
       border-bottom-color: #fbbf24;
     }
 
-    /* Official Info Strip */
+    /* Official Info Strip (7 Cells including Total Fail) */
     .meta-grid {
       display: grid;
-      grid-template-columns: 0.9fr 0.7fr 0.85fr 1.6fr 1.05fr 0.8fr;
+      grid-template-columns: 0.78fr 0.58fr 0.75fr 1.48fr 0.98fr 0.85fr 0.68fr;
       border: 1.5px solid var(--navy);
       border-radius: 5px;
       overflow: hidden;
@@ -228,18 +230,19 @@
     .meta-label {
       background: #eef2f7;
       border-bottom: 1px solid #cbd5e1;
-      padding: 3px 6px;
+      padding: 3px 5px;
       font-family: 'Kalpurush', Arial, sans-serif;
       font-size: 13px;
       font-weight: 700;
       color: var(--navy);
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .meta-value {
-      padding: 5px 6px;
+      padding: 5px 5px;
       font-family: 'Kalpurush', Arial, sans-serif;
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--text-black);
       line-height: 1.2;
@@ -260,6 +263,19 @@
       font-size: 17px;
       font-weight: 800;
       color: var(--navy-deep);
+    }
+
+    .meta-cell.fail-meta-cell .meta-label {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .meta-cell.fail-meta-cell .meta-value {
+      background: #fef2f2;
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--fail-red);
     }
 
     /* Dual Tables Layout (Roll 1–30 & Roll 31–59) */
@@ -336,6 +352,10 @@
       background: #f0fdf4;
     }
 
+    table.marks-table tbody tr.row-fail {
+      background: #fff5f5 !important;
+    }
+
     /* Ultra-Crisp Tabular Numbers */
     td.roll-cell,
     td.calc-cell,
@@ -383,6 +403,12 @@
       background: #f1f5f9;
     }
 
+    td.gtotal-cell.fail-cell {
+      background: var(--fail-bg) !important;
+      color: var(--fail-red) !important;
+      font-weight: 800;
+    }
+
     /* Table Inputs */
     .cell-input {
       width: 100%;
@@ -407,7 +433,7 @@
     tr.summary-row td {
       background: var(--navy-soft) !important;
       font-family: 'Kalpurush', Arial, sans-serif;
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--navy-deep);
       border-top: 1.8px solid var(--navy);
@@ -415,16 +441,23 @@
 
     tr.summary-row .sum-num {
       font-family: 'Inter', sans-serif;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: #166534;
     }
 
     tr.summary-row .sum-abs {
       font-family: 'Inter', sans-serif;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
-      color: #b91c1c;
+      color: #475569;
+    }
+
+    tr.summary-row .sum-fail {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--fail-red);
     }
 
     /* Absent Rolls Section */
@@ -503,6 +536,7 @@
       .school-name { font-size: 22px; }
       .meta-grid { grid-template-columns: repeat(3, 1fr); }
       .meta-cell { border-bottom: 1px solid #94a3b8; }
+      .meta-cell.subject-cell { grid-column: span 3; border-right: none; }
       .tables-grid { grid-template-columns: 1fr; }
       .sheet-footer { justify-content: center; }
     }
@@ -585,6 +619,7 @@
       }
 
       .meta-grid {
+        grid-template-columns: 0.78fr 0.58fr 0.75fr 1.48fr 0.98fr 0.85fr 0.68fr !important;
         margin-bottom: 8px;
         border: 1.4px solid #000000 !important;
         border-radius: 2px;
@@ -592,27 +627,43 @@
 
       .meta-cell {
         border-right: 1.1px solid #000000 !important;
+        border-bottom: none !important;
+      }
+
+      .meta-cell.subject-cell {
+        grid-column: auto !important;
       }
 
       .meta-label {
         background: #e2e8f0 !important;
         border-bottom: 1px solid #000000 !important;
         color: #000000 !important;
-        font-size: 11px;
-        padding: 2px 4px;
+        font-size: 10.5px;
+        padding: 2px 3px;
+      }
+
+      .meta-cell.fail-meta-cell .meta-label {
+        background: #fee2e2 !important;
+        color: #991b1b !important;
       }
 
       .meta-value {
-        font-size: 14px;
+        font-size: 13.5px;
         color: #000000 !important;
-        padding: 3px 4px;
+        padding: 3px 3px;
         background: #ffffff !important;
       }
 
       .meta-cell.count-cell .meta-value {
         background: #f1f5f9 !important;
-        font-size: 14px;
+        font-size: 13.5px;
         color: #000000 !important;
+      }
+
+      .meta-cell.fail-meta-cell .meta-value {
+        background: #fef2f2 !important;
+        font-size: 13.5px;
+        color: #b91c1c !important;
       }
 
       .tables-grid {
@@ -650,6 +701,10 @@
         background: #f8fafc !important;
       }
 
+      table.marks-table tbody tr.row-fail {
+        background: #fff5f5 !important;
+      }
+
       td.roll-cell {
         font-size: 13px !important;
         font-weight: 800 !important;
@@ -674,6 +729,13 @@
         border-left: 1.4px solid #000000 !important;
       }
 
+      td.gtotal-cell.fail-cell {
+        background: #fee2e2 !important;
+        color: #b91c1c !important;
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+      }
+
       .cell-input {
         font-size: 13px !important;
         font-weight: 700 !important;
@@ -683,7 +745,7 @@
 
       tr.summary-row td {
         font-family: 'Kalpurush', Arial, sans-serif !important;
-        font-size: 13px !important;
+        font-size: 12px !important;
         font-weight: 700 !important;
         color: #000000 !important;
         background: #e2e8f0 !important;
@@ -692,8 +754,13 @@
 
       tr.summary-row .sum-num,
       tr.summary-row .sum-abs {
-        font-size: 12.5px !important;
+        font-size: 11.5px !important;
         color: #000000 !important;
+      }
+
+      tr.summary-row .sum-fail {
+        font-size: 11.5px !important;
+        color: #b91c1c !important;
       }
 
       .absent-box {
@@ -774,7 +841,7 @@
           </div>
         </div>
 
-        <!-- Structured Official Meta Bar -->
+        <!-- Structured Official Meta Bar (Includes Total Fail Cell) -->
         <div class="meta-grid">
           <div class="meta-cell">
             <span class="meta-label">শ্রেণি</span>
@@ -795,6 +862,10 @@
           <div class="meta-cell count-cell">
             <span class="meta-label">Total Students</span>
             <span class="meta-value" id="totalPresentCount">0</span>
+          </div>
+          <div class="meta-cell fail-meta-cell">
+            <span class="meta-label">মোট ফেইল</span>
+            <span class="meta-value" id="totalFailCount">0</span>
           </div>
           <div class="meta-cell">
             <span class="meta-label">পূর্ণমান</span>
@@ -878,6 +949,7 @@
 
     const MAX_MCQ = 30;
     const MAX_ET = 70;
+    const PASS_MARK = 40;
 
     // 9-c-biggan.pdf থেকে নির্ভুলভাবে সংগৃহীত ও স্থায়ীভাবে লককৃত টিউটোরিয়াল নম্বর (পূর্ণমান ৩০)
     const LOCKED_TUTO_MARKS = Object.freeze({
@@ -958,6 +1030,10 @@
       return ceilSafe(t70 + tVal);
     }
 
+    function isStudentFailed(present, gTotal) {
+      return present && gTotal !== '' && Number(gTotal) < PASS_MARK;
+    }
+
     function initDefaultStudents() {
       const obj = {};
       for (let r = 1; r <= TOTAL_CAPACITY; r++) {
@@ -970,7 +1046,7 @@
       return obj;
     }
 
-    // Load from LocalStorage (Tuto is strictly locked to PDF values)
+    // Load from LocalStorage (Tuto strictly locked to PDF values)
     function loadState() {
       state.students = initDefaultStudents();
       try {
@@ -1028,7 +1104,7 @@
       document.getElementById('mTeacher').innerText = state.meta.teacher;
     }
 
-    // Build Row HTML (Tuto cell is strictly read-only / locked)
+    // Build Row HTML (Tuto locked; G.Total < 40 highlighted as Fail)
     function buildRowHTML(roll) {
       const s = state.students[roll];
       const lockedTuto = LOCKED_TUTO_MARKS[roll];
@@ -1036,9 +1112,12 @@
       const present = isStudentPresent(s);
       const t70 = calcTotal70(s);
       const gt = calcGTotal(t70, lockedTuto);
+      const failed = isStudentFailed(present, gt);
+
+      const rowClass = present ? (failed ? 'row-present row-fail' : 'row-present') : 'row-absent';
 
       return `
-        <tr id="row-${roll}" class="${present ? 'row-present' : 'row-absent'}">
+        <tr id="row-${roll}" class="${rowClass}">
           <td class="roll-cell">${roll}</td>
           <td>
             <input
@@ -1066,7 +1145,7 @@
           </td>
           <td class="calc-cell" id="t70-${roll}">${t70}</td>
           <td class="tuto-locked-cell" title="লক করা আছে (PDF থেকে সংগৃহীত)">${tutoDisplay}</td>
-          <td class="calc-cell gtotal-cell" id="gt-${roll}">${gt}</td>
+          <td class="calc-cell gtotal-cell ${failed ? 'fail-cell' : ''}" id="gt-${roll}" title="${failed ? 'ফেইল (৪০-এর নিচে)' : ''}">${gt}</td>
         </tr>
       `;
     }
@@ -1087,8 +1166,9 @@
       rightHTML += `
         <tr class="summary-row">
           <td colspan="6">
-            উপস্থিত: <span class="sum-num" id="sumPresent">0</span> জন &nbsp;•&nbsp;
-            অনুপস্থিত: <span class="sum-abs" id="sumAbsent">59</span> জন
+            উপস্থিত: <span class="sum-num" id="sumPresent">0</span> &nbsp;•&nbsp;
+            অনুপস্থিত: <span class="sum-abs" id="sumAbsent">59</span> &nbsp;•&nbsp;
+            ফেইল: <span class="sum-fail" id="sumFail">0</span>
           </td>
         </tr>
       `;
@@ -1102,35 +1182,51 @@
       const s = state.students[roll];
       const lockedTuto = LOCKED_TUTO_MARKS[roll];
       const present = isStudentPresent(s);
-      const tr = document.getElementById(`row-${roll}`);
-      tr.className = present ? 'row-present' : 'row-absent';
-
       const t70 = calcTotal70(s);
       const gt = calcGTotal(t70, lockedTuto);
+      const failed = isStudentFailed(present, gt);
+
+      const tr = document.getElementById(`row-${roll}`);
+      tr.className = present ? (failed ? 'row-present row-fail' : 'row-present') : 'row-absent';
 
       document.getElementById(`t70-${roll}`).textContent = t70;
-      document.getElementById(`gt-${roll}`).textContent = gt;
+
+      const gtCell = document.getElementById(`gt-${roll}`);
+      gtCell.textContent = gt;
+      gtCell.classList.toggle('fail-cell', failed);
+      gtCell.title = failed ? 'ফেইল (৪০-এর নিচে)' : '';
 
       updateSummary();
     }
 
     function updateSummary() {
       let presentCount = 0;
+      let failCount = 0;
       const absentRolls = [];
 
       for (let r = 1; r <= TOTAL_CAPACITY; r++) {
-        if (isStudentPresent(state.students[r])) {
+        const s = state.students[r];
+        if (isStudentPresent(s)) {
           presentCount++;
+          const t70 = calcTotal70(s);
+          const gt = calcGTotal(t70, LOCKED_TUTO_MARKS[r]);
+          if (isStudentFailed(true, gt)) {
+            failCount++;
+          }
         } else {
           absentRolls.push(r);
         }
       }
 
       document.getElementById('totalPresentCount').textContent = presentCount;
+      document.getElementById('totalFailCount').textContent = failCount;
+
       const sumP = document.getElementById('sumPresent');
       const sumA = document.getElementById('sumAbsent');
+      const sumF = document.getElementById('sumFail');
       if (sumP) sumP.textContent = presentCount;
       if (sumA) sumA.textContent = absentRolls.length;
+      if (sumF) sumF.textContent = failCount;
 
       document.getElementById('absentTitle').textContent = `অনুপস্থিত রোল (${absentRolls.length} জন):`;
       document.getElementById('absentList').textContent =
