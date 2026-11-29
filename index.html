@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICT Marksheet - Class 8 (Sec C) | Ibn Taimiya School & College</title>
+  <title>General Science Marksheet - Class 9 (Sec C) | Ibn Taimiya School & College</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Kalpurush Web Font for all Bengali Text -->
   <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/gh/sh4hids/bangla-web-fonts/kalpurush/stylesheet.css" rel="stylesheet">
-  <!-- Inter Font for Crisp Tabular Numbers -->
+  <!-- Inter Font for Ultra-Crisp Tabular Numbers -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f294a;
-      --primary-hover: #1d4ed8;
-      --border-strong: #000000;
-      --border-cell: #1e293b;
+      --navy: #0f294a;
+      --navy-deep: #091b33;
+      --navy-soft: #eef4fb;
+      --border-strong: #0f172a;
+      --border-cell: #334155;
       --text-black: #000000;
     }
 
@@ -28,10 +29,10 @@
 
     body {
       font-family: 'Kalpurush', Arial, sans-serif;
-      background: linear-gradient(145deg, #e2e8f0 0%, #f1f5f9 55%, #dbeafe 100%);
+      background: radial-gradient(circle at top left, #dbeafe 0%, #f1f5f9 48%, #e2e8f0 100%);
       color: var(--text-black);
       min-height: 100vh;
-      padding: 16px 12px 32px;
+      padding: 18px 12px 36px;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -45,24 +46,24 @@
 
     .btn-print {
       font-family: 'Kalpurush', Arial, sans-serif;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
-      padding: 9px 22px;
-      border: none;
-      border-radius: 8px;
-      background: var(--primary);
+      padding: 9px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--navy) 0%, #1d4ed8 100%);
       color: #ffffff;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.28);
-      transition: all 0.18s ease;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.28);
+      transition: all 0.2s ease;
     }
 
     .btn-print:hover {
-      background: var(--primary-hover);
       transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(29, 78, 216, 0.35);
     }
 
     /* Toast Notification */
@@ -70,14 +71,14 @@
       position: fixed;
       bottom: 22px;
       right: 22px;
-      background: #0f172a;
+      background: var(--navy-deep);
       color: #ffffff;
       font-family: 'Kalpurush', Arial, sans-serif;
       padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 15px;
+      border-radius: 10px;
+      font-size: 15.5px;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
       opacity: 0;
       pointer-events: none;
       transform: translateY(10px);
@@ -85,37 +86,64 @@
       z-index: 9999;
     }
     #toast.show { opacity: 1; transform: translateY(0); }
-    #toast.error { background: #dc2626; }
+    #toast.error { background: #b91c1c; }
 
-    /* Main A4 Professional Paper */
+    /* Executive A4 Paper Container */
     .sheet {
       width: 215mm;
       max-width: 100%;
       margin: 0 auto;
       background: #ffffff;
-      padding: 10mm 9mm 9mm;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      border-top: 5px solid var(--primary);
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+      padding: 8mm;
+      border-radius: 8px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14);
     }
 
-    /* Official Header */
+    /* Elegant Official Double-Frame Inside Sheet */
+    .sheet-frame {
+      border: 2px solid var(--navy);
+      padding: 3px;
+      border-radius: 4px;
+    }
+
+    .sheet-inner {
+      border: 1px solid #94a3b8;
+      padding: 10px 12px 12px;
+      border-radius: 2px;
+      background: #ffffff;
+    }
+
+    /* Institutional Header Banner */
     .sheet-header {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      padding-bottom: 9px;
-      border-bottom: 3px double var(--border-strong);
-      margin-bottom: 10px;
+      gap: 16px;
+      padding: 8px 12px 12px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border-bottom: 3px double var(--navy);
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .logo-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      box-shadow: 0 3px 10px rgba(15, 41, 74, 0.08);
+      flex-shrink: 0;
     }
 
     .school-logo {
-      width: 62px;
-      height: 62px;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
-      flex-shrink: 0;
     }
 
     .header-text {
@@ -124,18 +152,33 @@
 
     .school-name {
       font-family: 'Kalpurush', Arial, sans-serif;
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 700;
-      color: var(--text-black);
-      line-height: 1.18;
+      color: var(--navy-deep);
+      line-height: 1.15;
+      letter-spacing: 0.2px;
     }
 
-    .exam-title {
+    .school-sub {
       font-family: 'Kalpurush', Arial, sans-serif;
-      font-size: 17px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 1px;
+    }
+
+    .exam-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 18px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 2px solid #d97706;
+      font-family: 'Kalpurush', Arial, sans-serif;
+      font-size: 16px;
       font-weight: 700;
-      color: var(--text-black);
-      margin-top: 3px;
+      letter-spacing: 0.2px;
     }
 
     .editable {
@@ -148,67 +191,82 @@
 
     .editable:hover,
     .editable:focus {
-      border-bottom-color: var(--primary-hover);
+      border-bottom-color: #2563eb;
       background: #eff6ff;
+      color: #000000;
     }
 
-    /* Structured Info Grid */
+    .exam-badge.editable:hover,
+    .exam-badge.editable:focus {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-bottom-color: #fbbf24;
+    }
+
+    /* Official Info Strip */
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 4px;
+      grid-template-columns: 0.9fr 0.7fr 0.85fr 1.6fr 1.05fr 0.8fr;
+      border: 1.5px solid var(--navy);
+      border-radius: 5px;
       overflow: hidden;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       background: #ffffff;
     }
 
     .meta-cell {
-      padding: 5px 8px;
-      border-right: 1.2px solid var(--border-cell);
-      text-align: center;
+      border-right: 1px solid #94a3b8;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 1px;
+      text-align: center;
     }
 
     .meta-cell:last-child {
       border-right: none;
     }
 
-    .meta-cell.highlight-cell {
-      background: #f1f5f9;
-    }
-
     .meta-label {
+      background: #eef2f7;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 3px 6px;
       font-family: 'Kalpurush', Arial, sans-serif;
       font-size: 13px;
       font-weight: 700;
-      color: #1e293b;
-      line-height: 1.15;
+      color: var(--navy);
+      line-height: 1.2;
     }
 
     .meta-value {
+      padding: 5px 6px;
       font-family: 'Kalpurush', Arial, sans-serif;
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--text-black);
-      line-height: 1.25;
+      line-height: 1.2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .meta-value.num-val {
+    .meta-cell.subject-cell .meta-value {
+      background: #f8fafc;
+      color: var(--navy-deep);
+    }
+
+    .meta-cell.count-cell .meta-value {
+      background: #fefce8;
       font-family: 'Inter', sans-serif;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
-      color: var(--text-black);
+      color: var(--navy-deep);
     }
 
-    /* Side-by-Side Tables */
+    /* Dual Tables Layout (Roll 1–30 & Roll 31–59) */
     .tables-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 11px;
       align-items: start;
     }
 
@@ -216,44 +274,52 @@
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
-      border: 1.8px solid var(--border-strong);
+      border: 1.8px solid var(--navy);
     }
 
     table.marks-table th,
     table.marks-table td {
-      border: 1.1px solid var(--border-cell);
+      border: 1px solid var(--border-cell);
       text-align: center;
       vertical-align: middle;
       padding: 0;
     }
 
-    table.marks-table th {
-      background: var(--primary);
+    table.marks-table thead th {
+      background: var(--navy);
       color: #ffffff;
       font-family: 'Inter', 'Kalpurush', sans-serif;
       font-weight: 800;
       font-size: 13px;
       line-height: 1.2;
-      padding: 7px 2px;
+      padding: 8px 2px;
       letter-spacing: 0.2px;
+      border-color: #1e3a5f;
+      border-bottom: 2.5px solid #d97706;
       position: sticky;
       top: 0;
       z-index: 2;
-      border-color: #1e293b;
+    }
+
+    .lock-icon {
+      font-size: 10px;
+      margin-left: 2px;
+      vertical-align: middle;
+      opacity: 0.9;
     }
 
     table.marks-table td {
-      height: 32px;
+      height: 34px;
     }
 
     table.marks-table col.col-roll { width: 13%; }
-    table.marks-table col.col-et   { width: 17%; }
-    table.marks-table col.col-prac { width: 17%; }
-    table.marks-table col.col-t70  { width: 17.5%; }
-    table.marks-table col.col-tu50 { width: 17.5%; }
-    table.marks-table col.col-gt   { width: 18%; }
+    table.marks-table col.col-mcq  { width: 16.5%; }
+    table.marks-table col.col-et   { width: 16.5%; }
+    table.marks-table col.col-t70  { width: 19%; }
+    table.marks-table col.col-tuto { width: 16.5%; }
+    table.marks-table col.col-gt   { width: 18.5%; }
 
-    /* Row Backgrounds */
+    /* Clean Row Striping & Status Highlight */
     table.marks-table tbody tr:nth-child(even) {
       background: #f8fafc;
     }
@@ -270,34 +336,47 @@
       background: #f0fdf4;
     }
 
-    /* Ultra-Crisp High-Visibility Numbers */
+    /* Ultra-Crisp Tabular Numbers */
     td.roll-cell,
     td.calc-cell,
+    td.tuto-locked-cell,
     .cell-input {
       font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.25px;
       color: var(--text-black);
     }
 
     td.roll-cell {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 800;
+      color: var(--navy-deep);
       background: #e2e8f0;
-      border-right: 1.6px solid var(--border-strong);
+      border-right: 1.6px solid var(--navy);
     }
 
     td.calc-cell {
       font-size: 15.5px;
       font-weight: 700;
+      color: var(--text-black);
+    }
+
+    /* Locked Tutorial Cell Styling */
+    td.tuto-locked-cell {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-black);
+      background: rgba(241, 245, 249, 0.72);
+      user-select: none;
+      cursor: not-allowed;
     }
 
     td.gtotal-cell {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
-      color: var(--text-black);
+      color: var(--navy-deep);
       background: #dbeafe;
-      border-left: 1.6px solid var(--border-strong);
+      border-left: 1.6px solid var(--navy);
     }
 
     tr.row-absent td.gtotal-cell {
@@ -320,135 +399,119 @@
 
     .cell-input:focus {
       background: #dbeafe;
-      box-shadow: inset 0 0 0 2px var(--primary-hover);
+      box-shadow: inset 0 0 0 2px #1d4ed8;
       color: #000000;
     }
 
-    .row-absent .prac-input {
-      color: #334155;
-      font-weight: 700;
-    }
-
-    .tu-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-    }
-
-    .tu-raw-hint {
-      position: absolute;
-      right: 2px;
-      top: 1px;
-      font-family: 'Inter', sans-serif;
-      font-size: 9px;
-      font-weight: 700;
-      color: #475569;
-      pointer-events: none;
-      line-height: 1;
-    }
-
-    /* 50th Balancing Summary Row */
+    /* 30th Balancing Summary Row on Right Table */
     tr.summary-row td {
-      background: #e2e8f0 !important;
+      background: var(--navy-soft) !important;
       font-family: 'Kalpurush', Arial, sans-serif;
-      font-size: 14.5px;
+      font-size: 15.5px;
       font-weight: 700;
-      color: var(--text-black);
-      border-top: 1.6px solid var(--border-strong);
+      color: var(--navy-deep);
+      border-top: 1.8px solid var(--navy);
     }
 
     tr.summary-row .sum-num {
       font-family: 'Inter', sans-serif;
+      font-size: 15px;
       font-weight: 800;
-      color: var(--text-black);
+      color: #166534;
     }
 
     tr.summary-row .sum-abs {
       font-family: 'Inter', sans-serif;
+      font-size: 15px;
       font-weight: 800;
       color: #b91c1c;
     }
 
     /* Absent Rolls Section */
     .absent-box {
-      margin-top: 10px;
-      border: 1.5px solid var(--border-strong);
-      border-left: 4.5px solid #991b1b;
+      margin-top: 12px;
+      border: 1.4px solid var(--navy);
+      border-left: 5px solid #991b1b;
       border-radius: 4px;
-      padding: 7px 11px;
-      background: #fffbeb;
+      padding: 8px 12px;
+      background: #fffdf5;
       font-family: 'Kalpurush', Arial, sans-serif;
-      font-size: 15.5px;
-      line-height: 1.5;
+      font-size: 16px;
+      line-height: 1.55;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
     }
 
     .absent-title {
       font-weight: 700;
       color: #991b1b;
-      margin-right: 5px;
+      white-space: nowrap;
     }
 
     .absent-list {
       font-family: 'Inter', 'Kalpurush', sans-serif;
       font-variant-numeric: tabular-nums;
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--text-black);
       font-weight: 700;
       word-break: break-word;
+      flex: 1;
     }
 
     /* Single Subject Teacher Signature Footer */
     .sheet-footer {
-      margin-top: 28px;
+      margin-top: 30px;
       display: flex;
       justify-content: flex-end;
-      padding: 0 8px;
+      padding: 0 10px 4px;
     }
 
     .sign-block {
       text-align: center;
-      min-width: 255px;
+      min-width: 265px;
     }
 
     .sign-space {
-      height: 14px;
+      height: 18px;
     }
 
     .sign-name {
       font-family: 'Kalpurush', Arial, sans-serif;
       font-weight: 700;
-      font-size: 17px;
+      font-size: 18px;
       color: var(--text-black);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .sign-line {
-      border-top: 1.6px solid var(--border-strong);
+      border-top: 1.6px solid var(--navy);
       padding-top: 4px;
       font-family: 'Inter', 'Kalpurush', sans-serif;
       font-weight: 700;
-      color: var(--text-black);
+      color: var(--navy-deep);
       font-size: 12.5px;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.25px;
     }
 
     /* Mobile Responsive */
     @media (max-width: 780px) {
       body { padding: 8px; }
-      .sheet { padding: 12px 10px; }
+      .sheet { padding: 8px; }
+      .sheet-inner { padding: 8px; }
+      .school-name { font-size: 22px; }
       .meta-grid { grid-template-columns: repeat(3, 1fr); }
-      .meta-cell { border-bottom: 1px solid var(--border-cell); }
+      .meta-cell { border-bottom: 1px solid #94a3b8; }
       .tables-grid { grid-template-columns: 1fr; }
       .sheet-footer { justify-content: center; }
     }
 
-    /* Print / Single-Page A4 Crisp High-Contrast Styling */
+    /* Print / Single-Page A4 Executive High-Contrast Styling */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 5mm 5.5mm;
+        margin: 6mm 6.5mm;
       }
 
       body {
@@ -468,93 +531,113 @@
         width: 100% !important;
         max-width: 100% !important;
         box-shadow: none !important;
-        border: none !important;
         border-radius: 0 !important;
         padding: 0 !important;
         margin: 0 !important;
       }
 
-      .sheet-header {
-        padding-bottom: 4px;
-        margin-bottom: 5px;
-        gap: 10px;
-        border-bottom: 2.5px double #000000;
+      .sheet-frame {
+        border: 1.8px solid #000000 !important;
+        padding: 2.5px;
+        border-radius: 0;
       }
 
-      .school-logo {
-        width: 46px;
-        height: 46px;
+      .sheet-inner {
+        border: 0.8px solid #000000 !important;
+        padding: 7px 9px 9px;
+        border-radius: 0;
+      }
+
+      .sheet-header {
+        background: #ffffff !important;
+        padding: 3px 6px 7px;
+        margin-bottom: 8px;
+        gap: 12px;
+        border-bottom: 2.5px double #000000 !important;
+      }
+
+      .logo-wrap {
+        width: 52px;
+        height: 52px;
+        border-color: #000000 !important;
+        box-shadow: none !important;
+        padding: 2px;
       }
 
       .school-name {
         font-family: 'Kalpurush', Arial, sans-serif !important;
-        font-size: 22px;
-        font-weight: 700;
+        font-size: 24px;
         color: #000000 !important;
       }
 
-      .exam-title {
-        font-family: 'Kalpurush', Arial, sans-serif !important;
-        font-size: 14px;
-        font-weight: 700;
+      .school-sub {
+        font-size: 12px;
         color: #000000 !important;
-        margin-top: 1px;
+      }
+
+      .exam-badge {
+        margin-top: 4px;
+        padding: 2px 14px;
+        background: #0f294a !important;
+        color: #ffffff !important;
+        border-bottom: 1.5px solid #000000 !important;
+        font-size: 13.5px;
       }
 
       .meta-grid {
-        margin-bottom: 6px;
+        margin-bottom: 8px;
         border: 1.4px solid #000000 !important;
+        border-radius: 2px;
       }
 
       .meta-cell {
-        padding: 2.5px 5px;
         border-right: 1.1px solid #000000 !important;
       }
 
       .meta-label {
-        font-family: 'Kalpurush', Arial, sans-serif !important;
-        font-size: 10.5px;
-        font-weight: 700;
+        background: #e2e8f0 !important;
+        border-bottom: 1px solid #000000 !important;
         color: #000000 !important;
+        font-size: 11px;
+        padding: 2px 4px;
       }
 
       .meta-value {
-        font-family: 'Kalpurush', Arial, sans-serif !important;
-        font-size: 13px;
-        font-weight: 700;
+        font-size: 14px;
         color: #000000 !important;
+        padding: 3px 4px;
+        background: #ffffff !important;
       }
 
-      .meta-value.num-val {
-        font-family: 'Inter', sans-serif !important;
-        font-size: 12.5px;
-        font-weight: 800;
+      .meta-cell.count-cell .meta-value {
+        background: #f1f5f9 !important;
+        font-size: 14px;
         color: #000000 !important;
       }
 
       .tables-grid {
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
-        gap: 7px !important;
+        gap: 8px !important;
       }
 
       table.marks-table {
         border: 1.5px solid #000000 !important;
       }
 
-      table.marks-table th {
+      table.marks-table thead th {
         position: static !important;
         background: #dbeafe !important;
         color: #000000 !important;
-        font-size: 10.5px !important;
+        font-size: 11.5px !important;
         font-weight: 800 !important;
-        padding: 3px 1px !important;
+        padding: 5px 2px !important;
         border: 1.1px solid #000000 !important;
-        line-height: 1.1;
+        border-bottom: 1.6px solid #000000 !important;
       }
 
       table.marks-table td {
-        height: 17.3px !important;
+        height: 22.8px !important;
         border: 1px solid #000000 !important;
       }
 
@@ -568,21 +651,23 @@
       }
 
       td.roll-cell {
-        font-size: 11.5px !important;
+        font-size: 13px !important;
         font-weight: 800 !important;
         color: #000000 !important;
         background: #e2e8f0 !important;
         border-right: 1.4px solid #000000 !important;
       }
 
-      td.calc-cell {
-        font-size: 12px !important;
+      td.calc-cell,
+      td.tuto-locked-cell {
+        font-size: 13px !important;
         font-weight: 700 !important;
         color: #000000 !important;
+        background: transparent !important;
       }
 
       td.gtotal-cell {
-        font-size: 12.5px !important;
+        font-size: 13.5px !important;
         font-weight: 800 !important;
         color: #000000 !important;
         background: #e2e8f0 !important;
@@ -590,200 +675,197 @@
       }
 
       .cell-input {
-        font-size: 12px !important;
+        font-size: 13px !important;
         font-weight: 700 !important;
         color: #000000 !important;
         padding: 0 !important;
       }
 
-      .tu-raw-hint {
-        display: none !important;
-      }
-
-      body.hide-absent-prac .row-absent .prac-input {
-        color: transparent !important;
-      }
-
       tr.summary-row td {
         font-family: 'Kalpurush', Arial, sans-serif !important;
-        font-size: 11.5px !important;
+        font-size: 13px !important;
         font-weight: 700 !important;
         color: #000000 !important;
         background: #e2e8f0 !important;
-        border-top: 1.4px solid #000000 !important;
+        border-top: 1.5px solid #000000 !important;
       }
 
       tr.summary-row .sum-num,
       tr.summary-row .sum-abs {
+        font-size: 12.5px !important;
         color: #000000 !important;
       }
 
       .absent-box {
-        margin-top: 6px;
-        padding: 4px 8px;
-        font-family: 'Kalpurush', Arial, sans-serif !important;
-        font-size: 12px;
-        line-height: 1.35;
+        margin-top: 8px;
+        padding: 5px 10px;
+        font-size: 13px;
+        line-height: 1.4;
         background: #ffffff !important;
         border: 1.2px solid #000000 !important;
-        border-left: 3.5px solid #000000 !important;
+        border-left: 4px solid #000000 !important;
       }
 
       .absent-title {
         color: #000000 !important;
-        font-weight: 700;
       }
 
       .absent-list {
-        font-size: 11px !important;
+        font-size: 12px !important;
         color: #000000 !important;
-        font-weight: 700;
       }
 
       .sheet-footer {
-        margin-top: 20px;
-        padding: 0 4px;
+        margin-top: 26px;
+        padding: 0 6px 2px;
       }
 
       .sign-block {
-        min-width: 220px;
+        min-width: 235px;
       }
 
       .sign-space {
-        height: 8px;
+        height: 12px;
       }
 
       .sign-name {
         font-family: 'Kalpurush', Arial, sans-serif !important;
-        font-size: 14px;
-        font-weight: 700;
+        font-size: 15.5px;
         color: #000000 !important;
         margin-bottom: 2px;
       }
 
       .sign-line {
-        font-size: 10.5px;
-        font-weight: 700;
+        font-size: 11px;
         color: #000000 !important;
-        border-top: 1.3px solid #000000 !important;
+        border-top: 1.4px solid #000000 !important;
         padding-top: 3px;
       }
     }
   </style>
 </head>
-<body class="hide-absent-prac">
+<body>
 
-  <!-- Top Bar: Print Button Only (Hidden in Print) -->
+  <!-- Top Bar: Print Option Only (Hidden in Print) -->
   <div class="top-print-bar no-print">
     <button class="btn-print" onclick="printSheet()">🖨️ প্রিন্ট / PDF</button>
   </div>
 
   <!-- Printable A4 Marksheet -->
   <div class="sheet" id="marksheet">
-    <!-- School Header -->
-    <div class="sheet-header">
-      <img
-        id="schoolLogo"
-        class="school-logo"
-        src="https://drive.google.com/thumbnail?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&sz=w400"
-        alt="School Logo"
-        onerror="handleLogoError(this)"
-      />
-      <div class="header-text">
-        <div class="school-name editable" contenteditable="true" id="hSchoolName" oninput="saveMeta()">ইবনে তাইমিয়া স্কুল এন্ড কলেজ</div>
-        <div class="exam-title editable" contenteditable="true" id="hExamTitle" oninput="saveMeta()">বার্ষিক পরীক্ষা-২০২৬ | বিষয়ভিত্তিক মার্কশিট</div>
-      </div>
-    </div>
+    <div class="sheet-frame">
+      <div class="sheet-inner">
 
-    <!-- Structured Meta Bar -->
-    <div class="meta-grid">
-      <div class="meta-cell">
-        <span class="meta-label">শ্রেণি</span>
-        <span class="meta-value editable" contenteditable="true" id="mClass" oninput="saveMeta()">৮ম</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">শাখা</span>
-        <span class="meta-value editable" contenteditable="true" id="mSec" oninput="saveMeta()">C</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">শিফট</span>
-        <span class="meta-value editable" contenteditable="true" id="mShift" oninput="saveMeta()">জবা</span>
-      </div>
-      <div class="meta-cell highlight-cell">
-        <span class="meta-label">বিষয়</span>
-        <span class="meta-value" id="mSubject">আইসিটি</span>
-      </div>
-      <div class="meta-cell highlight-cell">
-        <span class="meta-label">Total Students</span>
-        <span class="meta-value num-val" id="totalPresentCount">0</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">পূর্ণমান</span>
-        <span class="meta-value editable" contenteditable="true" id="mFullMarks" oninput="saveMeta()">৫০</span>
-      </div>
-    </div>
+        <!-- Institutional Header -->
+        <div class="sheet-header">
+          <div class="logo-wrap">
+            <img
+              id="schoolLogo"
+              class="school-logo"
+              src="https://drive.google.com/thumbnail?id=1ZmxR46CCr7Ge5UntTMM_TbTeMJfdiqTD&sz=w400"
+              alt="School Logo"
+              onerror="handleLogoError(this)"
+            />
+          </div>
+          <div class="header-text">
+            <div class="school-name editable" contenteditable="true" id="hSchoolName" oninput="saveMeta()">ইবনে তাইমিয়া স্কুল এন্ড কলেজ</div>
+            <div class="school-sub editable" contenteditable="true" id="hSchoolSub" oninput="saveMeta()">টমছমব্রীজ, কুমিল্লা</div>
+            <div class="exam-badge editable" contenteditable="true" id="hExamTitle" oninput="saveMeta()">বার্ষিক পরীক্ষা-২০২৬ • বিষয়ভিত্তিক মার্কশিট</div>
+          </div>
+        </div>
 
-    <!-- Side-by-Side Tables (1-50 & 51-99) -->
-    <div class="tables-grid">
-      <!-- Left Table: Roll 1 to 50 -->
-      <table class="marks-table">
-        <colgroup>
-          <col class="col-roll">
-          <col class="col-et">
-          <col class="col-prac">
-          <col class="col-t70">
-          <col class="col-tu50">
-          <col class="col-gt">
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Roll</th>
-            <th>ET</th>
-            <th>Practical</th>
-            <th>Total<br>(70%)</th>
-            <th>Tu<br>(50%)</th>
-            <th>G.Total</th>
-          </tr>
-        </thead>
-        <tbody id="tbodyLeft"></tbody>
-      </table>
+        <!-- Structured Official Meta Bar -->
+        <div class="meta-grid">
+          <div class="meta-cell">
+            <span class="meta-label">শ্রেণি</span>
+            <span class="meta-value editable" contenteditable="true" id="mClass" oninput="saveMeta()">নবম</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">শাখা</span>
+            <span class="meta-value editable" contenteditable="true" id="mSec" oninput="saveMeta()">C</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">শিফট</span>
+            <span class="meta-value editable" contenteditable="true" id="mShift" oninput="saveMeta()">জবা</span>
+          </div>
+          <div class="meta-cell subject-cell">
+            <span class="meta-label">বিষয়</span>
+            <span class="meta-value editable" contenteditable="true" id="mSubject" oninput="saveMeta()">সাধারণ বিজ্ঞান</span>
+          </div>
+          <div class="meta-cell count-cell">
+            <span class="meta-label">Total Students</span>
+            <span class="meta-value" id="totalPresentCount">0</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">পূর্ণমান</span>
+            <span class="meta-value editable" contenteditable="true" id="mFullMarks" oninput="saveMeta()">১০০</span>
+          </div>
+        </div>
 
-      <!-- Right Table: Roll 51 to 99 + Summary Row -->
-      <table class="marks-table">
-        <colgroup>
-          <col class="col-roll">
-          <col class="col-et">
-          <col class="col-prac">
-          <col class="col-t70">
-          <col class="col-tu50">
-          <col class="col-gt">
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Roll</th>
-            <th>ET</th>
-            <th>Practical</th>
-            <th>Total<br>(70%)</th>
-            <th>Tu<br>(50%)</th>
-            <th>G.Total</th>
-          </tr>
-        </thead>
-        <tbody id="tbodyRight"></tbody>
-      </table>
-    </div>
+        <!-- Balanced Side-by-Side Tables (1-30 & 31-59 + Summary Row) -->
+        <div class="tables-grid">
+          <!-- Left Table: Roll 1 to 30 -->
+          <table class="marks-table">
+            <colgroup>
+              <col class="col-roll">
+              <col class="col-mcq">
+              <col class="col-et">
+              <col class="col-t70">
+              <col class="col-tuto">
+              <col class="col-gt">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Roll</th>
+                <th>MCQ</th>
+                <th>ET</th>
+                <th>Total<br>(70%)</th>
+                <th>Tuto<span class="lock-icon no-print" title="টিউটোরিয়াল নম্বর লক করা আছে">🔒</span></th>
+                <th>G.Total</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyLeft"></tbody>
+          </table>
 
-    <!-- Absent Rolls Section -->
-    <div class="absent-box">
-      <span class="absent-title" id="absentTitle">অনুপস্থিত রোল (99 জন):</span>
-      <span class="absent-list" id="absentList"></span>
-    </div>
+          <!-- Right Table: Roll 31 to 59 + Summary Row -->
+          <table class="marks-table">
+            <colgroup>
+              <col class="col-roll">
+              <col class="col-mcq">
+              <col class="col-et">
+              <col class="col-t70">
+              <col class="col-tuto">
+              <col class="col-gt">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Roll</th>
+                <th>MCQ</th>
+                <th>ET</th>
+                <th>Total<br>(70%)</th>
+                <th>Tuto<span class="lock-icon no-print" title="টিউটোরিয়াল নম্বর লক করা আছে">🔒</span></th>
+                <th>G.Total</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRight"></tbody>
+          </table>
+        </div>
 
-    <!-- Single Subject Teacher Signature Footer -->
-    <div class="sheet-footer">
-      <div class="sign-block">
-        <div class="sign-space"></div>
-        <div class="sign-name editable" contenteditable="true" id="mTeacher" oninput="saveMeta()">সাইফুল ইসলাম-01622186812</div>
-        <div class="sign-line">Subject Teacher's Name &amp; Mobile</div>
+        <!-- Absent Rolls Section -->
+        <div class="absent-box">
+          <span class="absent-title" id="absentTitle">অনুপস্থিত রোল (59 জন):</span>
+          <span class="absent-list" id="absentList"></span>
+        </div>
+
+        <!-- Single Subject Teacher Signature Footer -->
+        <div class="sheet-footer">
+          <div class="sign-block">
+            <div class="sign-space"></div>
+            <div class="sign-name editable" contenteditable="true" id="mTeacher" oninput="saveMeta()">সাইফুল ইসলাম-০১৬২২-১৮৬৮১২</div>
+            <div class="sign-line">Subject Teacher's Name &amp; Mobile</div>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
@@ -791,34 +873,33 @@
   <div id="toast"></div>
 
   <script>
-    const TOTAL_CAPACITY = 99;
-    const STORAGE_KEY = 'itsc_8c_ict_marksheet_2026_v1';
+    const TOTAL_CAPACITY = 59;
+    const STORAGE_KEY = 'itsc_9c_gen_science_marksheet_2026_v1';
 
-    // PDF (8-C ICT) থেকে প্রাপ্ত ১-৯৯ রোলের মূল টিউটোরিয়াল নম্বর (পূর্ণমান ৩০)
-    const DEFAULT_TU_MARKS = {
-      1: 28,  2: 26,  3: 25,  4: 27,  5: 24,  6: 22,  7: '',  8: 23,  9: 16, 10: 13,
-      11: 16, 12: 22, 13: 21, 14: 14, 15: 17, 16: 16, 17: 18, 18: 24, 19: 18, 20: 18,
-      21: 20, 22: 19, 23: 19, 24: 18, 25: 18, 26: 12, 27: 19, 28: 16, 29: 19, 30: 15,
-      31: 13, 32: 16, 33: 10, 34: 10, 35: 17, 36: 15, 37: 16, 38: 11, 39: 8,  40: 16,
-      41: 18, 42: 15, 43: 21, 44: 14, 45: 8,  46: 9,  47: 17, 48: 14, 49: 14, 50: 7,
-      51: 4,  52: 6,  53: 9,  54: 7,  55: 11, 56: 8,  57: 11, 58: 8,  59: 9,  60: 6,
-      61: 8,  62: 6,  63: 10, 64: 12, 65: 11, 66: 7,  67: 5,  68: 2,  69: 8,  70: 7,
-      71: '', 72: 10, 73: 10, 74: 7,  75: 4,  76: 2,  77: 15, 78: 15, 79: 2,  80: 1,
-      81: 5,  82: '', 83: 5,  84: 14, 85: 15, 86: 13, 87: 8,  88: 6,  89: 13, 90: 11,
-      91: 11, 92: 19, 93: 7,  94: 3,  95: 8,  96: 10, 97: 6,  98: 7,  99: 7
-    };
+    const MAX_MCQ = 30;
+    const MAX_ET = 70;
+
+    // 9-c-biggan.pdf থেকে নির্ভুলভাবে সংগৃহীত ও স্থায়ীভাবে লককৃত টিউটোরিয়াল নম্বর (পূর্ণমান ৩০)
+    const LOCKED_TUTO_MARKS = Object.freeze({
+      1: '',  2: 8,   3: 13,  4: 11,  5: 6,   6: 9,   7: 2,   8: '',  9: 9,   10: 4,
+      11: 11, 12: 6,  13: 8,  14: 1,  15: 8,  16: 8,  17: 6,  18: 4,  19: 0,  20: 2,
+      21: 7,  22: 7,  23: 3,  24: '', 25: 2,  26: '', 27: 0,  28: 10, 29: 15, 30: 13,
+      31: 12, 32: 13, 33: 5,  34: 19, 35: 7,  36: 7,  37: 20, 38: 12, 39: 6,  40: '',
+      41: 11, 42: 19, 43: 19, 44: '', 45: 11, 46: 17, 47: 21, 48: 16, 49: 19, 50: 9,
+      51: 18, 52: 8,  53: 8,  54: 0,  55: 13, 56: 12, 57: '', 58: 3,  59: 1
+    });
 
     let state = {
-      maxET: 25,
-      hideAbsentPrac: true,
       meta: {
         schoolName: 'ইবনে তাইমিয়া স্কুল এন্ড কলেজ',
-        examTitle: 'বার্ষিক পরীক্ষা-২০২৬ | বিষয়ভিত্তিক মার্কশিট',
-        className: '৮ম',
+        schoolSub: 'টমছমব্রীজ, কুমিল্লা',
+        examTitle: 'বার্ষিক পরীক্ষা-২০২৬ • বিষয়ভিত্তিক মার্কশিট',
+        className: 'নবম',
         section: 'C',
         shift: 'জবা',
-        fullMarks: '৫০',
-        teacher: 'সাইফুল ইসলাম-01622186812'
+        subject: 'সাধারণ বিজ্ঞান',
+        fullMarks: '১০০',
+        teacher: 'সাইফুল ইসলাম-০১৬২২-১৮৬৮১২'
       },
       students: {}
     };
@@ -834,7 +915,7 @@
         img.dataset.fallbackStep = String(step + 1);
         img.src = fallbacks[step];
       } else {
-        img.style.display = 'none';
+        img.parentElement.style.display = 'none';
       }
     }
 
@@ -855,58 +936,55 @@
       return Math.ceil(Number(val.toFixed(4)));
     }
 
-    function calcTu50(tuRaw) {
-      if (tuRaw === '' || tuRaw === null || tuRaw === undefined) return '';
-      const num = parseFloat(tuRaw);
-      if (isNaN(num)) return '';
-      return ceilSafe(num * 0.5);
+    function hasValidNumber(val) {
+      return val !== '' && val !== null && val !== undefined && !isNaN(parseFloat(val));
     }
 
-    function calcTotal70(et, prac) {
-      if (et === '' || et === null || et === undefined) return '';
-      const e = parseFloat(et);
-      if (isNaN(e)) return '';
-      const p = (prac === '' || prac === null || prac === undefined) ? 25 : parseFloat(prac);
-      if (isNaN(p)) return '';
-      return ceilSafe((e + p) * 0.7);
+    function isStudentPresent(s) {
+      return hasValidNumber(s.mcq) || hasValidNumber(s.et);
     }
 
-    function calcGTotal(total70, tu50) {
+    function calcTotal70(s) {
+      if (!isStudentPresent(s)) return '';
+      const mcq = hasValidNumber(s.mcq) ? parseFloat(s.mcq) : 0;
+      const et = hasValidNumber(s.et) ? parseFloat(s.et) : 0;
+      return ceilSafe((mcq + et) * 0.7);
+    }
+
+    function calcGTotal(total70, tuto) {
       if (total70 === '' || total70 === null || total70 === undefined) return '';
       const t70 = Number(total70);
-      const t50 = (tu50 === '' || tu50 === null || tu50 === undefined) ? 0 : Number(tu50);
-      return t70 + t50;
+      const tVal = hasValidNumber(tuto) ? parseFloat(tuto) : 0;
+      return ceilSafe(t70 + tVal);
     }
 
     function initDefaultStudents() {
       const obj = {};
       for (let r = 1; r <= TOTAL_CAPACITY; r++) {
         obj[r] = {
+          mcq: '',
           et: '',
-          prac: 25,
-          tuRaw: DEFAULT_TU_MARKS[r] !== undefined ? DEFAULT_TU_MARKS[r] : ''
+          tuto: LOCKED_TUTO_MARKS[r]
         };
       }
       return obj;
     }
 
-    // Load from LocalStorage
+    // Load from LocalStorage (Tuto is strictly locked to PDF values)
     function loadState() {
       state.students = initDefaultStudents();
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed.maxET) state.maxET = parsed.maxET;
-          if (typeof parsed.hideAbsentPrac === 'boolean') state.hideAbsentPrac = parsed.hideAbsentPrac;
           if (parsed.meta) state.meta = { ...state.meta, ...parsed.meta };
           if (parsed.students) {
             for (let r = 1; r <= TOTAL_CAPACITY; r++) {
               if (parsed.students[r]) {
                 state.students[r] = {
+                  mcq: parsed.students[r].mcq ?? '',
                   et: parsed.students[r].et ?? '',
-                  prac: parsed.students[r].prac !== undefined ? parsed.students[r].prac : 25,
-                  tuRaw: parsed.students[r].tuRaw !== undefined ? parsed.students[r].tuRaw : (DEFAULT_TU_MARKS[r] ?? '')
+                  tuto: LOCKED_TUTO_MARKS[r]
                 };
               }
             }
@@ -927,10 +1005,12 @@
 
     function saveMeta() {
       state.meta.schoolName = document.getElementById('hSchoolName').innerText.trim();
+      state.meta.schoolSub = document.getElementById('hSchoolSub').innerText.trim();
       state.meta.examTitle = document.getElementById('hExamTitle').innerText.trim();
       state.meta.className = document.getElementById('mClass').innerText.trim();
       state.meta.section = document.getElementById('mSec').innerText.trim();
       state.meta.shift = document.getElementById('mShift').innerText.trim();
+      state.meta.subject = document.getElementById('mSubject').innerText.trim();
       state.meta.fullMarks = document.getElementById('mFullMarks').innerText.trim();
       state.meta.teacher = document.getElementById('mTeacher').innerText.trim();
       saveState();
@@ -938,72 +1018,54 @@
 
     function applyMetaToDOM() {
       document.getElementById('hSchoolName').innerText = state.meta.schoolName;
+      document.getElementById('hSchoolSub').innerText = state.meta.schoolSub;
       document.getElementById('hExamTitle').innerText = state.meta.examTitle;
       document.getElementById('mClass').innerText = state.meta.className;
       document.getElementById('mSec').innerText = state.meta.section;
       document.getElementById('mShift').innerText = state.meta.shift;
+      document.getElementById('mSubject').innerText = state.meta.subject;
       document.getElementById('mFullMarks').innerText = state.meta.fullMarks;
       document.getElementById('mTeacher').innerText = state.meta.teacher;
-      document.body.classList.toggle('hide-absent-prac', state.hideAbsentPrac);
     }
 
-    // Build Row HTML
+    // Build Row HTML (Tuto cell is strictly read-only / locked)
     function buildRowHTML(roll) {
       const s = state.students[roll];
-      const hasET = s.et !== '' && s.et !== null && !isNaN(parseFloat(s.et));
-      const t70 = calcTotal70(s.et, s.prac);
-      const tu50 = calcTu50(s.tuRaw);
-      const gt = calcGTotal(t70, tu50);
-      const rawHint = s.tuRaw !== '' ? s.tuRaw : '';
+      const lockedTuto = LOCKED_TUTO_MARKS[roll];
+      const tutoDisplay = (lockedTuto !== '' && lockedTuto !== null && lockedTuto !== undefined) ? lockedTuto : '';
+      const present = isStudentPresent(s);
+      const t70 = calcTotal70(s);
+      const gt = calcGTotal(t70, lockedTuto);
 
       return `
-        <tr id="row-${roll}" class="${hasET ? 'row-present' : 'row-absent'}">
+        <tr id="row-${roll}" class="${present ? 'row-present' : 'row-absent'}">
           <td class="roll-cell">${roll}</td>
           <td>
             <input
               type="text"
               inputmode="decimal"
-              class="cell-input et-input"
-              id="et-${roll}"
-              data-roll="${roll}"
-              value="${s.et}"
+              class="cell-input"
+              id="mcq-${roll}"
+              value="${s.mcq}"
               autocomplete="off"
-              oninput="onETInput(${roll}, this)"
-              onkeydown="onKeyNav(event, 'et', ${roll})"
+              oninput="onMarkInput(${roll}, 'mcq', this, ${MAX_MCQ}, 'MCQ')"
+              onkeydown="onKeyNav(event, 'mcq', ${roll})"
             />
           </td>
           <td>
             <input
               type="text"
               inputmode="decimal"
-              class="cell-input prac-input"
-              id="prac-${roll}"
-              data-roll="${roll}"
-              value="${s.prac}"
+              class="cell-input"
+              id="et-${roll}"
+              value="${s.et}"
               autocomplete="off"
-              oninput="onPracInput(${roll}, this)"
-              onkeydown="onKeyNav(event, 'prac', ${roll})"
+              oninput="onMarkInput(${roll}, 'et', this, ${MAX_ET}, 'ET')"
+              onkeydown="onKeyNav(event, 'et', ${roll})"
             />
           </td>
           <td class="calc-cell" id="t70-${roll}">${t70}</td>
-          <td>
-            <div class="tu-wrapper" title="${rawHint !== '' ? 'মূল টিউটোরিয়াল: ' + rawHint + ' → ৫০%: ' + tu50 : 'টিউটোরিয়াল নম্বর লিখুন (০-৩০)'}">
-              <input
-                type="text"
-                inputmode="decimal"
-                class="cell-input tu-input"
-                id="tu-${roll}"
-                data-roll="${roll}"
-                value="${tu50}"
-                autocomplete="off"
-                onfocus="onTuFocus(${roll}, this)"
-                oninput="onTuInput(${roll}, this)"
-                onblur="onTuBlur(${roll}, this)"
-                onkeydown="onKeyNav(event, 'tu', ${roll})"
-              />
-              <span class="tu-raw-hint no-print" id="tuhint-${roll}">${rawHint !== '' ? rawHint : ''}</span>
-            </div>
-          </td>
+          <td class="tuto-locked-cell" title="লক করা আছে (PDF থেকে সংগৃহীত)">${tutoDisplay}</td>
           <td class="calc-cell gtotal-cell" id="gt-${roll}">${gt}</td>
         </tr>
       `;
@@ -1012,20 +1074,21 @@
     function renderTables() {
       let leftHTML = '';
       let rightHTML = '';
+
       for (let r = 1; r <= TOTAL_CAPACITY; r++) {
-        if (r <= 50) {
+        if (r <= 30) {
           leftHTML += buildRowHTML(r);
         } else {
           rightHTML += buildRowHTML(r);
         }
       }
 
-      // 50th Balancing Summary Row in Right Table
+      // 30th Balancing Summary Row in Right Table
       rightHTML += `
         <tr class="summary-row">
           <td colspan="6">
-            মোট উপস্থিত: <span class="sum-num" id="sumPresent">0</span> জন &nbsp;|&nbsp;
-            অনুপস্থিত: <span class="sum-abs" id="sumAbsent">99</span> জন
+            উপস্থিত: <span class="sum-num" id="sumPresent">0</span> জন &nbsp;•&nbsp;
+            অনুপস্থিত: <span class="sum-abs" id="sumAbsent">59</span> জন
           </td>
         </tr>
       `;
@@ -1037,24 +1100,16 @@
 
     function updateRowDisplay(roll) {
       const s = state.students[roll];
-      const hasET = s.et !== '' && s.et !== null && !isNaN(parseFloat(s.et));
+      const lockedTuto = LOCKED_TUTO_MARKS[roll];
+      const present = isStudentPresent(s);
       const tr = document.getElementById(`row-${roll}`);
-      tr.className = hasET ? 'row-present' : 'row-absent';
+      tr.className = present ? 'row-present' : 'row-absent';
 
-      const t70 = calcTotal70(s.et, s.prac);
-      const tu50 = calcTu50(s.tuRaw);
-      const gt = calcGTotal(t70, tu50);
+      const t70 = calcTotal70(s);
+      const gt = calcGTotal(t70, lockedTuto);
 
       document.getElementById(`t70-${roll}`).textContent = t70;
       document.getElementById(`gt-${roll}`).textContent = gt;
-
-      const hintEl = document.getElementById(`tuhint-${roll}`);
-      if (hintEl) {
-        hintEl.textContent = s.tuRaw !== '' ? s.tuRaw : '';
-        hintEl.parentElement.title = s.tuRaw !== ''
-          ? `মূল টিউটোরিয়াল: ${s.tuRaw} → ৫০%: ${tu50}`
-          : 'টিউটোরিয়াল নম্বর লিখুন (০-৩০)';
-      }
 
       updateSummary();
     }
@@ -1064,8 +1119,7 @@
       const absentRolls = [];
 
       for (let r = 1; r <= TOTAL_CAPACITY; r++) {
-        const et = state.students[r].et;
-        if (et !== '' && et !== null && !isNaN(parseFloat(et))) {
+        if (isStudentPresent(state.students[r])) {
           presentCount++;
         } else {
           absentRolls.push(r);
@@ -1087,85 +1141,31 @@
       return val.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
     }
 
-    function onETInput(roll, input) {
+    function onMarkInput(roll, field, input, maxVal, label) {
       let clean = sanitizeNumberStr(input.value);
       if (clean !== input.value) input.value = clean;
 
       if (clean === '') {
-        state.students[roll].et = '';
+        state.students[roll][field] = '';
         updateRowDisplay(roll);
         saveState();
         return;
       }
 
       const num = parseFloat(clean);
-      if (num > state.maxET) {
-        showToast(`রোল ${roll}: ET নম্বর সর্বোচ্চ ${state.maxET} এর বেশি হতে পারবে না!`, true);
-        input.value = state.students[roll].et;
+      if (num > maxVal) {
+        showToast(`রোল ${roll}: ${label} নম্বর সর্বোচ্চ ${maxVal} হতে পারবে!`, true);
+        input.value = state.students[roll][field];
         return;
       }
 
-      state.students[roll].et = clean;
+      state.students[roll][field] = clean;
       updateRowDisplay(roll);
       saveState();
     }
 
-    function onPracInput(roll, input) {
-      let clean = sanitizeNumberStr(input.value);
-      if (clean !== input.value) input.value = clean;
-
-      if (clean === '') {
-        state.students[roll].prac = '';
-        updateRowDisplay(roll);
-        saveState();
-        return;
-      }
-
-      const num = parseFloat(clean);
-      if (num > 25) {
-        showToast(`রোল ${roll}: Practical নম্বর সর্বোচ্চ ২৫ হতে পারবে!`, true);
-        input.value = state.students[roll].prac;
-        return;
-      }
-
-      state.students[roll].prac = clean;
-      updateRowDisplay(roll);
-      saveState();
-    }
-
-    function onTuFocus(roll, input) {
-      const raw = state.students[roll].tuRaw;
-      input.value = raw !== '' ? raw : '';
-      setTimeout(() => input.select(), 0);
-    }
-
-    function onTuInput(roll, input) {
-      let clean = sanitizeNumberStr(input.value);
-      if (clean !== input.value) input.value = clean;
-
-      if (clean === '') {
-        state.students[roll].tuRaw = '';
-        updateRowDisplay(roll);
-        saveState();
-        return;
-      }
-
-      const num = parseFloat(clean);
-      if (num > 30) {
-        showToast(`রোল ${roll}: টিউটোরিয়াল নম্বর সর্বোচ্চ ৩০ হতে পারবে!`, true);
-        input.value = state.students[roll].tuRaw;
-        return;
-      }
-
-      state.students[roll].tuRaw = clean;
-      updateRowDisplay(roll);
-      saveState();
-    }
-
-    function onTuBlur(roll, input) {
-      const tu50 = calcTu50(state.students[roll].tuRaw);
-      input.value = tu50;
-    }
+    // Fast Keyboard Navigation between MCQ & ET (Locked Tuto skipped)
+    const COL_ORDER = ['mcq', 'et'];
 
     function onKeyNav(e, prefix, roll) {
       if (e.key === 'Enter' || e.key === 'ArrowDown') {
@@ -1183,6 +1183,20 @@
         if (prevEl) {
           prevEl.focus();
           prevEl.select();
+        }
+      } else if (e.key === 'ArrowRight') {
+        const idx = COL_ORDER.indexOf(prefix);
+        if (idx < COL_ORDER.length - 1 && e.target.selectionStart === e.target.value.length) {
+          e.preventDefault();
+          const rightEl = document.getElementById(`${COL_ORDER[idx + 1]}-${roll}`);
+          if (rightEl) { rightEl.focus(); rightEl.select(); }
+        }
+      } else if (e.key === 'ArrowLeft') {
+        const idx = COL_ORDER.indexOf(prefix);
+        if (idx > 0 && e.target.selectionStart === 0) {
+          e.preventDefault();
+          const leftEl = document.getElementById(`${COL_ORDER[idx - 1]}-${roll}`);
+          if (leftEl) { leftEl.focus(); leftEl.select(); }
         }
       }
     }
