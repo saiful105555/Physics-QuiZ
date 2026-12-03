@@ -931,23 +931,23 @@
 
   <script>
     const TOTAL_CAPACITY = 59;
-    const STORAGE_KEY = 'itsc_9c_ict_marksheet_2026_v2';
+    const STORAGE_KEY = 'itsc_9c_ict_marksheet_2026_v3';
 
     const MAX_MCQ = 25;
     const MAX_ET = 25;
     const MAX_PRAC = 25;
-    const MAX_TUTO = 30;
+    const MAX_TUTO = 15;
     const DEFAULT_PRAC = '25';
     const PASS_MARK = 20;
 
-    // 9-C-ict.pdf থেকে সংগৃহীত টিউটোরিয়াল নম্বর (পূর্ণমান ৩০)
-    const PDF_TUTO_MARKS = Object.freeze({
-      1: '',  2: 9,   3: 12,  4: 11,  5: 11,  6: 13,  7: 7,   8: '',  9: 8,   10: 7,
-      11: 9,  12: 10, 13: 8,  14: 8,  15: 6,  16: 14, 17: 11, 18: 12, 19: 4,  20: 7,
-      21: 9,  22: 12, 23: 10, 24: '', 25: 7,  26: '', 27: 7,  28: 10, 29: 10, 30: 10,
-      31: 8,  32: 8,  33: 7,  34: 10, 35: 9,  36: 8,  37: 11, 38: 8,  39: 9,  40: '',
-      41: 13, 42: 12, 43: 14, 44: '', 45: 12, 46: 13, 47: 12, 48: 10, 49: 5,  50: 4,
-      51: 5,  52: 7,  53: 7,  54: 10, 55: 12, 56: 12, 57: '', 58: 2,  59: 3
+    // 9-C-ict.pdf থেকে সংগৃহীত টিউটোরিয়াল নম্বরের ৫০% (পূর্ণমান ১৫, দশমিক হলে পরবর্তী পূর্ণসংখ্যা)
+    const PDF_TUTO_50_MARKS = Object.freeze({
+      1: '', 2: 5,  3: 6,  4: 6,  5: 6,  6: 7,  7: 4,  8: '', 9: 4,  10: 4,
+      11: 5, 12: 5, 13: 4, 14: 4, 15: 3, 16: 7, 17: 6, 18: 6, 19: 2, 20: 4,
+      21: 5, 22: 6, 23: 5, 24: '', 25: 4, 26: '', 27: 4, 28: 5, 29: 5, 30: 5,
+      31: 4, 32: 4, 33: 4, 34: 5, 35: 5, 36: 4, 37: 6, 38: 4, 39: 5, 40: '',
+      41: 7, 42: 6, 43: 7, 44: '', 45: 6, 46: 7, 47: 6, 48: 5, 49: 3, 50: 2,
+      51: 3, 52: 4, 53: 4, 54: 5, 55: 6, 56: 6, 57: '', 58: 1, 59: 2
     });
 
     let state = {
@@ -1014,12 +1014,12 @@
       return ceilSafe((mcq + et + prac) * 0.7);
     }
 
-    // Total(70%) + Tutorial(50%)
+    // Total(70%) + Tuto(50%)
     function calcGTotal(total70, tuto) {
       if (total70 === '' || total70 === null || total70 === undefined) return '';
       const t70 = Number(total70);
       const tVal = hasValidNumber(tuto) ? parseFloat(tuto) : 0;
-      return ceilSafe(t70 + (tVal * 0.5));
+      return ceilSafe(t70 + tVal);
     }
 
     function isStudentFailed(present, gTotal) {
@@ -1033,7 +1033,7 @@
           mcq: '',
           et: '',
           prac: DEFAULT_PRAC,
-          tuto: PDF_TUTO_MARKS[r] !== '' ? String(PDF_TUTO_MARKS[r]) : ''
+          tuto: PDF_TUTO_50_MARKS[r] !== '' ? String(PDF_TUTO_50_MARKS[r]) : ''
         };
       }
       return obj;
@@ -1054,7 +1054,7 @@
                   mcq: parsed.students[r].mcq ?? '',
                   et: parsed.students[r].et ?? '',
                   prac: parsed.students[r].prac !== undefined ? parsed.students[r].prac : DEFAULT_PRAC,
-                  tuto: parsed.students[r].tuto !== undefined ? parsed.students[r].tuto : (PDF_TUTO_MARKS[r] !== '' ? String(PDF_TUTO_MARKS[r]) : '')
+                  tuto: parsed.students[r].tuto !== undefined ? parsed.students[r].tuto : (PDF_TUTO_50_MARKS[r] !== '' ? String(PDF_TUTO_50_MARKS[r]) : '')
                 };
               }
             }
@@ -1156,8 +1156,8 @@
               id="tuto-${roll}"
               value="${s.tuto}"
               autocomplete="off"
-              title="টিউটোরিয়াল প্রাপ্ত নম্বর (সর্বোচ্চ ৩০ — G.Total-এ ৫০% যোগ হবে)"
-              oninput="onMarkInput(${roll}, 'tuto', this, ${MAX_TUTO}, 'Tutorial')"
+              title="টিউটোরিয়াল (৫০%, সর্বোচ্চ ১৫)"
+              oninput="onMarkInput(${roll}, 'tuto', this, ${MAX_TUTO}, 'Tuto (50%)')"
               onkeydown="onKeyNav(event, 'tuto', ${roll})"
             />
           </td>
