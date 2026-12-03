@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>General Science Marksheet - Class 9 (Sec C) | Ibn Taimiya School & College</title>
+  <title>ICT Marksheet - Class 9 (Sec C) | Ibn Taimiya School & College</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Kalpurush Web Font for all Bengali Text -->
@@ -306,10 +306,10 @@
       color: #ffffff;
       font-family: 'Inter', 'Kalpurush', sans-serif;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
       line-height: 1.2;
-      padding: 8px 2px;
-      letter-spacing: 0.2px;
+      padding: 7px 1px;
+      letter-spacing: 0.1px;
       border-color: #1e3a5f;
       border-bottom: 2.5px solid #d97706;
       position: sticky;
@@ -317,23 +317,17 @@
       z-index: 2;
     }
 
-    .lock-icon {
-      font-size: 10px;
-      margin-left: 2px;
-      vertical-align: middle;
-      opacity: 0.9;
-    }
-
     table.marks-table td {
       height: 34px;
     }
 
-    table.marks-table col.col-roll { width: 13%; }
-    table.marks-table col.col-mcq  { width: 16.5%; }
-    table.marks-table col.col-et   { width: 16.5%; }
-    table.marks-table col.col-t70  { width: 19%; }
-    table.marks-table col.col-tuto { width: 16.5%; }
-    table.marks-table col.col-gt   { width: 18.5%; }
+    table.marks-table col.col-roll { width: 11%; }
+    table.marks-table col.col-mcq  { width: 13.5%; }
+    table.marks-table col.col-et   { width: 13.5%; }
+    table.marks-table col.col-prac { width: 13.5%; }
+    table.marks-table col.col-t70  { width: 16.5%; }
+    table.marks-table col.col-tuto { width: 15.5%; }
+    table.marks-table col.col-gt   { width: 16.5%; }
 
     /* Clean Row Striping & Status Highlight */
     table.marks-table tbody tr:nth-child(even) {
@@ -359,16 +353,15 @@
     /* Ultra-Crisp Tabular Numbers */
     td.roll-cell,
     td.calc-cell,
-    td.tuto-locked-cell,
     .cell-input {
       font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.25px;
+      letter-spacing: 0.2px;
       color: var(--text-black);
     }
 
     td.roll-cell {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--navy-deep);
       background: #e2e8f0;
@@ -376,23 +369,13 @@
     }
 
     td.calc-cell {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-black);
-    }
-
-    /* Locked Tutorial Cell Styling */
-    td.tuto-locked-cell {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--text-black);
-      background: rgba(241, 245, 249, 0.72);
-      user-select: none;
-      cursor: not-allowed;
     }
 
     td.gtotal-cell {
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--navy-deep);
       background: #dbeafe;
@@ -416,7 +399,7 @@
       border: none;
       background: transparent;
       text-align: center;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-black);
       outline: none;
@@ -680,9 +663,9 @@
         position: static !important;
         background: #dbeafe !important;
         color: #000000 !important;
-        font-size: 11.5px !important;
+        font-size: 10.5px !important;
         font-weight: 800 !important;
-        padding: 5px 2px !important;
+        padding: 5px 1px !important;
         border: 1.1px solid #000000 !important;
         border-bottom: 1.6px solid #000000 !important;
       }
@@ -706,23 +689,22 @@
       }
 
       td.roll-cell {
-        font-size: 13px !important;
+        font-size: 12.5px !important;
         font-weight: 800 !important;
         color: #000000 !important;
         background: #e2e8f0 !important;
         border-right: 1.4px solid #000000 !important;
       }
 
-      td.calc-cell,
-      td.tuto-locked-cell {
-        font-size: 13px !important;
+      td.calc-cell {
+        font-size: 12.5px !important;
         font-weight: 700 !important;
         color: #000000 !important;
         background: transparent !important;
       }
 
       td.gtotal-cell {
-        font-size: 13.5px !important;
+        font-size: 13px !important;
         font-weight: 800 !important;
         color: #000000 !important;
         background: #e2e8f0 !important;
@@ -737,7 +719,7 @@
       }
 
       .cell-input {
-        font-size: 13px !important;
+        font-size: 12.5px !important;
         font-weight: 700 !important;
         color: #000000 !important;
         padding: 0 !important;
@@ -857,7 +839,7 @@
           </div>
           <div class="meta-cell subject-cell">
             <span class="meta-label">বিষয়</span>
-            <span class="meta-value editable" contenteditable="true" id="mSubject" oninput="saveMeta()">সাধারণ বিজ্ঞান</span>
+            <span class="meta-value editable" contenteditable="true" id="mSubject" oninput="saveMeta()">ICT</span>
           </div>
           <div class="meta-cell count-cell">
             <span class="meta-label">Total Students</span>
@@ -869,7 +851,7 @@
           </div>
           <div class="meta-cell">
             <span class="meta-label">পূর্ণমান</span>
-            <span class="meta-value editable" contenteditable="true" id="mFullMarks" oninput="saveMeta()">১০০</span>
+            <span class="meta-value editable" contenteditable="true" id="mFullMarks" oninput="saveMeta()">৫০</span>
           </div>
         </div>
 
@@ -881,6 +863,7 @@
               <col class="col-roll">
               <col class="col-mcq">
               <col class="col-et">
+              <col class="col-prac">
               <col class="col-t70">
               <col class="col-tuto">
               <col class="col-gt">
@@ -890,8 +873,9 @@
                 <th>Roll</th>
                 <th>MCQ</th>
                 <th>ET</th>
+                <th>Prac</th>
                 <th>Total<br>(70%)</th>
-                <th>Tuto<span class="lock-icon no-print" title="টিউটোরিয়াল নম্বর লক করা আছে">🔒</span></th>
+                <th>Tuto<br>(50%)</th>
                 <th>G.Total</th>
               </tr>
             </thead>
@@ -904,6 +888,7 @@
               <col class="col-roll">
               <col class="col-mcq">
               <col class="col-et">
+              <col class="col-prac">
               <col class="col-t70">
               <col class="col-tuto">
               <col class="col-gt">
@@ -913,8 +898,9 @@
                 <th>Roll</th>
                 <th>MCQ</th>
                 <th>ET</th>
+                <th>Prac</th>
                 <th>Total<br>(70%)</th>
-                <th>Tuto<span class="lock-icon no-print" title="টিউটোরিয়াল নম্বর লক করা আছে">🔒</span></th>
+                <th>Tuto<br>(50%)</th>
                 <th>G.Total</th>
               </tr>
             </thead>
@@ -945,20 +931,23 @@
 
   <script>
     const TOTAL_CAPACITY = 59;
-    const STORAGE_KEY = 'itsc_9c_gen_science_marksheet_2026_v1';
+    const STORAGE_KEY = 'itsc_9c_ict_marksheet_2026_v2';
 
-    const MAX_MCQ = 30;
-    const MAX_ET = 70;
-    const PASS_MARK = 40;
+    const MAX_MCQ = 25;
+    const MAX_ET = 25;
+    const MAX_PRAC = 25;
+    const MAX_TUTO = 30;
+    const DEFAULT_PRAC = '25';
+    const PASS_MARK = 20;
 
-    // 9-c-biggan.pdf থেকে নির্ভুলভাবে সংগৃহীত ও স্থায়ীভাবে লককৃত টিউটোরিয়াল নম্বর (পূর্ণমান ৩০)
-    const LOCKED_TUTO_MARKS = Object.freeze({
-      1: '',  2: 8,   3: 13,  4: 11,  5: 6,   6: 9,   7: 2,   8: '',  9: 9,   10: 4,
-      11: 11, 12: 6,  13: 8,  14: 1,  15: 8,  16: 8,  17: 6,  18: 4,  19: 0,  20: 2,
-      21: 7,  22: 7,  23: 3,  24: '', 25: 2,  26: '', 27: 0,  28: 10, 29: 15, 30: 13,
-      31: 12, 32: 13, 33: 5,  34: 19, 35: 7,  36: 7,  37: 20, 38: 12, 39: 6,  40: '',
-      41: 11, 42: 19, 43: 19, 44: '', 45: 11, 46: 17, 47: 21, 48: 16, 49: 19, 50: 9,
-      51: 18, 52: 8,  53: 8,  54: 0,  55: 13, 56: 12, 57: '', 58: 3,  59: 1
+    // 9-C-ict.pdf থেকে সংগৃহীত টিউটোরিয়াল নম্বর (পূর্ণমান ৩০)
+    const PDF_TUTO_MARKS = Object.freeze({
+      1: '',  2: 9,   3: 12,  4: 11,  5: 11,  6: 13,  7: 7,   8: '',  9: 8,   10: 7,
+      11: 9,  12: 10, 13: 8,  14: 8,  15: 6,  16: 14, 17: 11, 18: 12, 19: 4,  20: 7,
+      21: 9,  22: 12, 23: 10, 24: '', 25: 7,  26: '', 27: 7,  28: 10, 29: 10, 30: 10,
+      31: 8,  32: 8,  33: 7,  34: 10, 35: 9,  36: 8,  37: 11, 38: 8,  39: 9,  40: '',
+      41: 13, 42: 12, 43: 14, 44: '', 45: 12, 46: 13, 47: 12, 48: 10, 49: 5,  50: 4,
+      51: 5,  52: 7,  53: 7,  54: 10, 55: 12, 56: 12, 57: '', 58: 2,  59: 3
     });
 
     let state = {
@@ -969,8 +958,8 @@
         className: 'নবম',
         section: 'C',
         shift: 'জবা',
-        subject: 'সাধারণ বিজ্ঞান',
-        fullMarks: '১০০',
+        subject: 'ICT',
+        fullMarks: '৫০',
         teacher: 'সাইফুল ইসলাম-০১৬২২-১৮৬৮১২'
       },
       students: {}
@@ -1016,18 +1005,21 @@
       return hasValidNumber(s.mcq) || hasValidNumber(s.et);
     }
 
+    // (MCQ + ET + Practical) এর 70%
     function calcTotal70(s) {
       if (!isStudentPresent(s)) return '';
       const mcq = hasValidNumber(s.mcq) ? parseFloat(s.mcq) : 0;
       const et = hasValidNumber(s.et) ? parseFloat(s.et) : 0;
-      return ceilSafe((mcq + et) * 0.7);
+      const prac = hasValidNumber(s.prac) ? parseFloat(s.prac) : 0;
+      return ceilSafe((mcq + et + prac) * 0.7);
     }
 
+    // Total(70%) + Tutorial(50%)
     function calcGTotal(total70, tuto) {
       if (total70 === '' || total70 === null || total70 === undefined) return '';
       const t70 = Number(total70);
       const tVal = hasValidNumber(tuto) ? parseFloat(tuto) : 0;
-      return ceilSafe(t70 + tVal);
+      return ceilSafe(t70 + (tVal * 0.5));
     }
 
     function isStudentFailed(present, gTotal) {
@@ -1040,13 +1032,14 @@
         obj[r] = {
           mcq: '',
           et: '',
-          tuto: LOCKED_TUTO_MARKS[r]
+          prac: DEFAULT_PRAC,
+          tuto: PDF_TUTO_MARKS[r] !== '' ? String(PDF_TUTO_MARKS[r]) : ''
         };
       }
       return obj;
     }
 
-    // Load from LocalStorage (Tuto strictly locked to PDF values)
+    // Load from LocalStorage
     function loadState() {
       state.students = initDefaultStudents();
       try {
@@ -1060,7 +1053,8 @@
                 state.students[r] = {
                   mcq: parsed.students[r].mcq ?? '',
                   et: parsed.students[r].et ?? '',
-                  tuto: LOCKED_TUTO_MARKS[r]
+                  prac: parsed.students[r].prac !== undefined ? parsed.students[r].prac : DEFAULT_PRAC,
+                  tuto: parsed.students[r].tuto !== undefined ? parsed.students[r].tuto : (PDF_TUTO_MARKS[r] !== '' ? String(PDF_TUTO_MARKS[r]) : '')
                 };
               }
             }
@@ -1104,14 +1098,12 @@
       document.getElementById('mTeacher').innerText = state.meta.teacher;
     }
 
-    // Build Row HTML (Tuto locked; G.Total < 40 highlighted as Fail)
+    // Build Row HTML
     function buildRowHTML(roll) {
       const s = state.students[roll];
-      const lockedTuto = LOCKED_TUTO_MARKS[roll];
-      const tutoDisplay = (lockedTuto !== '' && lockedTuto !== null && lockedTuto !== undefined) ? lockedTuto : '';
       const present = isStudentPresent(s);
       const t70 = calcTotal70(s);
-      const gt = calcGTotal(t70, lockedTuto);
+      const gt = calcGTotal(t70, s.tuto);
       const failed = isStudentFailed(present, gt);
 
       const rowClass = present ? (failed ? 'row-present row-fail' : 'row-present') : 'row-absent';
@@ -1143,9 +1135,33 @@
               onkeydown="onKeyNav(event, 'et', ${roll})"
             />
           </td>
+          <td>
+            <input
+              type="text"
+              inputmode="decimal"
+              class="cell-input"
+              id="prac-${roll}"
+              value="${s.prac}"
+              autocomplete="off"
+              oninput="onMarkInput(${roll}, 'prac', this, ${MAX_PRAC}, 'Practical')"
+              onkeydown="onKeyNav(event, 'prac', ${roll})"
+            />
+          </td>
           <td class="calc-cell" id="t70-${roll}">${t70}</td>
-          <td class="tuto-locked-cell" title="লক করা আছে (PDF থেকে সংগৃহীত)">${tutoDisplay}</td>
-          <td class="calc-cell gtotal-cell ${failed ? 'fail-cell' : ''}" id="gt-${roll}" title="${failed ? 'ফেইল (৪০-এর নিচে)' : ''}">${gt}</td>
+          <td>
+            <input
+              type="text"
+              inputmode="decimal"
+              class="cell-input"
+              id="tuto-${roll}"
+              value="${s.tuto}"
+              autocomplete="off"
+              title="টিউটোরিয়াল প্রাপ্ত নম্বর (সর্বোচ্চ ৩০ — G.Total-এ ৫০% যোগ হবে)"
+              oninput="onMarkInput(${roll}, 'tuto', this, ${MAX_TUTO}, 'Tutorial')"
+              onkeydown="onKeyNav(event, 'tuto', ${roll})"
+            />
+          </td>
+          <td class="calc-cell gtotal-cell ${failed ? 'fail-cell' : ''}" id="gt-${roll}" title="${failed ? 'ফেইল (২০-এর নিচে)' : ''}">${gt}</td>
         </tr>
       `;
     }
@@ -1165,7 +1181,7 @@
       // 30th Balancing Summary Row in Right Table
       rightHTML += `
         <tr class="summary-row">
-          <td colspan="6">
+          <td colspan="7">
             উপস্থিত: <span class="sum-num" id="sumPresent">0</span> &nbsp;•&nbsp;
             অনুপস্থিত: <span class="sum-abs" id="sumAbsent">59</span> &nbsp;•&nbsp;
             ফেইল: <span class="sum-fail" id="sumFail">0</span>
@@ -1180,10 +1196,9 @@
 
     function updateRowDisplay(roll) {
       const s = state.students[roll];
-      const lockedTuto = LOCKED_TUTO_MARKS[roll];
       const present = isStudentPresent(s);
       const t70 = calcTotal70(s);
-      const gt = calcGTotal(t70, lockedTuto);
+      const gt = calcGTotal(t70, s.tuto);
       const failed = isStudentFailed(present, gt);
 
       const tr = document.getElementById(`row-${roll}`);
@@ -1194,7 +1209,7 @@
       const gtCell = document.getElementById(`gt-${roll}`);
       gtCell.textContent = gt;
       gtCell.classList.toggle('fail-cell', failed);
-      gtCell.title = failed ? 'ফেইল (৪০-এর নিচে)' : '';
+      gtCell.title = failed ? 'ফেইল (২০-এর নিচে)' : '';
 
       updateSummary();
     }
@@ -1209,7 +1224,7 @@
         if (isStudentPresent(s)) {
           presentCount++;
           const t70 = calcTotal70(s);
-          const gt = calcGTotal(t70, LOCKED_TUTO_MARKS[r]);
+          const gt = calcGTotal(t70, s.tuto);
           if (isStudentFailed(true, gt)) {
             failCount++;
           }
@@ -1260,8 +1275,8 @@
       saveState();
     }
 
-    // Fast Keyboard Navigation between MCQ & ET (Locked Tuto skipped)
-    const COL_ORDER = ['mcq', 'et'];
+    // Fast Keyboard Navigation between MCQ, ET, Prac & Tuto
+    const COL_ORDER = ['mcq', 'et', 'prac', 'tuto'];
 
     function onKeyNav(e, prefix, roll) {
       if (e.key === 'Enter' || e.key === 'ArrowDown') {
