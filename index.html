@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICT Marksheet - Class 9 (Sec C) | Ibn Taimiya School & College</title>
+  <title>Science Marksheet - Class Six (Sec C) | Ibn Taimiya School & College</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Kalpurush Web Font for all Bengali Text -->
@@ -278,7 +278,7 @@
       color: var(--fail-red);
     }
 
-    /* Dual Tables Layout (Roll 1–30 & Roll 31–59) */
+    /* Dual Tables Layout (Roll 1–40 & Roll 41–79) */
     .tables-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -306,9 +306,9 @@
       color: #ffffff;
       font-family: 'Inter', 'Kalpurush', sans-serif;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 12.5px;
       line-height: 1.2;
-      padding: 7px 1px;
+      padding: 7px 2px;
       letter-spacing: 0.1px;
       border-color: #1e3a5f;
       border-bottom: 2.5px solid #d97706;
@@ -318,16 +318,14 @@
     }
 
     table.marks-table td {
-      height: 34px;
+      height: 33px;
     }
 
-    table.marks-table col.col-roll { width: 11%; }
-    table.marks-table col.col-mcq  { width: 13.5%; }
-    table.marks-table col.col-et   { width: 13.5%; }
-    table.marks-table col.col-prac { width: 13.5%; }
-    table.marks-table col.col-t70  { width: 16.5%; }
-    table.marks-table col.col-tuto { width: 15.5%; }
-    table.marks-table col.col-gt   { width: 16.5%; }
+    table.marks-table col.col-roll { width: 14%; }
+    table.marks-table col.col-et   { width: 21%; }
+    table.marks-table col.col-t70  { width: 21%; }
+    table.marks-table col.col-tuto { width: 22%; }
+    table.marks-table col.col-gt   { width: 22%; }
 
     /* Clean Row Striping & Status Highlight */
     table.marks-table tbody tr:nth-child(even) {
@@ -412,7 +410,7 @@
       color: #000000;
     }
 
-    /* 30th Balancing Summary Row on Right Table */
+    /* 40th Balancing Summary Row on Right Table */
     tr.summary-row td {
       background: var(--navy-soft) !important;
       font-family: 'Kalpurush', Arial, sans-serif;
@@ -524,11 +522,11 @@
       .sheet-footer { justify-content: center; }
     }
 
-    /* Print / Single-Page A4 Executive High-Contrast Styling */
+    /* Print / Single-Page A4 Executive High-Contrast Styling (Fitted for 40 Rows) */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 6mm 6.5mm;
+        margin: 4.5mm 6mm;
       }
 
       body {
@@ -555,27 +553,27 @@
 
       .sheet-frame {
         border: 1.8px solid #000000 !important;
-        padding: 2.5px;
+        padding: 2px;
         border-radius: 0;
       }
 
       .sheet-inner {
         border: 0.8px solid #000000 !important;
-        padding: 7px 9px 9px;
+        padding: 5px 8px 7px;
         border-radius: 0;
       }
 
       .sheet-header {
         background: #ffffff !important;
-        padding: 3px 6px 7px;
-        margin-bottom: 8px;
-        gap: 12px;
-        border-bottom: 2.5px double #000000 !important;
+        padding: 2px 6px 5px;
+        margin-bottom: 6px;
+        gap: 10px;
+        border-bottom: 2.2px double #000000 !important;
       }
 
       .logo-wrap {
-        width: 52px;
-        height: 52px;
+        width: 46px;
+        height: 46px;
         border-color: #000000 !important;
         box-shadow: none !important;
         padding: 2px;
@@ -583,27 +581,27 @@
 
       .school-name {
         font-family: 'Kalpurush', Arial, sans-serif !important;
-        font-size: 24px;
+        font-size: 21.5px;
         color: #000000 !important;
       }
 
       .school-sub {
-        font-size: 12px;
+        font-size: 11.5px;
         color: #000000 !important;
       }
 
       .exam-badge {
-        margin-top: 4px;
-        padding: 2px 14px;
+        margin-top: 3px;
+        padding: 1.5px 12px;
         background: #0f294a !important;
         color: #ffffff !important;
         border-bottom: 1.5px solid #000000 !important;
-        font-size: 13.5px;
+        font-size: 12.5px;
       }
 
       .meta-grid {
         grid-template-columns: 0.78fr 0.58fr 0.75fr 1.48fr 0.98fr 0.85fr 0.68fr !important;
-        margin-bottom: 8px;
+        margin-bottom: 6px;
         border: 1.4px solid #000000 !important;
         border-radius: 2px;
       }
@@ -621,8 +619,8 @@
         background: #e2e8f0 !important;
         border-bottom: 1px solid #000000 !important;
         color: #000000 !important;
-        font-size: 10.5px;
-        padding: 2px 3px;
+        font-size: 10px;
+        padding: 1.5px 3px;
       }
 
       .meta-cell.fail-meta-cell .meta-label {
@@ -631,21 +629,21 @@
       }
 
       .meta-value {
-        font-size: 13.5px;
+        font-size: 12.5px;
         color: #000000 !important;
-        padding: 3px 3px;
+        padding: 2px 3px;
         background: #ffffff !important;
       }
 
       .meta-cell.count-cell .meta-value {
         background: #f1f5f9 !important;
-        font-size: 13.5px;
+        font-size: 12.5px;
         color: #000000 !important;
       }
 
       .meta-cell.fail-meta-cell .meta-value {
         background: #fef2f2 !important;
-        font-size: 13.5px;
+        font-size: 12.5px;
         color: #b91c1c !important;
       }
 
@@ -665,13 +663,13 @@
         color: #000000 !important;
         font-size: 10.5px !important;
         font-weight: 800 !important;
-        padding: 5px 1px !important;
+        padding: 4px 1px !important;
         border: 1.1px solid #000000 !important;
-        border-bottom: 1.6px solid #000000 !important;
+        border-bottom: 1.5px solid #000000 !important;
       }
 
       table.marks-table td {
-        height: 22.8px !important;
+        height: 18px !important;
         border: 1px solid #000000 !important;
       }
 
@@ -689,7 +687,7 @@
       }
 
       td.roll-cell {
-        font-size: 12.5px !important;
+        font-size: 11.5px !important;
         font-weight: 800 !important;
         color: #000000 !important;
         background: #e2e8f0 !important;
@@ -697,14 +695,14 @@
       }
 
       td.calc-cell {
-        font-size: 12.5px !important;
+        font-size: 11.5px !important;
         font-weight: 700 !important;
         color: #000000 !important;
         background: transparent !important;
       }
 
       td.gtotal-cell {
-        font-size: 13px !important;
+        font-size: 12px !important;
         font-weight: 800 !important;
         color: #000000 !important;
         background: #e2e8f0 !important;
@@ -715,11 +713,11 @@
         background: #fee2e2 !important;
         color: #b91c1c !important;
         text-decoration: underline;
-        text-decoration-thickness: 1.5px;
+        text-decoration-thickness: 1.4px;
       }
 
       .cell-input {
-        font-size: 12.5px !important;
+        font-size: 11.5px !important;
         font-weight: 700 !important;
         color: #000000 !important;
         padding: 0 !important;
@@ -727,7 +725,7 @@
 
       tr.summary-row td {
         font-family: 'Kalpurush', Arial, sans-serif !important;
-        font-size: 12px !important;
+        font-size: 11px !important;
         font-weight: 700 !important;
         color: #000000 !important;
         background: #e2e8f0 !important;
@@ -736,20 +734,20 @@
 
       tr.summary-row .sum-num,
       tr.summary-row .sum-abs {
-        font-size: 11.5px !important;
+        font-size: 11px !important;
         color: #000000 !important;
       }
 
       tr.summary-row .sum-fail {
-        font-size: 11.5px !important;
+        font-size: 11px !important;
         color: #b91c1c !important;
       }
 
       .absent-box {
-        margin-top: 8px;
-        padding: 5px 10px;
-        font-size: 13px;
-        line-height: 1.4;
+        margin-top: 6px;
+        padding: 4px 8px;
+        font-size: 11.5px;
+        line-height: 1.3;
         background: #ffffff !important;
         border: 1.2px solid #000000 !important;
         border-left: 4px solid #000000 !important;
@@ -760,35 +758,35 @@
       }
 
       .absent-list {
-        font-size: 12px !important;
+        font-size: 10.5px !important;
         color: #000000 !important;
       }
 
       .sheet-footer {
-        margin-top: 26px;
-        padding: 0 6px 2px;
+        margin-top: 18px;
+        padding: 0 6px 1px;
       }
 
       .sign-block {
-        min-width: 235px;
+        min-width: 225px;
       }
 
       .sign-space {
-        height: 12px;
+        height: 8px;
       }
 
       .sign-name {
         font-family: 'Kalpurush', Arial, sans-serif !important;
-        font-size: 15.5px;
+        font-size: 14.5px;
         color: #000000 !important;
         margin-bottom: 2px;
       }
 
       .sign-line {
-        font-size: 11px;
+        font-size: 10.5px;
         color: #000000 !important;
         border-top: 1.4px solid #000000 !important;
-        padding-top: 3px;
+        padding-top: 2px;
       }
     }
   </style>
@@ -827,7 +825,7 @@
         <div class="meta-grid">
           <div class="meta-cell">
             <span class="meta-label">শ্রেণি</span>
-            <span class="meta-value editable" contenteditable="true" id="mClass" oninput="saveMeta()">নবম</span>
+            <span class="meta-value editable" contenteditable="true" id="mClass" oninput="saveMeta()">Six</span>
           </div>
           <div class="meta-cell">
             <span class="meta-label">শাখা</span>
@@ -839,7 +837,7 @@
           </div>
           <div class="meta-cell subject-cell">
             <span class="meta-label">বিষয়</span>
-            <span class="meta-value editable" contenteditable="true" id="mSubject" oninput="saveMeta()">ICT</span>
+            <span class="meta-value editable" contenteditable="true" id="mSubject" oninput="saveMeta()">Science</span>
           </div>
           <div class="meta-cell count-cell">
             <span class="meta-label">Total Students</span>
@@ -851,19 +849,17 @@
           </div>
           <div class="meta-cell">
             <span class="meta-label">পূর্ণমান</span>
-            <span class="meta-value editable" contenteditable="true" id="mFullMarks" oninput="saveMeta()">৫০</span>
+            <span class="meta-value editable" contenteditable="true" id="mFullMarks" oninput="saveMeta()">১০০</span>
           </div>
         </div>
 
-        <!-- Balanced Side-by-Side Tables (1-30 & 31-59 + Summary Row) -->
+        <!-- Balanced Side-by-Side Tables (1-40 & 41-79 + Summary Row) -->
         <div class="tables-grid">
-          <!-- Left Table: Roll 1 to 30 -->
+          <!-- Left Table: Roll 1 to 40 -->
           <table class="marks-table">
             <colgroup>
               <col class="col-roll">
-              <col class="col-mcq">
               <col class="col-et">
-              <col class="col-prac">
               <col class="col-t70">
               <col class="col-tuto">
               <col class="col-gt">
@@ -871,24 +867,20 @@
             <thead>
               <tr>
                 <th>Roll</th>
-                <th>MCQ</th>
                 <th>ET</th>
-                <th>Prac</th>
-                <th>Total<br>(70%)</th>
-                <th>Tuto<br>(50%)</th>
+                <th>70%</th>
+                <th>Tutorial</th>
                 <th>G.Total</th>
               </tr>
             </thead>
             <tbody id="tbodyLeft"></tbody>
           </table>
 
-          <!-- Right Table: Roll 31 to 59 + Summary Row -->
+          <!-- Right Table: Roll 41 to 79 + Summary Row -->
           <table class="marks-table">
             <colgroup>
               <col class="col-roll">
-              <col class="col-mcq">
               <col class="col-et">
-              <col class="col-prac">
               <col class="col-t70">
               <col class="col-tuto">
               <col class="col-gt">
@@ -896,11 +888,9 @@
             <thead>
               <tr>
                 <th>Roll</th>
-                <th>MCQ</th>
                 <th>ET</th>
-                <th>Prac</th>
-                <th>Total<br>(70%)</th>
-                <th>Tuto<br>(50%)</th>
+                <th>70%</th>
+                <th>Tutorial</th>
                 <th>G.Total</th>
               </tr>
             </thead>
@@ -910,7 +900,7 @@
 
         <!-- Absent Rolls Section -->
         <div class="absent-box">
-          <span class="absent-title" id="absentTitle">অনুপস্থিত রোল (59 জন):</span>
+          <span class="absent-title" id="absentTitle">অনুপস্থিত রোল (79 জন):</span>
           <span class="absent-list" id="absentList"></span>
         </div>
 
@@ -930,25 +920,24 @@
   <div id="toast"></div>
 
   <script>
-    const TOTAL_CAPACITY = 59;
-    const STORAGE_KEY = 'itsc_9c_ict_marksheet_2026_v3';
+    const TOTAL_CAPACITY = 79;
+    const LEFT_TABLE_LIMIT = 40;
+    const STORAGE_KEY = 'itsc_6c_science_marksheet_2026_v2';
 
-    const MAX_MCQ = 25;
-    const MAX_ET = 25;
-    const MAX_PRAC = 25;
-    const MAX_TUTO = 15;
-    const DEFAULT_PRAC = '25';
-    const BONUS_MARK = 5;
-    const PASS_MARK = 20;
+    const MAX_ET = 100;
+    const MAX_TUTO = 30;
+    const PASS_MARK = 40;
 
-    // 9-C-ict.pdf থেকে সংগৃহীত টিউটোরিয়াল নম্বরের ৫০% (পূর্ণমান ১৫, দশমিক হলে পরবর্তী পূর্ণসংখ্যা)
-    const PDF_TUTO_50_MARKS = Object.freeze({
-      1: '', 2: 5,  3: 6,  4: 6,  5: 6,  6: 7,  7: 4,  8: '', 9: 4,  10: 4,
-      11: 5, 12: 5, 13: 4, 14: 4, 15: 3, 16: 7, 17: 6, 18: 6, 19: 2, 20: 4,
-      21: 5, 22: 6, 23: 5, 24: '', 25: 4, 26: '', 27: 4, 28: 5, 29: 5, 30: 5,
-      31: 4, 32: 4, 33: 4, 34: 5, 35: 5, 36: 4, 37: 6, 38: 4, 39: 5, 40: '',
-      41: 7, 42: 6, 43: 7, 44: '', 45: 6, 46: 7, 47: 6, 48: 5, 49: 3, 50: 2,
-      51: 3, 52: 4, 53: 4, 54: 5, 55: 6, 56: 6, 57: '', 58: 1, 59: 2
+    // biggan-6-c.pdf থেকে সংগৃহীত টিউটোরিয়াল নম্বর (পূর্ণমান ৩০, রোল ১–৭৯)
+    const PDF_TUTO_MARKS = Object.freeze({
+      1: 27,  2: 10,  3: 16,  4: 17,  5: 12,  6: 19,  7: 19,  8: '',  9: 27,  10: 13,
+      11: 24, 12: '', 13: 14, 14: 13, 15: 17, 16: 15, 17: 28, 18: 20, 19: 22, 20: 24,
+      21: 26, 22: 14, 23: 13, 24: '', 25: '', 26: '', 27: 26, 28: 22, 29: 11, 30: '',
+      31: 21, 32: 24, 33: 16, 34: 14, 35: 13, 36: 14, 37: 17, 38: 22, 39: 11, 40: 12,
+      41: 15, 42: 11, 43: 27, 44: 17, 45: 18, 46: 18, 47: 15, 48: 22, 49: 20, 50: 14,
+      51: 13, 52: 10, 53: 18, 54: 27, 55: 11, 56: '', 57: 11, 58: 8,  59: 2,  60: 28,
+      61: 15, 62: 17, 63: 16, 64: 11, 65: 27, 66: '', 67: 28, 68: 3,  69: 12, 70: 17,
+      71: '', 72: 14, 73: 20, 74: 19, 75: 16, 76: 17, 77: 6,  78: 12, 79: 13
     });
 
     let state = {
@@ -956,11 +945,11 @@
         schoolName: 'ইবনে তাইমিয়া স্কুল এন্ড কলেজ',
         schoolSub: 'টমছমব্রীজ, কুমিল্লা',
         examTitle: 'বার্ষিক পরীক্ষা-২০২৬ • বিষয়ভিত্তিক মার্কশিট',
-        className: 'নবম',
+        className: 'Six',
         section: 'C',
         shift: 'জবা',
-        subject: 'ICT',
-        fullMarks: '৫০',
+        subject: 'Science',
+        fullMarks: '১০০',
         teacher: 'সাইফুল ইসলাম-০১৬২২-১৮৬৮১২'
       },
       students: {}
@@ -1003,19 +992,17 @@
     }
 
     function isStudentPresent(s) {
-      return hasValidNumber(s.mcq) || hasValidNumber(s.et);
+      return hasValidNumber(s.et);
     }
 
-    // (MCQ + ET + Practical + 5) এর 70%
+    // ET এর 70% (কোনো অতিরিক্ত ৫ যোগ ছাড়াই)
     function calcTotal70(s) {
       if (!isStudentPresent(s)) return '';
-      const mcq = hasValidNumber(s.mcq) ? parseFloat(s.mcq) : 0;
-      const et = hasValidNumber(s.et) ? parseFloat(s.et) : 0;
-      const prac = hasValidNumber(s.prac) ? parseFloat(s.prac) : 0;
-      return ceilSafe((mcq + et + prac + BONUS_MARK) * 0.7);
+      const et = parseFloat(s.et);
+      return ceilSafe(et * 0.7);
     }
 
-    // Total(70%) + Tuto(50%)
+    // 70% + Tutorial
     function calcGTotal(total70, tuto) {
       if (total70 === '' || total70 === null || total70 === undefined) return '';
       const t70 = Number(total70);
@@ -1031,10 +1018,8 @@
       const obj = {};
       for (let r = 1; r <= TOTAL_CAPACITY; r++) {
         obj[r] = {
-          mcq: '',
           et: '',
-          prac: DEFAULT_PRAC,
-          tuto: PDF_TUTO_50_MARKS[r] !== '' ? String(PDF_TUTO_50_MARKS[r]) : ''
+          tuto: PDF_TUTO_MARKS[r] !== '' ? String(PDF_TUTO_MARKS[r]) : ''
         };
       }
       return obj;
@@ -1052,10 +1037,10 @@
             for (let r = 1; r <= TOTAL_CAPACITY; r++) {
               if (parsed.students[r]) {
                 state.students[r] = {
-                  mcq: parsed.students[r].mcq ?? '',
                   et: parsed.students[r].et ?? '',
-                  prac: parsed.students[r].prac !== undefined ? parsed.students[r].prac : DEFAULT_PRAC,
-                  tuto: parsed.students[r].tuto !== undefined ? parsed.students[r].tuto : (PDF_TUTO_50_MARKS[r] !== '' ? String(PDF_TUTO_50_MARKS[r]) : '')
+                  tuto: parsed.students[r].tuto !== undefined
+                    ? parsed.students[r].tuto
+                    : (PDF_TUTO_MARKS[r] !== '' ? String(PDF_TUTO_MARKS[r]) : '')
                 };
               }
             }
@@ -1117,35 +1102,11 @@
               type="text"
               inputmode="decimal"
               class="cell-input"
-              id="mcq-${roll}"
-              value="${s.mcq}"
-              autocomplete="off"
-              oninput="onMarkInput(${roll}, 'mcq', this, ${MAX_MCQ}, 'MCQ')"
-              onkeydown="onKeyNav(event, 'mcq', ${roll})"
-            />
-          </td>
-          <td>
-            <input
-              type="text"
-              inputmode="decimal"
-              class="cell-input"
               id="et-${roll}"
               value="${s.et}"
               autocomplete="off"
               oninput="onMarkInput(${roll}, 'et', this, ${MAX_ET}, 'ET')"
               onkeydown="onKeyNav(event, 'et', ${roll})"
-            />
-          </td>
-          <td>
-            <input
-              type="text"
-              inputmode="decimal"
-              class="cell-input"
-              id="prac-${roll}"
-              value="${s.prac}"
-              autocomplete="off"
-              oninput="onMarkInput(${roll}, 'prac', this, ${MAX_PRAC}, 'Practical')"
-              onkeydown="onKeyNav(event, 'prac', ${roll})"
             />
           </td>
           <td class="calc-cell" id="t70-${roll}">${t70}</td>
@@ -1157,12 +1118,12 @@
               id="tuto-${roll}"
               value="${s.tuto}"
               autocomplete="off"
-              title="টিউটোরিয়াল (৫০%, সর্বোচ্চ ১৫)"
-              oninput="onMarkInput(${roll}, 'tuto', this, ${MAX_TUTO}, 'Tuto (50%)')"
+              title="Tutorial (সর্বোচ্চ ${MAX_TUTO})"
+              oninput="onMarkInput(${roll}, 'tuto', this, ${MAX_TUTO}, 'Tutorial')"
               onkeydown="onKeyNav(event, 'tuto', ${roll})"
             />
           </td>
-          <td class="calc-cell gtotal-cell ${failed ? 'fail-cell' : ''}" id="gt-${roll}" title="${failed ? 'ফেইল (২০-এর নিচে)' : ''}">${gt}</td>
+          <td class="calc-cell gtotal-cell ${failed ? 'fail-cell' : ''}" id="gt-${roll}" title="${failed ? `ফেইল (${PASS_MARK}-এর নিচে)` : ''}">${gt}</td>
         </tr>
       `;
     }
@@ -1172,19 +1133,19 @@
       let rightHTML = '';
 
       for (let r = 1; r <= TOTAL_CAPACITY; r++) {
-        if (r <= 30) {
+        if (r <= LEFT_TABLE_LIMIT) {
           leftHTML += buildRowHTML(r);
         } else {
           rightHTML += buildRowHTML(r);
         }
       }
 
-      // 30th Balancing Summary Row in Right Table
+      // 40th Balancing Summary Row in Right Table
       rightHTML += `
         <tr class="summary-row">
-          <td colspan="7">
+          <td colspan="5">
             উপস্থিত: <span class="sum-num" id="sumPresent">0</span> &nbsp;•&nbsp;
-            অনুপস্থিত: <span class="sum-abs" id="sumAbsent">59</span> &nbsp;•&nbsp;
+            অনুপস্থিত: <span class="sum-abs" id="sumAbsent">${TOTAL_CAPACITY}</span> &nbsp;•&nbsp;
             ফেইল: <span class="sum-fail" id="sumFail">0</span>
           </td>
         </tr>
@@ -1210,7 +1171,7 @@
       const gtCell = document.getElementById(`gt-${roll}`);
       gtCell.textContent = gt;
       gtCell.classList.toggle('fail-cell', failed);
-      gtCell.title = failed ? 'ফেইল (২০-এর নিচে)' : '';
+      gtCell.title = failed ? `ফেইল (${PASS_MARK}-এর নিচে)` : '';
 
       updateSummary();
     }
@@ -1276,8 +1237,8 @@
       saveState();
     }
 
-    // Fast Keyboard Navigation between MCQ, ET, Prac & Tuto
-    const COL_ORDER = ['mcq', 'et', 'prac', 'tuto'];
+    // Fast Keyboard Navigation between ET & Tutorial
+    const COL_ORDER = ['et', 'tuto'];
 
     function onKeyNav(e, prefix, roll) {
       if (e.key === 'Enter' || e.key === 'ArrowDown') {
