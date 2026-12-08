@@ -938,6 +938,7 @@
     const MAX_PRAC = 25;
     const MAX_TUTO = 15;
     const DEFAULT_PRAC = '25';
+    const BONUS_MARK = 5;
     const PASS_MARK = 20;
 
     // 9-C-ict.pdf থেকে সংগৃহীত টিউটোরিয়াল নম্বরের ৫০% (পূর্ণমান ১৫, দশমিক হলে পরবর্তী পূর্ণসংখ্যা)
@@ -1005,13 +1006,13 @@
       return hasValidNumber(s.mcq) || hasValidNumber(s.et);
     }
 
-    // (MCQ + ET + Practical) এর 70%
+    // (MCQ + ET + Practical + 5) এর 70%
     function calcTotal70(s) {
       if (!isStudentPresent(s)) return '';
       const mcq = hasValidNumber(s.mcq) ? parseFloat(s.mcq) : 0;
       const et = hasValidNumber(s.et) ? parseFloat(s.et) : 0;
       const prac = hasValidNumber(s.prac) ? parseFloat(s.prac) : 0;
-      return ceilSafe((mcq + et + prac) * 0.7);
+      return ceilSafe((mcq + et + prac + BONUS_MARK) * 0.7);
     }
 
     // Total(70%) + Tuto(50%)
