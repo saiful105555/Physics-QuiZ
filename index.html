@@ -195,7 +195,7 @@
     #toast.show { opacity: 1; transform: translateY(0); }
     #toast.error { background: #b91c1c; }
 
-    /* Interactive Wide Sheet Container (Extra clear for 7 columns up to 113 rolls) */
+    /* Interactive Wide Sheet Container */
     .sheet {
       width: 1180px;
       max-width: 100%;
@@ -1045,7 +1045,7 @@
     <div class="top-print-bar">
       <div class="left-status-group">
         <div class="active-range-pill" id="activeRangePill">
-          ডাউনলোড রেঞ্জ: <span>রোল 1 – 113 (খালি শিট)</span>
+          ডাউনলোড রেঞ্জ: <span>রোল 1 – 113 পর্যন্ত</span>
         </div>
         <select id="pdfLayoutMode" class="layout-select" title="PDF পেজ লেআউট নির্বাচন করুন">
           <option value="auto" selected>📄 PDF: স্পষ্ট ভিউ (অটো ২ পেজ)</option>
@@ -1058,7 +1058,7 @@
         <button class="btn-action btn-excel" onclick="downloadExcel()">📊 Excel ডাউনলোড</button>
         <button class="btn-action btn-pdf" id="btnDownloadPdf" onclick="downloadPDF()">⬇️ PDF ডাউনলোড</button>
         <button class="btn-action btn-print" onclick="printSheet()">🖨️ প্রিন্ট</button>
-        <button class="btn-action btn-clear" onclick="clearAllMarks()" title="সকল নম্বর মুছুন">🗑️ ক্লিয়ার</button>
+        <button class="btn-action btn-clear" onclick="clearExamMarks()" title="MCQ/ET/Practical মুছে Tutorial রিসেট করুন">🗑️ রিসেট</button>
       </div>
     </div>
   </div>
@@ -1185,7 +1185,7 @@
         <!-- Absent Rolls Section -->
         <div class="absent-box">
           <span class="absent-title" id="absentTitle">অনুপস্থিত রোল (0 জন):</span>
-          <span class="absent-list" id="absentList">কোনো নম্বর এখনো ইনপুট করা হয়নি</span>
+          <span class="absent-list" id="absentList">MCQ/ET/Practical নম্বর এখনো ইনপুট করা হয়নি</span>
         </div>
 
         <!-- Single Subject Teacher Signature Footer -->
@@ -1212,7 +1212,7 @@
   <script>
     const TOTAL_CAPACITY = 113;
     const LEFT_TABLE_LIMIT = 57; // 1–57 বামে, 58–113 ডানে
-    const STORAGE_KEY = 'itsc_9a_physics_marksheet_2026_v1';
+    const STORAGE_KEY = 'itsc_9a_physics_marksheet_2026_v2_tu_loaded';
 
     // পদার্থবিজ্ঞান (নবম শ্রেণি) সর্বোচ্চ নম্বর সীমা
     const MAX_MCQ = 25;
@@ -1220,6 +1220,22 @@
     const MAX_PRAC = 25;
     const MAX_TU = 30;
     const PASS_MARK = 40;
+
+    // 9-A-physics (1).pdf থেকে ১০০% যাচাইকৃত রোল অনুযায়ী হুবহু টিউটোরিয়াল নম্বর
+    const DEFAULT_TUTORIAL_MARKS = {
+      1: '30', 2: '30', 3: '27', 4: '30', 5: '22', 6: '27', 7: '20', 8: '21', 9: '12', 10: '26',
+      11: '26', 12: '25', 13: '26', 14: '', 15: '24', 16: '', 17: '11', 18: '24', 19: '30', 20: '28',
+      21: '26', 22: '26', 23: '9', 24: '9', 25: '22', 26: '24', 27: '26', 28: '26', 29: '12', 30: '16',
+      31: '23', 32: '21', 33: '6', 34: '15', 35: '12', 36: '14', 37: '13', 38: '9', 39: '18', 40: '21',
+      41: '11', 42: '25', 43: '23', 44: '13', 45: '13', 46: '20', 47: '11', 48: '', 49: '22', 50: '11',
+      51: '14', 52: '10', 53: '', 54: '8', 55: '11', 56: '', 57: '11', 58: '17', 59: '13', 60: '',
+      61: '9', 62: '8', 63: '12', 64: '9', 65: '8', 66: '9', 67: '8', 68: '10', 69: '', 70: '8',
+      71: '2', 72: '', 73: '5', 74: '', 75: '5', 76: '0', 77: '4', 78: '4', 79: '3', 80: '25',
+      81: '1', 82: '14', 83: '', 84: '4', 85: '3', 86: '1', 87: '2', 88: '5', 89: '6', 90: '3',
+      91: '5', 92: '4', 93: '4', 94: '4', 95: '4', 96: '', 97: '3', 98: '3', 99: '3', 100: '3',
+      101: '3', 102: '4', 103: '6', 104: '7', 105: '7', 106: '7', 107: '6', 108: '18', 109: '5', 110: '',
+      111: '', 112: '1', 113: '6'
+    };
 
     let cachedCorsLogoDataUrl = null;
 
@@ -1308,7 +1324,7 @@
         .replace(/'/g, '&#39;');
     }
 
-    // বাংলা সংখ্যা ইংরেজি ডিজিটে রূপান্তর (JSON ও ইনপুটের জন্য)
+    // বাংলা সংখ্যা ইংরেজি ডিজিটে রূপান্তর
     function bnToEnDigits(str) {
       const map = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
       return String(str ?? '').replace(/[০-৯]/g, d => map[d]);
@@ -1327,7 +1343,7 @@
       return val !== '' && val !== null && val !== undefined && !isNaN(parseFloat(val));
     }
 
-    // MCQ, ET বা PRACTICAL যেকোনো একটি থাকলে শিক্ষার্থী পরীক্ষায় উপস্থিত গণ্য হবে
+    // MCQ, ET বা PRACTICAL যেকোনো একটি থাকলে শিক্ষার্থী মূল পরীক্ষায় উপস্থিত গণ্য হবে
     function isStudentPresent(s) {
       return hasValidNumber(s.mcq) || hasValidNumber(s.et) || hasValidNumber(s.prac);
     }
@@ -1353,6 +1369,14 @@
       return present && gTotal !== '' && Number(gTotal) < PASS_MARK;
     }
 
+    // কোনো মূল পরীক্ষার নম্বর (MCQ/ET/PRACTICAL) ইনপুট হয়েছে কিনা
+    function hasAnyExamInput() {
+      for (let r = 1; r <= TOTAL_CAPACITY; r++) {
+        if (isStudentPresent(state.students[r])) return true;
+      }
+      return false;
+    }
+
     // সর্বশেষ যে রোল পর্যন্ত যেকোনো নম্বর ইনপুট হয়েছে
     function getMaxInputRoll() {
       for (let r = TOTAL_CAPACITY; r >= 1; r--) {
@@ -1373,7 +1397,12 @@
     function initDefaultStudents() {
       const obj = {};
       for (let r = 1; r <= TOTAL_CAPACITY; r++) {
-        obj[r] = { mcq: '', et: '', prac: '', tu: '' };
+        obj[r] = {
+          mcq: '',
+          et: '',
+          prac: '',
+          tu: DEFAULT_TUTORIAL_MARKS[r] !== undefined ? String(DEFAULT_TUTORIAL_MARKS[r]) : ''
+        };
       }
       return obj;
     }
@@ -1392,7 +1421,7 @@
                   mcq: parsed.students[r].mcq !== undefined ? String(parsed.students[r].mcq) : '',
                   et: parsed.students[r].et !== undefined ? String(parsed.students[r].et) : '',
                   prac: parsed.students[r].prac !== undefined ? String(parsed.students[r].prac) : '',
-                  tu: parsed.students[r].tu !== undefined ? String(parsed.students[r].tu) : ''
+                  tu: parsed.students[r].tu !== undefined ? String(parsed.students[r].tu) : (DEFAULT_TUTORIAL_MARKS[r] ?? '')
                 };
               }
             }
@@ -1546,19 +1575,20 @@
 
     function updateSummary() {
       const maxRoll = getMaxInputRoll();
+      const examStarted = hasAnyExamInput();
       const rangePill = document.getElementById('activeRangePill');
       const balanceCell = document.getElementById('rightBalanceSummary');
 
-      if (maxRoll === 0) {
+      if (!examStarted) {
         document.getElementById('totalPresentCount').textContent = '0';
         document.getElementById('totalFailCount').textContent = '0';
         document.getElementById('sumPresent').textContent = '0';
         document.getElementById('sumAbsent').textContent = '0';
         document.getElementById('sumFail').textContent = '0';
         document.getElementById('absentTitle').textContent = 'অনুপস্থিত রোল (0 জন):';
-        document.getElementById('absentList').textContent = 'কোনো নম্বর এখনো ইনপুট করা হয়নি';
-        rangePill.innerHTML = 'ডাউনলোড রেঞ্জ: <span>রোল 1 – 113 (খালি শিট)</span>';
-        if (balanceCell) balanceCell.innerHTML = 'রোল ১–১১৩ • নম্বর ইনপুট করুন বা JSON অ্যাড করুন';
+        document.getElementById('absentList').textContent = 'টিউটোরিয়াল লোড করা আছে • MCQ/ET/Practical ইনপুট করুন';
+        rangePill.innerHTML = `ডাউনলোড রেঞ্জ: <span>রোল 1 – ${maxRoll || TOTAL_CAPACITY} পর্যন্ত</span>`;
+        if (balanceCell) balanceCell.innerHTML = 'টিউটোরিয়াল (১–১১৩) লোড হয়েছে • পরীক্ষার নম্বর ইনপুট করুন';
         return;
       }
 
@@ -1639,7 +1669,12 @@
       document.getElementById('jsonFileInput').click();
     }
 
-    // যেকোনো সাধারণ JSON কী (key) কেস-ইনসেন্সিটিভভাবে ম্যাচ করার হেল্পার
+    function hasField(obj, keys) {
+      if (!obj || typeof obj !== 'object') return false;
+      const lowerKeys = new Set(Object.keys(obj).map(k => k.toLowerCase().replace(/[\s_-]+/g, '')));
+      return keys.some(target => lowerKeys.has(target.toLowerCase().replace(/[\s_-]+/g, '')));
+    }
+
     function pickField(obj, keys) {
       if (!obj || typeof obj !== 'object') return '';
       const lowerMap = {};
@@ -1674,8 +1709,13 @@
           const parsed = JSON.parse(e.target.result);
           let loadedCount = 0;
 
-          // নতুন স্টুডেন্ট অবজেক্ট তৈরি করে ডাটা লোড করা
-          const freshStudents = initDefaultStudents();
+          // বর্তমান টিউটোরিয়াল ডাটা অক্ষত রেখে নতুন অবজেক্ট তৈরি
+          const updatedStudents = {};
+          for (let r = 1; r <= TOTAL_CAPACITY; r++) {
+            updatedStudents[r] = { ...state.students[r] };
+          }
+
+          const tuKeyList = ['tu', 'tuto', 'tutorial', 'টিউটোরিয়াল'];
 
           function applyRecord(rollRaw, rec) {
             const rollNum = parseInt(bnToEnDigits(String(rollRaw)), 10);
@@ -1685,28 +1725,34 @@
             const mcq = normalizeImportedValue(pickField(rec, ['mcq', 'obj', 'objective', 'বহুনির্বাচনি']), MAX_MCQ);
             const et = normalizeImportedValue(pickField(rec, ['et', 'cq', 'wr', 'written', 'creative', 'সৃজনশীল']), MAX_ET);
             const prac = normalizeImportedValue(pickField(rec, ['prac', 'practical', 'pr', 'ব্যবহারিক']), MAX_PRAC);
-            const tu = normalizeImportedValue(pickField(rec, ['tu', 'tuto', 'tutorial', 'টিউটোরিয়াল']), MAX_TU);
 
-            if (mcq !== '' || et !== '' || prac !== '' || tu !== '') {
-              freshStudents[rollNum] = { mcq, et, prac, tu };
+            const hasTuInJson = hasField(rec, tuKeyList);
+            const tu = hasTuInJson
+              ? normalizeImportedValue(pickField(rec, tuKeyList), MAX_TU)
+              : updatedStudents[rollNum].tu;
+
+            if (mcq !== '' || et !== '' || prac !== '' || hasTuInJson) {
+              updatedStudents[rollNum] = {
+                mcq: hasField(rec, ['mcq', 'obj', 'objective', 'বহুনির্বাচনি']) ? mcq : updatedStudents[rollNum].mcq,
+                et: hasField(rec, ['et', 'cq', 'wr', 'written', 'creative', 'সৃজনশীল']) ? et : updatedStudents[rollNum].et,
+                prac: hasField(rec, ['prac', 'practical', 'pr', 'ব্যবহারিক']) ? prac : updatedStudents[rollNum].prac,
+                tu
+              };
               loadedCount++;
             }
           }
 
-          // ফরম্যাট ১: সরাসরি Array -> [ { roll: 1, mcq: 20, et: 40, practical: 25, tu: 26 }, ... ]
           if (Array.isArray(parsed)) {
             parsed.forEach(item => {
               const r = pickField(item, ['roll', 'rollno', 'rollnumber', 'id', 'sl', 'রোল']);
               applyRecord(r, item);
             });
           } else if (parsed && typeof parsed === 'object') {
-            // Optional meta update
             if (parsed.meta && typeof parsed.meta === 'object') {
               state.meta = { ...state.meta, ...parsed.meta };
               applyMetaToDOM();
             }
 
-            // ফরম্যাট ২: { students: ... } বা { data: ... } বা { marks: ... } বা { records: ... }
             const container = parsed.students || parsed.data || parsed.marks || parsed.records || parsed;
 
             if (Array.isArray(container)) {
@@ -1726,7 +1772,7 @@
             return;
           }
 
-          state.students = freshStudents;
+          state.students = updatedStudents;
           saveState();
           renderTables();
           showToast(`সফলভাবে ${loadedCount} জন শিক্ষার্থীর নম্বর JSON থেকে লোড হয়েছে!`);
@@ -1781,28 +1827,27 @@
       showToast(`রোল 1–${limit} পর্যন্ত JSON ফাইল ডাউনলোড হয়েছে!`);
     }
 
-    function clearAllMarks() {
-      if (!confirm('আপনি কি নিশ্চিত যে সকল রোল (১–১১৩) এর নম্বর মুছে ফেলতে চান?')) return;
+    function clearExamMarks() {
+      if (!confirm('MCQ, ET, PRACTICAL মুছে দিয়ে টিউটোরিয়াল নম্বরগুলো পিডিএফ অনুযায়ী রিসেট করতে চান?')) return;
       state.students = initDefaultStudents();
       saveState();
       renderTables();
-      showToast('সকল নম্বর ক্লিয়ার করা হয়েছে।');
+      showToast('পরীক্ষার নম্বর ক্লিয়ার করে টিউটোরিয়াল রিসেট করা হয়েছে।');
     }
 
     // ==================== EXCEL (.XLSX) DOWNLOAD ====================
     function downloadExcel() {
       saveMeta();
       const maxRoll = getMaxInputRoll();
-      const hasAnyInput = maxRoll > 0;
-      const exportLimit = hasAnyInput ? maxRoll : TOTAL_CAPACITY;
-      const stats = hasAnyInput
+      const examStarted = hasAnyExamInput();
+      const exportLimit = maxRoll > 0 ? maxRoll : TOTAL_CAPACITY;
+      const stats = examStarted
         ? computeStats(exportLimit)
         : { presentCount: 0, failCount: 0, absentRolls: [] };
 
       const safeSec = (state.meta.section || 'A').replace(/[^a-zA-Z0-9_-]/g, '');
       const baseName = `Physics_Marksheet_Class9_Sec${safeSec}_Roll_1-${exportLimit}`;
 
-      // যদি SheetJS লাইব্রেরি লোড থাকে তবে আসল .xlsx ফাইল তৈরি হবে (অটো ফর্মুলাসহ)
       if (typeof XLSX !== 'undefined') {
         try {
           const aoa = [
@@ -1814,7 +1859,7 @@
             ['Roll', 'MCQ', 'ET', 'PRACTICAL', 'TOTAL(70%)', 'Tu', 'G.Total', 'Status']
           ];
 
-          const dataStartRow = 7; // 1-indexed Excel row
+          const dataStartRow = 7;
 
           for (let r = 1; r <= exportLimit; r++) {
             const s = state.students[r];
@@ -1843,7 +1888,7 @@
           ]);
           aoa.push([
             `অনুপস্থিত রোল (${stats.absentRolls.length} জন): ${
-              hasAnyInput
+              examStarted
                 ? (stats.absentRolls.length > 0 ? stats.absentRolls.join(', ') : 'নেই (সকল শিক্ষার্থী উপস্থিত)')
                 : '—'
             }`
@@ -1853,7 +1898,6 @@
 
           const ws = XLSX.utils.aoa_to_sheet(aoa);
 
-          // হেডার ও ফুটার মার্জ
           const lastDataIdx = 5 + exportLimit;
           ws['!merges'] = [
             { s: { r: 0, c: 0 }, e: { r: 0, c: 7 } },
@@ -1887,7 +1931,7 @@
         }
       }
 
-      // অফলাইন ফলব্যাক (UTF-8 BOM Excel-Compatible CSV)
+      // অফলাইন ফলব্যাক (UTF-8 BOM CSV)
       let csv = '\uFEFF';
       csv += `"${state.meta.schoolName}"\n`;
       csv += `"${state.meta.examTitle} - শ্রেণি: ${state.meta.className}, শাখা: ${state.meta.section}, বিষয়: ${state.meta.subject}"\n`;
@@ -1914,7 +1958,7 @@
     }
 
     // ==================== HIGH-CLARITY PDF & PRINT ENGINE ====================
-    function buildExportPageHTML(startRoll, endRoll, pageNum, totalPages, stats, hasAnyInput, forCanvas, isCompactSingle) {
+    function buildExportPageHTML(startRoll, endRoll, pageNum, totalPages, stats, examStarted, forCanvas, isCompactSingle) {
       const count = endRoll - startRoll + 1;
       const leftCount = Math.ceil(count / 2);
       const rightCount = count - leftCount;
@@ -1922,7 +1966,6 @@
       const isLastPage = pageNum === totalPages;
       const singleTableMode = count === 1;
 
-      // প্রতিটি রোল যেন স্পষ্ট ও বড় দেখায় সে অনুযায়ী ডাইনামিক সাইজিং
       let rowHeight = 25;
       let cellFont = 12.6;
       let gtFont = 13.2;
@@ -1942,7 +1985,6 @@
           gtFont = 12.5;
         }
       } else {
-        // স্পষ্ট অটো পেজ মোডে সর্বোচ্চ ৩০ সারি প্রতি টেবিলে -> বড় ও ঝকঝকে নম্বর!
         if (leftCount > 28) {
           rowHeight = 23.5;
           cellFont = 12.6;
@@ -2009,7 +2051,7 @@
       }
 
       const absentTitleText = `অনুপস্থিত রোল (${stats.absentRolls.length} জন):`;
-      const absentListText = hasAnyInput
+      const absentListText = examStarted
         ? (stats.absentRolls.length > 0 ? stats.absentRolls.join(', ') : 'নেই (সকল শিক্ষার্থী উপস্থিত)')
         : '—';
 
@@ -2081,8 +2123,8 @@
                     <td>${escapeHTML(state.meta.section)}</td>
                     <td>${escapeHTML(state.meta.shift)}</td>
                     <td style="background:#f8fafc;color:#091b33;">${escapeHTML(state.meta.subject)}</td>
-                    <td class="ex-count-td">${hasAnyInput ? stats.presentCount : ''}</td>
-                    <td class="ex-fail-td">${hasAnyInput ? stats.failCount : ''}</td>
+                    <td class="ex-count-td">${examStarted ? stats.presentCount : ''}</td>
+                    <td class="ex-fail-td">${examStarted ? stats.failCount : ''}</td>
                     <td>${escapeHTML(state.meta.fullMarks)}</td>
                   </tr>
                 </tbody>
@@ -2125,24 +2167,23 @@
       `;
     }
 
-    function buildExportPages(exportLimit, hasAnyInput, forCanvas) {
+    function buildExportPages(exportLimit, examStarted, forCanvas) {
       saveMeta();
       const mode = document.getElementById('pdfLayoutMode').value;
-      const stats = hasAnyInput
+      const stats = examStarted
         ? computeStats(exportLimit)
         : { presentCount: 0, failCount: 0, absentRolls: [] };
 
-      // অটো স্পষ্ট মোড: ৬০-এর বেশি রোল হলে ২ পেজে ভাগ হবে (পেজ ১: রোল ১-৬০, পেজ ২: রোল ৬১-শেষ)
       if (mode === 'auto' && exportLimit > 60) {
         const splitPoint = 60;
         return [
-          buildExportPageHTML(1, splitPoint, 1, 2, stats, hasAnyInput, forCanvas, false),
-          buildExportPageHTML(splitPoint + 1, exportLimit, 2, 2, stats, hasAnyInput, forCanvas, false)
+          buildExportPageHTML(1, splitPoint, 1, 2, stats, examStarted, forCanvas, false),
+          buildExportPageHTML(splitPoint + 1, exportLimit, 2, 2, stats, examStarted, forCanvas, false)
         ];
       }
 
       return [
-        buildExportPageHTML(1, exportLimit, 1, 1, stats, hasAnyInput, forCanvas, mode === 'single')
+        buildExportPageHTML(1, exportLimit, 1, 1, stats, examStarted, forCanvas, mode === 'single')
       ];
     }
 
@@ -2169,10 +2210,10 @@
         }
 
         const maxRoll = getMaxInputRoll();
-        const hasAnyInput = maxRoll > 0;
-        const exportLimit = hasAnyInput ? maxRoll : TOTAL_CAPACITY;
+        const examStarted = hasAnyExamInput();
+        const exportLimit = maxRoll > 0 ? maxRoll : TOTAL_CAPACITY;
 
-        const pagesHTML = buildExportPages(exportLimit, hasAnyInput, true);
+        const pagesHTML = buildExportPages(exportLimit, examStarted, true);
 
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({
@@ -2196,7 +2237,7 @@
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
           const canvas = await html2canvas(targetNode, {
-            scale: 3, // ~300 DPI স্পষ্ট প্রিন্ট কোয়ালিটি
+            scale: 3,
             useCORS: true,
             allowTaint: false,
             backgroundColor: '#ffffff',
@@ -2226,11 +2267,7 @@
         const fileName = `Physics_Marksheet_Class9_Sec${safeSec}_Roll_1-${exportLimit}.pdf`;
         pdf.save(fileName);
 
-        showToast(
-          hasAnyInput
-            ? `রোল 1–${exportLimit} পর্যন্ত হাই-কোয়ালিটি PDF (${pagesHTML.length} পেজ) ডাউনলোড হয়েছে!`
-            : `রোল 1–113 খালি PDF (${pagesHTML.length} পেজ) ডাউনলোড হয়েছে!`
-        );
+        showToast(`রোল 1–${exportLimit} পর্যন্ত হাই-কোয়ালিটি PDF (${pagesHTML.length} পেজ) ডাউনলোড হয়েছে!`);
       } catch (err) {
         console.error('PDF Export Error:', err);
         showToast('PDF তৈরিতে সমস্যা হয়েছে। অনুগ্রহ করে প্রিন্ট অপশন ব্যবহার করুন।', true);
@@ -2243,9 +2280,9 @@
 
     function preparePrintMirror() {
       const maxRoll = getMaxInputRoll();
-      const hasAnyInput = maxRoll > 0;
-      const exportLimit = hasAnyInput ? maxRoll : TOTAL_CAPACITY;
-      const pagesHTML = buildExportPages(exportLimit, hasAnyInput, false);
+      const examStarted = hasAnyExamInput();
+      const exportLimit = maxRoll > 0 ? maxRoll : TOTAL_CAPACITY;
+      const pagesHTML = buildExportPages(exportLimit, examStarted, false);
       document.getElementById('printMirror').innerHTML = pagesHTML.join('');
     }
 
