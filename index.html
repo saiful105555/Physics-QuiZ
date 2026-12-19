@@ -1058,7 +1058,7 @@
         <button class="btn-action btn-excel" onclick="downloadExcel()">📊 Excel ডাউনলোড</button>
         <button class="btn-action btn-pdf" id="btnDownloadPdf" onclick="downloadPDF()">⬇️ PDF ডাউনলোড</button>
         <button class="btn-action btn-print" onclick="printSheet()">🖨️ প্রিন্ট</button>
-        <button class="btn-action btn-clear" onclick="clearExamMarks()" title="MCQ/ET/Practical মুছে Tutorial রিসেট করুন">🗑️ রিসেট</button>
+        <button class="btn-action btn-clear" onclick="clearExamMarks()" title="MCQ/ET মুছে Practical (25) ও Tutorial রিসেট করুন">🗑️ রিসেট</button>
       </div>
     </div>
   </div>
@@ -1185,7 +1185,7 @@
         <!-- Absent Rolls Section -->
         <div class="absent-box">
           <span class="absent-title" id="absentTitle">অনুপস্থিত রোল (0 জন):</span>
-          <span class="absent-list" id="absentList">MCQ/ET/Practical নম্বর এখনো ইনপুট করা হয়নি</span>
+          <span class="absent-list" id="absentList">Practical (25) ও Tutorial লোড করা আছে • MCQ/ET ইনপুট করুন</span>
         </div>
 
         <!-- Single Subject Teacher Signature Footer -->
@@ -1212,12 +1212,13 @@
   <script>
     const TOTAL_CAPACITY = 113;
     const LEFT_TABLE_LIMIT = 57; // 1–57 বামে, 58–113 ডানে
-    const STORAGE_KEY = 'itsc_9a_physics_marksheet_2026_v2_tu_loaded';
+    const STORAGE_KEY = 'itsc_9a_physics_marksheet_2026_v3_prac25';
 
-    // পদার্থবিজ্ঞান (নবম শ্রেণি) সর্বোচ্চ নম্বর সীমা
+    // পদার্থবিজ্ঞান (নবম শ্রেণি) সর্বোচ্চ নম্বর সীমা ও ডিফল্ট প্র্যাকটিক্যাল
     const MAX_MCQ = 25;
     const MAX_ET = 50;
     const MAX_PRAC = 25;
+    const DEFAULT_PRAC = '25';
     const MAX_TU = 30;
     const PASS_MARK = 40;
 
@@ -1343,9 +1344,9 @@
       return val !== '' && val !== null && val !== undefined && !isNaN(parseFloat(val));
     }
 
-    // MCQ, ET বা PRACTICAL যেকোনো একটি থাকলে শিক্ষার্থী মূল পরীক্ষায় উপস্থিত গণ্য হবে
+    // MCQ বা ET যেকোনো একটি বসালে শিক্ষার্থী মূল পরীক্ষায় উপস্থিত গণ্য হবে (যেহেতু সব ঘরেই PRACTICAL = 25 দেওয়া আছে)
     function isStudentPresent(s) {
-      return hasValidNumber(s.mcq) || hasValidNumber(s.et) || hasValidNumber(s.prac);
+      return hasValidNumber(s.mcq) || hasValidNumber(s.et);
     }
 
     // TOTAL(70%) = ceil((MCQ + ET + PRACTICAL) * 0.70)
@@ -1369,7 +1370,7 @@
       return present && gTotal !== '' && Number(gTotal) < PASS_MARK;
     }
 
-    // কোনো মূল পরীক্ষার নম্বর (MCQ/ET/PRACTICAL) ইনপুট হয়েছে কিনা
+    // কোনো মূল পরীক্ষার নম্বর (MCQ/ET) ইনপুট হয়েছে কিনা
     function hasAnyExamInput() {
       for (let r = 1; r <= TOTAL_CAPACITY; r++) {
         if (isStudentPresent(state.students[r])) return true;
@@ -1391,7 +1392,7 @@
           return r;
         }
       }
-      return 0;
+      return TOTAL_CAPACITY;
     }
 
     function initDefaultStudents() {
@@ -1400,7 +1401,7 @@
         obj[r] = {
           mcq: '',
           et: '',
-          prac: '',
+          prac: DEFAULT_PRAC,
           tu: DEFAULT_TUTORIAL_MARKS[r] !== undefined ? String(DEFAULT_TUTORIAL_MARKS[r]) : ''
         };
       }
@@ -1420,7 +1421,7 @@
                 state.students[r] = {
                   mcq: parsed.students[r].mcq !== undefined ? String(parsed.students[r].mcq) : '',
                   et: parsed.students[r].et !== undefined ? String(parsed.students[r].et) : '',
-                  prac: parsed.students[r].prac !== undefined ? String(parsed.students[r].prac) : '',
+                  prac: parsed.students[r].prac !== undefined ? String(parsed.students[r].prac) : DEFAULT_PRAC,
                   tu: parsed.students[r].tu !== undefined ? String(parsed.students[r].tu) : (DEFAULT_TUTORIAL_MARKS[r] ?? '')
                 };
               }
@@ -1586,9 +1587,9 @@
         document.getElementById('sumAbsent').textContent = '0';
         document.getElementById('sumFail').textContent = '0';
         document.getElementById('absentTitle').textContent = 'অনুপস্থিত রোল (0 জন):';
-        document.getElementById('absentList').textContent = 'টিউটোরিয়াল লোড করা আছে • MCQ/ET/Practical ইনপুট করুন';
-        rangePill.innerHTML = `ডাউনলোড রেঞ্জ: <span>রোল 1 – ${maxRoll || TOTAL_CAPACITY} পর্যন্ত</span>`;
-        if (balanceCell) balanceCell.innerHTML = 'টিউটোরিয়াল (১–১১৩) লোড হয়েছে • পরীক্ষার নম্বর ইনপুট করুন';
+        document.getElementById('absentList').textContent = 'Practical (25) ও Tutorial লোড করা আছে • MCQ/ET ইনপুট করুন';
+        rangePill.innerHTML = `ডাউনলোড রেঞ্জ: <span>রোল 1 – ${maxRoll} পর্যন্ত</span>`;
+        if (balanceCell) balanceCell.innerHTML = 'Practical (25) ও Tutorial লোড হয়েছে • MCQ/ET ইনপুট করুন';
         return;
       }
 
@@ -1709,12 +1710,15 @@
           const parsed = JSON.parse(e.target.result);
           let loadedCount = 0;
 
-          // বর্তমান টিউটোরিয়াল ডাটা অক্ষত রেখে নতুন অবজেক্ট তৈরি
+          // বর্তমান Practical (25) ও Tutorial ডাটা অক্ষত রেখে নতুন অবজেক্ট তৈরি
           const updatedStudents = {};
           for (let r = 1; r <= TOTAL_CAPACITY; r++) {
             updatedStudents[r] = { ...state.students[r] };
           }
 
+          const mcqKeyList = ['mcq', 'obj', 'objective', 'বহুনির্বাচনি'];
+          const etKeyList = ['et', 'cq', 'wr', 'written', 'creative', 'সৃজনশীল'];
+          const pracKeyList = ['prac', 'practical', 'pr', 'ব্যবহারিক'];
           const tuKeyList = ['tu', 'tuto', 'tutorial', 'টিউটোরিয়াল'];
 
           function applyRecord(rollRaw, rec) {
@@ -1722,22 +1726,19 @@
             if (isNaN(rollNum) || rollNum < 1 || rollNum > TOTAL_CAPACITY) return;
             if (!rec || typeof rec !== 'object') return;
 
-            const mcq = normalizeImportedValue(pickField(rec, ['mcq', 'obj', 'objective', 'বহুনির্বাচনি']), MAX_MCQ);
-            const et = normalizeImportedValue(pickField(rec, ['et', 'cq', 'wr', 'written', 'creative', 'সৃজনশীল']), MAX_ET);
-            const prac = normalizeImportedValue(pickField(rec, ['prac', 'practical', 'pr', 'ব্যবহারিক']), MAX_PRAC);
+            const hasMcq = hasField(rec, mcqKeyList);
+            const hasEt = hasField(rec, etKeyList);
+            const hasPrac = hasField(rec, pracKeyList);
+            const hasTu = hasField(rec, tuKeyList);
 
-            const hasTuInJson = hasField(rec, tuKeyList);
-            const tu = hasTuInJson
-              ? normalizeImportedValue(pickField(rec, tuKeyList), MAX_TU)
-              : updatedStudents[rollNum].tu;
+            const mcq = hasMcq ? normalizeImportedValue(pickField(rec, mcqKeyList), MAX_MCQ) : updatedStudents[rollNum].mcq;
+            const et = hasEt ? normalizeImportedValue(pickField(rec, etKeyList), MAX_ET) : updatedStudents[rollNum].et;
+            const pracRaw = hasPrac ? normalizeImportedValue(pickField(rec, pracKeyList), MAX_PRAC) : '';
+            const prac = hasPrac && pracRaw !== '' ? pracRaw : updatedStudents[rollNum].prac;
+            const tu = hasTu ? normalizeImportedValue(pickField(rec, tuKeyList), MAX_TU) : updatedStudents[rollNum].tu;
 
-            if (mcq !== '' || et !== '' || prac !== '' || hasTuInJson) {
-              updatedStudents[rollNum] = {
-                mcq: hasField(rec, ['mcq', 'obj', 'objective', 'বহুনির্বাচনি']) ? mcq : updatedStudents[rollNum].mcq,
-                et: hasField(rec, ['et', 'cq', 'wr', 'written', 'creative', 'সৃজনশীল']) ? et : updatedStudents[rollNum].et,
-                prac: hasField(rec, ['prac', 'practical', 'pr', 'ব্যবহারিক']) ? prac : updatedStudents[rollNum].prac,
-                tu
-              };
+            if (hasMcq || hasEt || hasPrac || hasTu) {
+              updatedStudents[rollNum] = { mcq, et, prac, tu };
               loadedCount++;
             }
           }
@@ -1789,8 +1790,7 @@
 
     function exportJSON() {
       saveMeta();
-      const maxRoll = getMaxInputRoll();
-      const limit = maxRoll > 0 ? maxRoll : TOTAL_CAPACITY;
+      const limit = getMaxInputRoll();
 
       const exportStudents = {};
       for (let r = 1; r <= limit; r++) {
@@ -1828,19 +1828,18 @@
     }
 
     function clearExamMarks() {
-      if (!confirm('MCQ, ET, PRACTICAL মুছে দিয়ে টিউটোরিয়াল নম্বরগুলো পিডিএফ অনুযায়ী রিসেট করতে চান?')) return;
+      if (!confirm('MCQ ও ET মুছে দিয়ে সব ঘরে Practical (25) এবং পিডিএফের Tutorial নম্বর রিসেট করতে চান?')) return;
       state.students = initDefaultStudents();
       saveState();
       renderTables();
-      showToast('পরীক্ষার নম্বর ক্লিয়ার করে টিউটোরিয়াল রিসেট করা হয়েছে।');
+      showToast('MCQ/ET ক্লিয়ার করে Practical (25) ও Tutorial রিসেট করা হয়েছে।');
     }
 
     // ==================== EXCEL (.XLSX) DOWNLOAD ====================
     function downloadExcel() {
       saveMeta();
-      const maxRoll = getMaxInputRoll();
+      const exportLimit = getMaxInputRoll();
       const examStarted = hasAnyExamInput();
-      const exportLimit = maxRoll > 0 ? maxRoll : TOTAL_CAPACITY;
       const stats = examStarted
         ? computeStats(exportLimit)
         : { presentCount: 0, failCount: 0, absentRolls: [] };
@@ -1869,8 +1868,9 @@
             const pracVal = hasValidNumber(s.prac) ? parseFloat(s.prac) : '';
             const tuVal = hasValidNumber(s.tu) ? parseFloat(s.tu) : '';
 
+            // MCQ বা ET থাকলে তবেই Practical যোগ হয়ে 70% হিসাব হবে
             const t70Formula = {
-              f: `IF(AND(B${excelRow}="",C${excelRow}="",D${excelRow}=""),"",ROUNDUP(ROUND(SUM(B${excelRow}:D${excelRow})*0.7,4),0))`
+              f: `IF(AND(B${excelRow}="",C${excelRow}=""),"",ROUNDUP(ROUND(SUM(B${excelRow}:D${excelRow})*0.7,4),0))`
             };
             const gtFormula = {
               f: `IF(E${excelRow}="","",ROUNDUP(E${excelRow}+IF(F${excelRow}="",0,F${excelRow}),0))`
@@ -2209,9 +2209,8 @@
           await document.fonts.ready;
         }
 
-        const maxRoll = getMaxInputRoll();
+        const exportLimit = getMaxInputRoll();
         const examStarted = hasAnyExamInput();
-        const exportLimit = maxRoll > 0 ? maxRoll : TOTAL_CAPACITY;
 
         const pagesHTML = buildExportPages(exportLimit, examStarted, true);
 
@@ -2279,9 +2278,8 @@
     }
 
     function preparePrintMirror() {
-      const maxRoll = getMaxInputRoll();
+      const exportLimit = getMaxInputRoll();
       const examStarted = hasAnyExamInput();
-      const exportLimit = maxRoll > 0 ? maxRoll : TOTAL_CAPACITY;
       const pagesHTML = buildExportPages(exportLimit, examStarted, false);
       document.getElementById('printMirror').innerHTML = pagesHTML.join('');
     }
